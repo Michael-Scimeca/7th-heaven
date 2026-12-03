@@ -46,14 +46,14 @@ export function CalendarBadgeIcon({
 
         {/* Header Red/Coral Gradient */}
         <linearGradient id="cal-badge-header-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#d15a5a" />
-          <stop offset="100%" stopColor="#b74949" />
+          <stop offset="0%" stopColor="#7448f2" />
+          <stop offset="100%" stopColor="#5b2ee6" />
         </linearGradient>
       </defs>
 
       <g filter="url(#cal-badge-shadow)">
         {/* White Card Base Body */}
-        <rect x="10" y="10" width="80" height="80" rx="3" fill="#eeeeee" />
+        <rect x="10" y="10" width="80" height="80" rx="3" fill="#ffffff" />
 
         {/* Top Header Section (Red/Coral) */}
         <path
@@ -67,13 +67,13 @@ export function CalendarBadgeIcon({
           y1="38"
           x2="90"
           y2="38"
-          stroke="#d5d5d5"
+          stroke="#e7e0fd"
           strokeWidth="1"
         />
 
         {/* Binder Rings/Holes at the top */}
-        <circle cx="28" cy="18" r="4.5" fill="#1e1828" />
-        <circle cx="72" cy="18" r="4.5" fill="#1e1828" />
+        <circle cx="28" cy="18" r="4.5" fill="#16121f" />
+        <circle cx="72" cy="18" r="4.5" fill="#16121f" />
 
         {/* Month Abbreviation Text (e.g. JUL) */}
         <text
@@ -105,7 +105,7 @@ export function CalendarBadgeIcon({
         <text
           x="50"
           y="74"
-          fill="#333333"
+          fill="#16121f"
           fontSize="36"
           fontWeight="900"
           fontFamily="system-ui, -apple-system, sans-serif"

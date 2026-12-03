@@ -83,12 +83,12 @@ export const DEFAULT_BACKDROP_SETTINGS: BackdropOverlaySettings = {
   videoSrc: "/movie/loops/aint-that-just-beautiful-30s.mp4",
   posterSrc: "/images/hero/tbwa-hakuhodo-poster.jpg",
   overlayDarkness: 100,
-  overlayColor: "#0b0414",
+  overlayColor: "#0b0912",
   isGradient: true,
   gradientDirection: "to-top",
   blurAmount: 64,
-  videoOpacity: 24,
-  videoSaturation: 106,
+  videoOpacity: 12,
+  videoSaturation: 70,
   noiseEnabled: true,
   noiseOpacity: 100,
   noiseScale: 100,
@@ -97,7 +97,7 @@ export const DEFAULT_BACKDROP_SETTINGS: BackdropOverlaySettings = {
   noiseSpeed: 0.35,
 };
 
-export const BACKDROP_STORAGE_KEY = "7h-backdrop-overlay-settings-v11";
+export const BACKDROP_STORAGE_KEY = "7h-backdrop-overlay-settings-v12";
 export const BACKDROP_EVENT_KEY = "7h-backdrop-settings-change";
 
 export function hexToRgba(hex: string, alpha: number): string {

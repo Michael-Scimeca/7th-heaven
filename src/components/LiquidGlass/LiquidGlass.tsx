@@ -53,8 +53,8 @@ function buildMap(w: number, h: number, s: LiquidGlassSettings) {
   const inset = Math.min(vw, vh) * (s.border * 0.5);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}">
 <defs>
-<linearGradient id="red" x1="100%" y1="0%" x2="0%" y2="0%"><stop offset="0%" stop-color="#0000"/><stop offset="100%" stop-color="red"/></linearGradient>
-<linearGradient id="blue" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0000"/><stop offset="100%" stop-color="blue"/></linearGradient>
+<linearGradient id="red" x1="100%" y1="0%" x2="0%" y2="0%"><stop offset="0%" stop-color="#00000000"/><stop offset="100%" stop-color="red"/></linearGradient>
+<linearGradient id="blue" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00000000"/><stop offset="100%" stop-color="blue"/></linearGradient>
 </defs>
 <rect x="0" y="0" width="${vw}" height="${vh}" fill="black"/>
 <rect x="0" y="0" width="${vw}" height="${vh}" rx="${rx}" fill="url(#red)"/>
@@ -145,7 +145,7 @@ export default function LiquidGlass({ settings, preset = "panel", className, sty
             zIndex: 2,
             borderRadius: s.radius,
             border: "1px solid transparent",
-            background: "linear-gradient(315deg, #fff 0%, rgba(120,120,120,0) 30%, rgba(120,120,120,0) 70%, #fff 100%) border-box",
+            background: "linear-gradient(315deg, #fff 0%, rgba(181, 160, 255, 0) 30%, rgba(181, 160, 255, 0) 70%, #fff 100%) border-box",
             WebkitMask: "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
             WebkitMaskComposite: "xor",
             mask: "linear-gradient(#fff 0 0) padding-box exclude, linear-gradient(#fff 0 0)",

@@ -203,7 +203,7 @@ export function PageNav() {
     >
       {isOpen && (
         <div
-          className="pointer-events-auto absolute bottom-full left-0 mb-6 flex max-h-[min(82vh,640px)] w-[330px] origin-bottom-left animate-[fade-in-up_0.2s_ease-out_both] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a0518]/90 backdrop-blur-2xl shadow-2xl sm:w-[360px]"
+          className="pointer-events-auto absolute bottom-full left-0 mb-6 flex max-h-[min(82vh,640px)] w-[330px] origin-bottom-left animate-[fade-in-up_0.2s_ease-out_both] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0912]/90 backdrop-blur-2xl shadow-2xl sm:w-[360px]"
         >
           {/* Header — fixed, translucent blur */}
           <div className="shrink-0 border-b border-white/10 bg-white/[0.04] p-3 backdrop-blur-2xl">
@@ -300,7 +300,7 @@ export function PageNav() {
         className={`pointer-events-auto flex h-12 cursor-pointer items-center gap-2 px-6 rounded-full font-medium text-xs tracking-wider uppercase select-none transition-all shadow-lg ${
           isOpen
             ? "bg-white text-black shadow-[0_0_30px_rgba(255,255,255,0.4)] hover:bg-gray-200"
-            : "bg-[var(--color-accent)] text-white shadow-[0_0_30px_rgba(255,10,61,0.5)] hover:bg-[var(--color-accent-hover)]"
+            : "bg-[var(--color-accent)] text-white shadow-[0_0_30px_rgba(91, 46, 230, 0.5)] hover:bg-[var(--color-accent-hover)]"
         }`}
         title="Page Navigator"
       >

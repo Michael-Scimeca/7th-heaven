@@ -69,7 +69,7 @@ export default function NorthCheckoutPage() {
 
   if (ready && (!tac || !amount)) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#06060b] pt-32 pb-24">
+      <div className="flex min-h-screen items-center justify-center bg-[#0b0912] pt-32 pb-24">
         <div className="max-w-md px-6 text-center">
           <p className="mb-6">
             No active checkout found. Head back to the shop and add something to

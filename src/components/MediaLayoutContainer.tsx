@@ -69,7 +69,7 @@ export default function MediaLayoutContainer({
     return (
       <div className="w-full space-y-12 sm:space-y-16">
         <div className="sticky top-20 z-30 rounded-[var(--radius-box)] border border-nocturne-mauve/40 bg-black/90 p-3 sm:p-4 backdrop-blur-xl shadow-2xl">
-          <div className="flex items-center gap-2 mb-2 px-2 text-xs font-mono uppercase text-[#f2efa3]">
+          <div className="flex items-center gap-2 mb-2 px-2 text-xs font-mono uppercase text-[#e7e0fd]">
             <Radio className="h-3.5 w-3.5 animate-pulse" />
             <span>Master Audio Deck // 700+ Song Audio Vault</span>
           </div>
@@ -77,7 +77,7 @@ export default function MediaLayoutContainer({
         </div>
         <div className="w-full border-t border-white/10 pt-8">
           <div className="mb-6 flex items-center gap-2 text-sm font-bold text-white uppercase tracking-wider">
-            <Film className="h-4 w-4 text-[#f2efa3]" />
+            <Film className="h-4 w-4 text-[#e7e0fd]" />
             <span>Official Video Archive</span>
           </div>
           {officialMediaNode}
@@ -121,7 +121,7 @@ export default function MediaLayoutContainer({
       <div className="w-full flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
         <aside className="w-full lg:w-[380px] lg:sticky lg:top-24 shrink-0 rounded-[var(--radius-box)] border border-white/15 bg-black/50 p-4 sm:p-6 backdrop-blur-md">
           <div className="mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
-            <Sliders className="h-5 w-5 text-[#f2efa3]" />
+            <Sliders className="h-5 w-5 text-[#e7e0fd]" />
             <h3 className="font-heading text-lg uppercase text-white">Audio Discography</h3>
           </div>
           {audioPlayerNode}
@@ -178,10 +178,10 @@ export default function MediaLayoutContainer({
           </div>
           <div className="rounded-2xl border border-white/10 bg-black/20 p-4 sm:p-6">
             <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-heading text-xl uppercase tracking-wider text-[#f2efa3]">
+              <span className="font-heading text-xl uppercase tracking-wider text-[#e7e0fd]">
                 Crowd Pit Feed
               </span>
-              <span className="rounded-full bg-[#f2efa3]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#f2efa3] uppercase">
+              <span className="rounded-full bg-[#e7e0fd]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#e7e0fd] uppercase">
                 Fan Wall
               </span>
             </div>
@@ -199,7 +199,7 @@ export default function MediaLayoutContainer({
     return (
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-3 lg:sticky lg:top-24 rounded-2xl border border-white/10 bg-black/40 p-4">
-          <div className="mb-3 text-xs font-mono uppercase text-[#f2efa3] tracking-wider">
+          <div className="mb-3 text-xs font-mono uppercase text-[#e7e0fd] tracking-wider">
             Col 01 // Audio Discography
           </div>
           {audioPlayerNode}
@@ -237,7 +237,7 @@ export default function MediaLayoutContainer({
             {officialMediaNode}
           </div>
           <div className="lg:col-span-1 space-y-6 border-l border-white/10 pl-0 lg:pl-6">
-            <h3 className="font-heading text-xl uppercase tracking-wider text-[#f2efa3]">
+            <h3 className="font-heading text-xl uppercase tracking-wider text-[#e7e0fd]">
               Fan Photo Stream
             </h3>
             {fanWallNode}
@@ -255,7 +255,7 @@ export default function MediaLayoutContainer({
       <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2 space-y-6">
           <div className="border-b border-white/10 pb-4">
-            <h2 className="font-heading text-2xl uppercase tracking-wider text-[#f2efa3]">
+            <h2 className="font-heading text-2xl uppercase tracking-wider text-[#e7e0fd]">
               Fan Media Wall Spotlight
             </h2>
             <p className="text-xs text-white/60">Live fan snapshots and concert photos from across the US</p>
@@ -283,20 +283,20 @@ export default function MediaLayoutContainer({
     return (
       <div className="w-full space-y-12">
         <div className="rounded-[var(--radius-box)] border border-white/10 bg-black/40 p-4 sm:p-6">
-          <div className="mb-2 text-xs font-mono text-[#f2efa3] uppercase tracking-wider">
+          <div className="mb-2 text-xs font-mono text-[#e7e0fd] uppercase tracking-wider">
             Chronological Soundtrack Deck
           </div>
           {audioPlayerNode}
         </div>
         <div className="space-y-16">
-          <div className="relative pl-6 border-l-2 border-[#f2efa3]/30 space-y-4">
-            <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-[#f2efa3] shadow-[0_0_12px_#f2efa3]" />
+          <div className="relative pl-6 border-l-2 border-[#e7e0fd]/30 space-y-4">
+            <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-[#e7e0fd] shadow-[0_0_12px_#f2efa3]" />
             <h3 className="font-heading text-2xl uppercase text-white">Part I: Official Band Performances</h3>
             {officialMediaNode}
           </div>
           <div className="relative pl-6 border-l-2 border-white/20 space-y-4">
             <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-white/40" />
-            <h3 className="font-heading text-2xl uppercase text-[#f2efa3]">Part II: Live Crowd Encounters</h3>
+            <h3 className="font-heading text-2xl uppercase text-[#e7e0fd]">Part II: Live Crowd Encounters</h3>
             {fanWallNode}
           </div>
         </div>
@@ -315,10 +315,10 @@ export default function MediaLayoutContainer({
         </div>
         <div className="space-y-16">
           <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-black/60 to-black/20 p-6">
-            <div className="mb-4 text-xs font-mono text-[#f2efa3] uppercase">CHAPTER 1 // BAND SPOTLIGHT</div>
+            <div className="mb-4 text-xs font-mono text-[#e7e0fd] uppercase">CHAPTER 1 // BAND SPOTLIGHT</div>
             {officialMediaNode}
           </div>
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-l from-[#f2efa3]/5 to-black/30 p-6">
+          <div className="rounded-2xl border border-white/10 bg-gradient-to-l from-[#e7e0fd]/5 to-black/30 p-6">
             <div className="mb-4 text-xs font-mono text-white/60 uppercase">CHAPTER 2 // FAN PERSPECTIVE</div>
             {fanWallNode}
           </div>
@@ -342,7 +342,7 @@ export default function MediaLayoutContainer({
           {officialMediaNode}
         </div>
         <div className="border-t border-white/10 pt-10 space-y-6">
-          <h3 className="font-heading text-xl uppercase tracking-wider text-[#f2efa3]">Fan Media Wall</h3>
+          <h3 className="font-heading text-xl uppercase tracking-wider text-[#e7e0fd]">Fan Media Wall</h3>
           {fanWallNode}
         </div>
       </div>
@@ -357,15 +357,15 @@ export default function MediaLayoutContainer({
       <div className="w-full space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 rounded-[var(--radius-box)] border border-white/15 bg-black/40 p-6 backdrop-blur-md">
-            <div className="flex items-center gap-2 mb-3 text-xs font-bold text-[#f2efa3] uppercase">
+            <div className="flex items-center gap-2 mb-3 text-xs font-bold text-[#e7e0fd] uppercase">
               <Music className="h-4 w-4" />
               <span>Audio Vault Deck</span>
             </div>
             {audioPlayerNode}
           </div>
-          <div className="lg:col-span-1 rounded-[var(--radius-box)] border border-[#f2efa3]/20 bg-[#f2efa3]/5 p-6 backdrop-blur-md flex flex-col justify-between">
+          <div className="lg:col-span-1 rounded-[var(--radius-box)] border border-[#e7e0fd]/20 bg-[#e7e0fd]/5 p-6 backdrop-blur-md flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[#f2efa3] uppercase mb-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#e7e0fd] uppercase mb-2">
                 <Sparkles className="h-4 w-4" />
                 <span>Fan Wall Highlights</span>
               </div>
@@ -383,7 +383,7 @@ export default function MediaLayoutContainer({
           {officialMediaNode}
         </div>
         <div className="rounded-[var(--radius-box)] border border-white/10 bg-black/25 p-6 space-y-6">
-          <div className="text-sm font-bold uppercase tracking-wider text-[#f2efa3]">Fan Photo Mosaic</div>
+          <div className="text-sm font-bold uppercase tracking-wider text-[#e7e0fd]">Fan Photo Mosaic</div>
           {fanWallNode}
         </div>
       </div>
@@ -397,7 +397,7 @@ export default function MediaLayoutContainer({
     return (
       <div className="w-full space-y-8">
         <div className="rounded-[var(--radius-box)] border border-white/15 bg-black/60 p-4 sm:p-6 backdrop-blur-xl">
-          <div className="mb-3 text-xs font-mono text-[#f2efa3] uppercase">
+          <div className="mb-3 text-xs font-mono text-[#e7e0fd] uppercase">
             MASTER AUDIO HERO // 700+ SONGS
           </div>
           {audioPlayerNode}
@@ -409,7 +409,7 @@ export default function MediaLayoutContainer({
               onClick={() => setActiveSegment("videos")}
               className={`cursor-pointer rounded-full px-6 py-2 text-xs font-bold tracking-wider uppercase transition-all ${
                 activeSegment === "videos" || activeSegment === "all"
-                  ? "bg-[#f2efa3] text-black shadow-lg"
+                  ? "bg-[#e7e0fd] text-black shadow-lg"
                   : "text-white/60 hover:text-white"
               }`}
             >
@@ -420,7 +420,7 @@ export default function MediaLayoutContainer({
               onClick={() => setActiveSegment("fans")}
               className={`cursor-pointer rounded-full px-6 py-2 text-xs font-bold tracking-wider uppercase transition-all ${
                 activeSegment === "fans"
-                  ? "bg-[#f2efa3] text-black shadow-lg"
+                  ? "bg-[#e7e0fd] text-black shadow-lg"
                   : "text-white/60 hover:text-white"
               }`}
             >
@@ -444,7 +444,7 @@ export default function MediaLayoutContainer({
       <div className="w-full space-y-12">
         <div className="flex items-center justify-between rounded-xl border border-white/15 bg-black/40 p-4 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2efa3] text-black">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e7e0fd] text-black">
               <Music className="h-5 w-5" />
             </div>
             <div>
@@ -455,7 +455,7 @@ export default function MediaLayoutContainer({
           <button
             type="button"
             onClick={() => setIsAudioDrawerOpen((prev) => !prev)}
-            className="cursor-pointer rounded-full bg-[#f2efa3] px-5 py-2 text-xs font-bold text-black uppercase tracking-wider hover:bg-white transition-colors"
+            className="cursor-pointer rounded-full bg-[#e7e0fd] px-5 py-2 text-xs font-bold text-black uppercase tracking-wider hover:bg-white transition-colors"
           >
             {isAudioDrawerOpen ? "Close Drawer ✕" : "Open Audio Drawer ▶"}
           </button>
@@ -463,7 +463,7 @@ export default function MediaLayoutContainer({
 
         {/* Slide-out drawer container */}
         {isAudioDrawerOpen && (
-          <div className="rounded-[var(--radius-box)] border border-[#f2efa3]/30 bg-black/90 p-6 backdrop-blur-xl shadow-2xl media-section-enter">
+          <div className="rounded-[var(--radius-box)] border border-[#e7e0fd]/30 bg-black/90 p-6 backdrop-blur-xl shadow-2xl media-section-enter">
             {audioPlayerNode}
           </div>
         )}
@@ -474,7 +474,7 @@ export default function MediaLayoutContainer({
             {officialMediaNode}
           </div>
           <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-            <h3 className="font-heading text-lg uppercase text-[#f2efa3] mb-4">Fan Media Wall</h3>
+            <h3 className="font-heading text-lg uppercase text-[#e7e0fd] mb-4">Fan Media Wall</h3>
             {fanWallNode}
           </div>
         </div>
@@ -496,7 +496,7 @@ export default function MediaLayoutContainer({
             className="cursor-pointer w-full flex items-center justify-between p-5 text-left border-b border-white/10 hover:bg-white/5 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <Music className="h-5 w-5 text-[#f2efa3]" />
+              <Music className="h-5 w-5 text-[#e7e0fd]" />
               <span className="font-heading text-xl uppercase text-white">01 // 700+ Song Audio Vault</span>
             </div>
             {accordionOpen.audio ? <ChevronUp className="h-5 w-5 text-white/50" /> : <ChevronDown className="h-5 w-5 text-white/50" />}
@@ -512,7 +512,7 @@ export default function MediaLayoutContainer({
             className="cursor-pointer w-full flex items-center justify-between p-5 text-left border-b border-white/10 hover:bg-white/5 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <Film className="h-5 w-5 text-[#f2efa3]" />
+              <Film className="h-5 w-5 text-[#e7e0fd]" />
               <span className="font-heading text-xl uppercase text-white">02 // Official Video Archive</span>
             </div>
             {accordionOpen.videos ? <ChevronUp className="h-5 w-5 text-white/50" /> : <ChevronDown className="h-5 w-5 text-white/50" />}
@@ -528,8 +528,8 @@ export default function MediaLayoutContainer({
             className="cursor-pointer w-full flex items-center justify-between p-5 text-left border-b border-white/10 hover:bg-white/5 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <Camera className="h-5 w-5 text-[#f2efa3]" />
-              <span className="font-heading text-xl uppercase text-[#f2efa3]">03 // Fan Media Wall & Crowd Moments</span>
+              <Camera className="h-5 w-5 text-[#e7e0fd]" />
+              <span className="font-heading text-xl uppercase text-[#e7e0fd]">03 // Fan Media Wall & Crowd Moments</span>
             </div>
             {accordionOpen.fans ? <ChevronUp className="h-5 w-5 text-white/50" /> : <ChevronDown className="h-5 w-5 text-white/50" />}
           </button>
@@ -553,7 +553,7 @@ export default function MediaLayoutContainer({
               onClick={() => setActiveSegment(seg)}
               className={`cursor-pointer rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
                 activeSegment === seg
-                  ? "bg-[#f2efa3] text-black shadow-[0_0_20px_rgba(242,239,163,0.4)]"
+                  ? "bg-[#e7e0fd] text-black shadow-[0_0_20px_rgba(231, 224, 253, 0.4)]"
                   : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
               }`}
             >
@@ -599,8 +599,8 @@ export default function MediaLayoutContainer({
           {officialMediaNode}
         </div>
         <div className="border-t border-white/10 pt-10 space-y-8">
-          <div className="border-l-4 border-[#f2efa3] pl-4">
-            <h2 className="font-heading text-2xl uppercase tracking-wider text-[#f2efa3]">Crowd Perspective [CAM 2]</h2>
+          <div className="border-l-4 border-[#e7e0fd] pl-4">
+            <h2 className="font-heading text-2xl uppercase tracking-wider text-[#e7e0fd]">Crowd Perspective [CAM 2]</h2>
             <p className="text-xs text-white/50">Unfiltered fan concert energy from the front row</p>
           </div>
           {fanWallNode}
@@ -635,7 +635,7 @@ export default function MediaLayoutContainer({
             {officialMediaNode}
           </div>
           <div className="rounded-2xl border border-stone-800 bg-stone-900/50 p-5">
-            <div className="mb-4 font-mono text-xs uppercase tracking-wider text-[#f2efa3]">
+            <div className="mb-4 font-mono text-xs uppercase tracking-wider text-[#e7e0fd]">
               CH-03: CROWD FAN CAM REEL
             </div>
             {fanWallNode}
@@ -660,7 +660,7 @@ export default function MediaLayoutContainer({
           {officialMediaNode}
         </div>
         <div className="space-y-4 border-t border-white/10 pt-10">
-          <h3 className="font-heading text-lg uppercase text-[#f2efa3]">Reel 3: Fan Photo Stream</h3>
+          <h3 className="font-heading text-lg uppercase text-[#e7e0fd]">Reel 3: Fan Photo Stream</h3>
           {fanWallNode}
         </div>
       </div>
@@ -673,7 +673,7 @@ export default function MediaLayoutContainer({
   return (
     <div className="w-full space-y-16">
       <div className="rounded-[var(--radius-box)] border border-white/15 bg-black/50 p-4 sm:p-6 backdrop-blur-xl shadow-2xl">
-        <div className="mb-2 text-xs font-mono text-[#f2efa3] uppercase tracking-wider">
+        <div className="mb-2 text-xs font-mono text-[#e7e0fd] uppercase tracking-wider">
           MASTER REEL PLAYER // SCROLL CANVAS ADAPTIVE
         </div>
         {audioPlayerNode}
@@ -683,7 +683,7 @@ export default function MediaLayoutContainer({
         {officialMediaNode}
       </div>
       <div className="border-t border-white/10 pt-12">
-        <h3 className="font-heading text-xl uppercase tracking-wider text-[#f2efa3] mb-6">Fan Moments Wall</h3>
+        <h3 className="font-heading text-xl uppercase tracking-wider text-[#e7e0fd] mb-6">Fan Moments Wall</h3>
         {fanWallNode}
       </div>
     </div>

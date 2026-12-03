@@ -249,21 +249,21 @@ export default function PushUpdatesShowcasePage() {
           to: realTestEmail,
           subject: `[7th Heaven Alert] ${selectedScenario.title}`,
           html: `
-            <div style="font-family: Arial, sans-serif; background: #0c0919; color: #ffffff; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.15);">
+            <div style="font-family: Arial, sans-serif; background: #0b0912; color: #ffffff; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.15);">
               <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px; margin-bottom: 24px;">
-                <h1 style="color: #c084fc; margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">7th Heaven Official</h1>
-                <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 13px;">Instant Fan Notification & Tour Update</p>
+                <h1 style="color: #b5a0ff; margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">7th Heaven Official</h1>
+                <p style="color: #7448f2; margin: 4px 0 0 0; font-size: 13px;">Instant Fan Notification & Tour Update</p>
               </div>
-              <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #a855f7;">
-                <span style="background: #a855f7; color: #fff; font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">${selectedScenario.badge}</span>
+              <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #7448f2;">
+                <span style="background: #7448f2; color: #fff; font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;">${selectedScenario.badge}</span>
                 <h2 style="color: #ffffff; font-size: 18px; margin: 12px 0 8px 0;">${selectedScenario.title}</h2>
-                <p style="color: #e2e8f0; font-size: 14px; line-height: 1.6; margin: 0 0 16px 0;">${selectedScenario.body}</p>
-                <div style="font-size: 13px; color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px;">
+                <p style="color: #ffffff; font-size: 14px; line-height: 1.6; margin: 0 0 16px 0;">${selectedScenario.body}</p>
+                <div style="font-size: 13px; color: #e7e0fd; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px;">
                   <div>📅 <strong>${selectedScenario.showDate}</strong></div>
                   <div>📍 <strong>${selectedScenario.venue} (${selectedScenario.city})</strong></div>
                 </div>
               </div>
-              <p style="font-size: 12px; color: #64748b; margin-top: 24px;">
+              <p style="font-size: 12px; color: #4520b8; margin-top: 24px;">
                 You are receiving this update because you subscribed to 7th Heaven show notifications. 1-click instant unsubscribe included in all automated fan mailers.
               </p>
             </div>

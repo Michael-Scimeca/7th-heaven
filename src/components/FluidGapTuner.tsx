@@ -711,7 +711,7 @@ export default function FluidGapTuner() {
     <div
       className={`flex items-center gap-1 rounded-full border ${
         isOpen
-          ? "border-cyan-400 bg-cyan-950/80 shadow-[0_0_15px_rgba(34,211,238,0.4)]"
+          ? "border-cyan-400 bg-cyan-950/80 shadow-[0_0_15px_rgba(91, 46, 230, 0.4)]"
           : "border-cyan-500/50 bg-zinc-950/95"
       } p-1 font-mono text-xs text-cyan-300 shadow-2xl backdrop-blur-xl transition-all`}
     >
@@ -730,7 +730,7 @@ export default function FluidGapTuner() {
         title={isOpen ? "Minimize Tuner (Alt+G)" : "Open Gap Controller (Alt+G)"}
         className="flex items-center gap-1.5 px-2.5 py-1 text-left hover:text-white transition cursor-pointer"
       >
-        <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
+        <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_rgba(91, 46, 230, 0.8)]" />
         <span className="font-semibold text-white">
           Gap: <span className="text-cyan-300 font-bold">sm {computedSectionSmPx}px</span>
           <span className="text-zinc-600 mx-1.5">|</span>

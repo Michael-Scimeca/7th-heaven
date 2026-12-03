@@ -192,7 +192,7 @@ export default function HeroParallaxCustomizer({
           <button
             aria-label="Copy parallax settings"
             onClick={copyPxSettings}
-            className="transition-colors flex w-full cursor-pointer items-center justify-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-600 py-2 text-[var(--font-size-2xs)] shadow-[0_4px_12px_rgba(147,51,234,0.2)] hover:from-amber-600 hover:to-orange-700 active:scale-97"
+            className="transition-colors flex w-full cursor-pointer items-center justify-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-600 py-2 text-[var(--font-size-2xs)] shadow-[0_4px_12px_rgba(91, 46, 230, 0.2)] hover:from-amber-600 hover:to-orange-700 active:scale-97"
           >
             {pxCopied ? (
               <>

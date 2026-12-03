@@ -540,7 +540,7 @@ export function Layout34GiantCoverflowReel({
           <ChevronLeft className="w-6 h-6" />
         </button>
 
-        <div className="w-full max-w-3xl transform transition-transform duration-500 shadow-[0_30px_90px_rgba(245,158,11,0.25)]">
+        <div className="w-full max-w-3xl transform transition-transform duration-500 shadow-[0_30px_90px_rgba(91, 46, 230, 0.25)]">
           <MediaCinemaPlayer
             item={activeItem}
             videoRef={videoPlayerRef}

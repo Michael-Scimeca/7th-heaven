@@ -8,7 +8,7 @@ export default function HalftoneContactPage() {
       <p className="font-mono text-xs tracking-[0.14em] text-white/70 uppercase">Booking</p>
       {/* heading-size-ok: transition test page */}
       <h1 className="font-heading text-[clamp(56px,11vw,168px)] leading-[0.9] uppercase">
-        Book <span className="text-[#ffb627]">the band</span>
+        Book <span className="text-[#5b2ee6]">the band</span>
       </h1>
       <div className="mt-auto grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-end">
         <p className="max-w-[46ch] text-base text-white/85 md:text-lg">
@@ -22,7 +22,7 @@ export default function HalftoneContactPage() {
           ))}
           <HalftoneLink
             href="/halftone-test"
-            className="justify-self-start rounded-full bg-[#ffb627] px-6 py-3 text-xs font-semibold tracking-[0.12em] text-[#1a0f12] uppercase transition-transform duration-200 hover:scale-[1.03]"
+            className="justify-self-start rounded-full bg-[#5b2ee6] px-6 py-3 text-xs font-semibold tracking-[0.12em] text-[#0b0912] uppercase transition-transform duration-200 hover:scale-[1.03]"
           >
             See tour dates
           </HalftoneLink>

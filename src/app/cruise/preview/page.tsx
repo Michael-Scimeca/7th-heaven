@@ -7,12 +7,12 @@ import { DotChevronRight } from "@/components/ui/DotArrow";
 const INPUT =
   "w-full bg-white/[0.03] border border-white/10 px-3 py-2.5 placeholder:text-white/40 text-white focus:border-[var(--color-accent)] focus:outline-none transition-colors";
 const COLORS = [
-  "#a855f7",
-  "#3b82f6",
-  "#06b6d4",
-  "#9333ea",
-  "#10b981",
-  "#ec4899",
+  "#7448f2",
+  "#7448f2",
+  "#4520b8",
+  "#5b2ee6",
+  "#4520b8",
+  "#7448f2",
 ];
 
 const STEP_LABELS = ["Your Info", "Guest 2", "Guest 3"];
@@ -103,7 +103,7 @@ function VersionB() {
                 onClick={() => setStep(i)}
               >
                 <div
-                  className={`flex h-8 w-8 items-center justify-center ${step === i ? "bg-[var(--color-accent)] shadow-[0_0_15px_rgba(255,10,61,0.4)]" : step > i ? "bg-[var(--color-accent)]/30" : "border border-white/10 bg-[#00000029] text-white/30"}`}
+                  className={`flex h-8 w-8 items-center justify-center ${step === i ? "bg-[var(--color-accent)] shadow-[0_0_15px_rgba(91, 46, 230, 0.4)]" : step > i ? "bg-[var(--color-accent)]/30" : "border border-white/10 bg-[#00000029] text-white/30"}`}
                 >
                   {step > i ? "✓" : i + 1}
                 </div>

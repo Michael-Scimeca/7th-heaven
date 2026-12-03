@@ -190,7 +190,7 @@ export function Layout57SingleRowAmbientCarousel({
           <MediaFormatBadge item={activeItem} />
         </div>
 
-        <div className="relative aspect-video w-full rounded-3xl overflow-hidden border-2 border-purple-500/40 bg-black shadow-[0_0_80px_rgba(168,85,247,0.2)]">
+        <div className="relative aspect-video w-full rounded-3xl overflow-hidden border-2 border-purple-500/40 bg-black shadow-[0_0_80px_rgba(116, 72, 242, 0.2)]">
           <MediaCinemaPlayer
             item={activeItem}
             videoRef={videoPlayerRef}
@@ -823,7 +823,7 @@ export function Layout61JJettasSignatureMoments({
       <div className="pointer-events-none select-none fixed top-24 sm:top-28 inset-x-0 z-0 flex items-center justify-center overflow-hidden opacity-80 py-4">
         <h2
           data-no-text-anim="true"
-          className="font-[family-name:var(--font-anton)] font-normal uppercase tracking-[-0.03em] text-[13vw] sm:text-[15vw] leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#8b5cf6] via-[#4f2bab] to-transparent drop-shadow-[0_12px_60px_rgba(79,43,171,0.6)] whitespace-nowrap text-center"
+          className="font-[family-name:var(--font-heading)] font-normal uppercase tracking-[-0.03em] text-[13vw] sm:text-[15vw] leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#7448f2] via-[#4520b8] to-transparent drop-shadow-[0_12px_60px_rgba(69, 32, 184, 0.6)] whitespace-nowrap text-center"
         >
           SIGNATURE MOMENTS
         </h2>
@@ -840,7 +840,7 @@ export function Layout61JJettasSignatureMoments({
         {/* Top Header Deck Controls Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 p-3 rounded-2xl bg-black/60 border border-white/10 backdrop-blur-xl mb-8">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-black uppercase tracking-[0.3em] text-[#eeac1a]">
+            <span className="text-[11px] font-mono font-black uppercase tracking-[0.3em] text-[#5b2ee6]">
               COLLECTIBLE CARD DECK
             </span>
             <span className="text-zinc-600">•</span>
@@ -858,7 +858,7 @@ export function Layout61JJettasSignatureMoments({
                 onClick={() => setSelectedFilter(cat)}
                 className={`px-3 py-1 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   selectedFilter === cat
-                    ? "bg-[#eeac1a] text-[#171220] shadow-[0_0_15px_rgba(238,172,26,0.4)] font-black"
+                    ? "bg-[#5b2ee6] text-[#0b0912] shadow-[0_0_15px_rgba(91, 46, 230, 0.4)] font-black"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -940,8 +940,8 @@ export function Layout61JJettasSignatureMoments({
                   <div
                     className={`relative rounded-2xl p-[3px] transition-all duration-300 ${
                       isSelected
-                        ? "bg-gradient-to-b from-[#fef08a] via-[#eeac1a] to-[#b45309] shadow-[0_20px_50px_rgba(238,172,26,0.55),0_0_35px_rgba(238,172,26,0.35)] ring-2 ring-[#eeac1a]"
-                        : "bg-gradient-to-b from-[#fde68a] via-[#eeac1a] to-[#78350f] shadow-[0_15px_40px_rgba(0,0,0,0.85)] group-hover:shadow-[0_25px_60px_rgba(238,172,26,0.4)]"
+                        ? "bg-gradient-to-b from-[#b5a0ff] via-[#5b2ee6] to-[#311787] shadow-[0_20px_50px_rgba(91, 46, 230, 0.55),0_0_35px_rgba(91, 46, 230, 0.35)] ring-2 ring-[#5b2ee6]"
+                        : "bg-gradient-to-b from-[#b5a0ff] via-[#5b2ee6] to-[#1e0f52] shadow-[0_15px_40px_rgba(0,0,0,0.85)] group-hover:shadow-[0_25px_60px_rgba(91, 46, 230, 0.4)]"
                     }`}
                   >
                     {/* Inner Card Artwork */}
@@ -957,14 +957,14 @@ export function Layout61JJettasSignatureMoments({
                       {/* Top Badges */}
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
                         <MediaFormatBadge item={item} />
-                        <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-black uppercase tracking-wider bg-black/85 text-[#eeac1a] border border-[#eeac1a]/50">
+                        <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-black uppercase tracking-wider bg-black/85 text-[#5b2ee6] border border-[#5b2ee6]/50">
                           #{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                         </span>
                       </div>
 
                       {/* Play Hover Overlay */}
                       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
-                        <div className="w-14 h-14 rounded-full bg-[#eeac1a] text-[#171220] flex items-center justify-center font-bold shadow-[0_0_25px_rgba(238,172,26,0.7)] transform group-hover:scale-110 transition-transform">
+                        <div className="w-14 h-14 rounded-full bg-[#5b2ee6] text-[#0b0912] flex items-center justify-center font-bold shadow-[0_0_25px_rgba(91, 46, 230, 0.7)] transform group-hover:scale-110 transition-transform">
                           <Play className="w-7 h-7 fill-current ml-1" />
                         </div>
                       </div>
@@ -983,10 +983,10 @@ export function Layout61JJettasSignatureMoments({
 
                   {/* Card Metadata Below */}
                   <div className="pt-3.5 px-1 space-y-1 text-center">
-                    <h4 className="font-black text-sm uppercase tracking-wider text-white group-hover:text-[#eeac1a] transition-colors truncate">
+                    <h4 className="font-black text-sm uppercase tracking-wider text-white group-hover:text-[#5b2ee6] transition-colors truncate">
                       {item.title}
                     </h4>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#f4efe6]/75">
+                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#ffffff]/75">
                       {item.category === "Medley Special"
                         ? "30 SONGS • 30 MIN • 20,000 FANS"
                         : `${item.year} • ${item.credits.format || "4K CAPTURE"}`}
@@ -1017,8 +1017,8 @@ export function Layout61JJettasSignatureMoments({
                   <div
                     className={`relative rounded-2xl p-[3px] transition-all duration-300 ${
                       isSelected
-                        ? "bg-gradient-to-b from-[#fef08a] via-[#eeac1a] to-[#b45309] shadow-[0_20px_50px_rgba(238,172,26,0.45),0_0_35px_rgba(238,172,26,0.35)] ring-2 ring-[#eeac1a]"
-                        : "bg-gradient-to-b from-[#fde68a] via-[#eeac1a] to-[#78350f] shadow-[0_15px_40px_rgba(0,0,0,0.9)] group-hover:shadow-[0_20px_50px_rgba(238,172,26,0.3)]"
+                        ? "bg-gradient-to-b from-[#b5a0ff] via-[#5b2ee6] to-[#311787] shadow-[0_20px_50px_rgba(91, 46, 230, 0.45),0_0_35px_rgba(91, 46, 230, 0.35)] ring-2 ring-[#5b2ee6]"
+                        : "bg-gradient-to-b from-[#b5a0ff] via-[#5b2ee6] to-[#1e0f52] shadow-[0_15px_40px_rgba(0,0,0,0.9)] group-hover:shadow-[0_20px_50px_rgba(91, 46, 230, 0.3)]"
                     }`}
                   >
                     <div className="relative rounded-[13px] overflow-hidden bg-black aspect-[1036/1519]">
@@ -1031,13 +1031,13 @@ export function Layout61JJettasSignatureMoments({
 
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
                         <MediaFormatBadge item={item} />
-                        <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-black uppercase tracking-wider bg-black/85 text-[#eeac1a] border border-[#eeac1a]/50">
+                        <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-black uppercase tracking-wider bg-black/85 text-[#5b2ee6] border border-[#5b2ee6]/50">
                           #{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                         </span>
                       </div>
 
                       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
-                        <div className="w-14 h-14 rounded-full bg-[#eeac1a] text-[#171220] flex items-center justify-center font-bold shadow-[0_0_25px_rgba(238,172,26,0.7)] transform group-hover:scale-110 transition-transform">
+                        <div className="w-14 h-14 rounded-full bg-[#5b2ee6] text-[#0b0912] flex items-center justify-center font-bold shadow-[0_0_25px_rgba(91, 46, 230, 0.7)] transform group-hover:scale-110 transition-transform">
                           <Play className="w-7 h-7 fill-current ml-1" />
                         </div>
                       </div>
@@ -1054,10 +1054,10 @@ export function Layout61JJettasSignatureMoments({
                   </div>
 
                   <div className="pt-3.5 px-1 space-y-1 text-center">
-                    <h4 className="font-black text-sm uppercase tracking-wider text-white group-hover:text-[#eeac1a] transition-colors truncate">
+                    <h4 className="font-black text-sm uppercase tracking-wider text-white group-hover:text-[#5b2ee6] transition-colors truncate">
                       {item.title}
                     </h4>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#f4efe6]/65">
+                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#ffffff]/65">
                       {item.category === "Medley Special"
                         ? "30 SONGS • 30 MIN • 20,000 FANS"
                         : `${item.year} • ${item.credits.format || "4K CAPTURE"}`}
@@ -1081,7 +1081,7 @@ export function Layout61JJettasSignatureMoments({
               onClick={() => setSelectedFilter(cat)}
               className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 selectedFilter === cat
-                  ? "bg-[#eeac1a] text-[#171220] shadow-[0_0_15px_rgba(238,172,26,0.4)] font-black"
+                  ? "bg-[#5b2ee6] text-[#0b0912] shadow-[0_0_15px_rgba(91, 46, 230, 0.4)] font-black"
                   : "bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white border border-white/10"
               }`}
             >
@@ -1092,7 +1092,7 @@ export function Layout61JJettasSignatureMoments({
 
         {/* Center Arena Cinema Screen with Gold Bezel Frame */}
         <div ref={mainStageRef} className="space-y-6">
-          <div className="relative rounded-3xl p-[3px] bg-gradient-to-b from-[#fde68a] via-[#eeac1a] to-[#78350f] shadow-[0_30px_90px_rgba(0,0,0,0.95),0_0_40px_rgba(238,172,26,0.25)] overflow-hidden">
+          <div className="relative rounded-3xl p-[3px] bg-gradient-to-b from-[#b5a0ff] via-[#5b2ee6] to-[#1e0f52] shadow-[0_30px_90px_rgba(0,0,0,0.95),0_0_40px_rgba(91, 46, 230, 0.25)] overflow-hidden">
             <div className="rounded-[22px] overflow-hidden bg-black aspect-video relative">
               <MediaCinemaPlayer
                 item={activeItem}
@@ -1116,7 +1116,7 @@ export function Layout61JJettasSignatureMoments({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start bg-black/60 border border-white/10 rounded-2xl p-6 backdrop-blur-xl">
             <div className="lg:col-span-8 space-y-3">
               <div className="flex items-center gap-3">
-                <span className="text-[11px] font-mono font-black uppercase tracking-[0.3em] text-[#eeac1a]">
+                <span className="text-[11px] font-mono font-black uppercase tracking-[0.3em] text-[#5b2ee6]">
                   {activeItem.category} • {activeItem.year}
                 </span>
                 <span className="text-zinc-600">/</span>
@@ -1127,13 +1127,13 @@ export function Layout61JJettasSignatureMoments({
               <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-none">
                 {activeItem.title}
               </h3>
-              <p className="text-sm sm:text-base text-[#f4efe6]/80 leading-relaxed font-normal">
+              <p className="text-sm sm:text-base text-[#ffffff]/80 leading-relaxed font-normal">
                 {activeItem.synopsis}
               </p>
             </div>
 
             <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/10 pt-4 lg:pt-0 lg:pl-6 space-y-3">
-              <span className="text-[10px] font-mono font-black uppercase tracking-[0.2em] text-[#eeac1a] block">
+              <span className="text-[10px] font-mono font-black uppercase tracking-[0.2em] text-[#5b2ee6] block">
                 ARENA CREDITS & SPECS
               </span>
               <div className="space-y-1.5 text-xs font-mono">
@@ -1143,7 +1143,7 @@ export function Layout61JJettasSignatureMoments({
                 </div>
                 <div className="flex justify-between py-0.5 border-b border-white/5">
                   <span className="text-zinc-500 uppercase">VENUE</span>
-                  <span className="text-[#eeac1a] font-bold">{activeItem.credits.venue || "Soldier Field Circuit"}</span>
+                  <span className="text-[#5b2ee6] font-bold">{activeItem.credits.venue || "Soldier Field Circuit"}</span>
                 </div>
                 <div className="flex justify-between py-0.5 border-b border-white/5">
                   <span className="text-zinc-500 uppercase">FORMAT</span>
@@ -1173,7 +1173,7 @@ export function Layout61JJettasSignatureMoments({
             <div className="w-px h-4 bg-white/10" />
             <span>20</span>
             <div className="w-px h-4 bg-white/10" />
-            <span className="text-[#eeac1a] opacity-80">30</span>
+            <span className="text-[#5b2ee6] opacity-80">30</span>
             <div className="w-px h-4 bg-white/10" />
             <span>40</span>
             <div className="w-px h-4 bg-white/10" />

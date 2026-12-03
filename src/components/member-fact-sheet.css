@@ -1,10 +1,10 @@
 /* Backstage Fact Sheet (MemberFactSheetDrawer.tsx). Four levels only:
    name > section heading > value > label. Site fonts: Anton, LT Lemon, Inter. */
 .mfs {
-  --mfs-ink: #f3eef8;
-  --mfs-soft: rgba(243, 238, 248, 0.62);
-  --mfs-line: rgba(243, 238, 248, 0.14);
-  --mfs-accent: #fffbb5;
+  --mfs-ink: #ffffff;
+  --mfs-soft: rgba(255, 255, 255, 0.62);
+  --mfs-line: rgba(255, 255, 255, 0.14);
+  --mfs-accent: #e7e0fd;
   --mfs-display: var(--font-family-display, "Anton", var(--font-anton), sans-serif);
   --mfs-lemon: var(--font-family-lemon, "LTLemon", var(--font-ltlemon), cursive, sans-serif);
   --mfs-body: var(--font-family-sans, "Inter", var(--font-inter), sans-serif);
@@ -31,7 +31,7 @@
   min-height: 48px;
   padding: 0 24px;
   border-bottom: 1px solid var(--mfs-line);
-  background: #0c0a14;
+  background: #0b0912;
 }
 .mfs .mfs-bar-title {
   font-size: 11px;
@@ -83,12 +83,12 @@
   flex-direction: column;
   gap: 28px;
   padding: 24px;
-  background-color: #0e0b1ad4;
+  background-color: #0b0912d4;
   background-image:
-    radial-gradient(at 14% 10%, rgba(139, 92, 246, 0.24) 0px, transparent 52%),
-    radial-gradient(at 86% 12%, rgba(56, 189, 248, 0.16) 0px, transparent 48%),
-    radial-gradient(at 50% 48%, rgba(109, 40, 217, 0.16) 0px, transparent 58%),
-    radial-gradient(at 84% 76%, rgba(244, 114, 182, 0.13) 0px, transparent 52%);
+    radial-gradient(at 14% 10%, rgba(116, 72, 242, 0.24) 0px, transparent 52%),
+    radial-gradient(at 86% 12%, rgba(116, 72, 242, 0.16) 0px, transparent 48%),
+    radial-gradient(at 50% 48%, rgba(91, 46, 230, 0.16) 0px, transparent 58%),
+    radial-gradient(at 84% 76%, rgba(181, 160, 255, 0.13) 0px, transparent 52%);
 }
 
 /* level 1 */
@@ -208,7 +208,7 @@
     width: 76px;
     height: 76px;
     border-radius: 50%;
-    background: rgba(243, 238, 248, 0.12);
+    background: rgba(255, 255, 255, 0.12);
     object-fit: cover;
     object-position: 50% 20%;
   }

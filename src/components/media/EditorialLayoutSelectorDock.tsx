@@ -238,13 +238,13 @@ export default function EditorialLayoutSelectorDock({
     <>
       {/* ── Prominent Top Floating Layout Bar (Always visible right under header) ── */}
       <div className="fixed top-20 sm:top-22 left-1/2 -translate-x-1/2 z-[45] pointer-events-auto w-full max-w-4xl px-3">
-        <div className="flex items-center justify-between gap-2 p-1.5 sm:p-2 rounded-2xl bg-black/85 hover:bg-black/95 border border-purple-500/40 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_25px_rgba(158,109,233,0.3)] transition-all">
+        <div className="flex items-center justify-between gap-2 p-1.5 sm:p-2 rounded-2xl bg-black/85 hover:bg-black/95 border border-purple-500/40 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.9),0_0_25px_rgba(116, 72, 242, 0.3)] transition-all">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="flex items-center justify-center w-6 h-6 rounded-xl bg-[#9e6de9] text-white shrink-0 shadow-[0_0_12px_rgba(158,109,233,0.6)]">
+            <span className="flex items-center justify-center w-6 h-6 rounded-xl bg-[#7448f2] text-white shrink-0 shadow-[0_0_12px_rgba(116, 72, 242, 0.6)]">
               <Sparkles className="w-3.5 h-3.5 fill-current" />
             </span>
             <div className="flex items-baseline gap-2 min-w-0">
-              <span className="text-[10px] sm:text-xs font-mono font-black uppercase text-[#eeac1a] tracking-wider shrink-0">
+              <span className="text-[10px] sm:text-xs font-mono font-black uppercase text-[#5b2ee6] tracking-wider shrink-0">
                 LAYOUT {currentLayout.number}/20
               </span>
               <span className="text-xs sm:text-sm font-black uppercase tracking-wide truncate text-white">
@@ -278,7 +278,7 @@ export default function EditorialLayoutSelectorDock({
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              className="px-3 py-1 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-mono text-xs font-black uppercase tracking-wider shadow-[0_0_15px_rgba(158,109,233,0.5)] flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-3 py-1 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-mono text-xs font-black uppercase tracking-wider shadow-[0_0_15px_rgba(116, 72, 242, 0.5)] flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Browse 20 Layouts</span>
@@ -289,7 +289,7 @@ export default function EditorialLayoutSelectorDock({
 
       {/* ── Sleek Floating Bottom Dock ── */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[99999] pointer-events-auto max-w-[95vw]">
-        <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-full bg-black/85 hover:bg-black/95 border border-white/20 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_30px_rgba(158,109,233,0.35)] transition-all">
+        <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-full bg-black/85 hover:bg-black/95 border border-white/20 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_30px_rgba(116, 72, 242, 0.35)] transition-all">
           {/* Previous Layout Arrow */}
           <button
             type="button"
@@ -307,12 +307,12 @@ export default function EditorialLayoutSelectorDock({
             aria-label="Toggle 20 Editorial Layouts Picker"
             className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-900/60 to-black/60 hover:from-purple-800/70 hover:to-black/80 border border-purple-500/30 text-white transition-all cursor-pointer group"
           >
-            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#9e6de9] text-white shrink-0 group-hover:scale-110 transition-transform">
+            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#7448f2] text-white shrink-0 group-hover:scale-110 transition-transform">
               <Sparkles className="w-3 h-3 fill-current" />
             </span>
 
             <div className="flex items-baseline gap-1.5 sm:gap-2 text-left">
-              <span className="text-[10px] sm:text-xs font-mono font-black uppercase text-[#9e6de9] tracking-wider">
+              <span className="text-[10px] sm:text-xs font-mono font-black uppercase text-[#7448f2] tracking-wider">
                 {currentLayout.number}/20
               </span>
               <span className="text-xs sm:text-sm font-black uppercase tracking-wide truncate max-w-[140px] sm:max-w-[220px] text-white">
@@ -349,7 +349,7 @@ export default function EditorialLayoutSelectorDock({
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="relative w-full max-w-5xl max-h-[85vh] flex flex-col rounded-3xl bg-neutral-950/95 border border-white/20 shadow-[0_30px_90px_rgba(0,0,0,0.95),0_0_50px_rgba(158,109,233,0.3)] overflow-hidden"
+            className="relative w-full max-w-5xl max-h-[85vh] flex flex-col rounded-3xl bg-neutral-950/95 border border-white/20 shadow-[0_30px_90px_rgba(0,0,0,0.95),0_0_50px_rgba(116, 72, 242, 0.3)] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -393,13 +393,13 @@ export default function EditorialLayoutSelectorDock({
                     }}
                     className={`group text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                       isActive
-                        ? "bg-purple-950/40 border-purple-500 shadow-[0_0_25px_rgba(158,109,233,0.3)]"
+                        ? "bg-purple-950/40 border-purple-500 shadow-[0_0_25px_rgba(116, 72, 242, 0.3)]"
                         : "bg-white/[0.03] hover:bg-white/[0.08] border-white/10 hover:border-white/25"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="font-mono text-xs font-black text-[#eeac1a]">
+                        <span className="font-mono text-xs font-black text-[#5b2ee6]">
                           #{item.number}
                         </span>
                         <span
@@ -447,7 +447,7 @@ export default function EditorialLayoutSelectorDock({
                   setIsOpen(false);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                className="text-[#eeac1a] hover:underline font-bold uppercase cursor-pointer"
+                className="text-[#5b2ee6] hover:underline font-bold uppercase cursor-pointer"
               >
                 Reset to Flagship (#01 JJettas)
               </button>

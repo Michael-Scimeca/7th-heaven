@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FALLBACK_MEMBERS } from "@/data/bandMembers";
 import MemberFactSheetDrawer, { type BandMemberFactSheet } from "@/components/MemberFactSheetDrawer";
+import { BlurredGradientCanvasText } from "@/components/BlurredGradientCanvasText";
 import "./band-members-hero.css";
 
 const MEMBERS = [
@@ -648,9 +649,18 @@ export default function BandMembersHero({ showControls = false }: { showControls
       data-no-text-anim
       aria-labelledby="lrt-title"
     >
-      <h2 className="lrt-giant" id="lrt-title" data-hidden={selected !== null || returning}>
+      {/* Cosmic starfield + central cobalt-indigo aura spotlight behind the band */}
+      <div className="lrt-stars" aria-hidden="true" />
+      <div className="lrt-aura" aria-hidden="true" />
+
+      <h2 className="sr-only" id="lrt-title">
         Members
       </h2>
+      <BlurredGradientCanvasText
+        text="Members"
+        hidden={selected !== null || returning}
+        className="lrt-giant-canvas"
+      />
 
       <div ref={hostRef} className="lrt-canvas" aria-hidden="true" />
 

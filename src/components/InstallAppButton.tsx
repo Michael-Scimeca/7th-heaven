@@ -205,7 +205,7 @@ export function InstallAppButton({
 function IosInstallModal({ onClose, isIos }: { onClose: () => void; isIos: boolean }) {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
-      <div className="relative w-full max-w-md rounded-2xl border border-purple-500/40 bg-[#0d0d15] p-6 text-white shadow-2xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-purple-500/40 bg-[#0b0912] p-6 text-white shadow-2xl">
         <button
           type="button"
           onClick={onClose}

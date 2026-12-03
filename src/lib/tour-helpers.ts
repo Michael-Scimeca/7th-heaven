@@ -6,14 +6,14 @@ export const typeConfig: Record<
   string,
   { color: string; label: string; initial: string }
 > = {
-  // Calibrated OKLCH L=74% C=0.16 perceptual harmony scale
-  full: { color: "#bc7efc", label: "Full Band", initial: "F" }, // oklch(74% 0.165 303.9) — Signature Purple
-  unplugged: { color: "#d2a6fd", label: "Unplugged", initial: "U" }, // oklch(80% 0.115 303.9) — Acoustic Lavender
-  outdoor: { color: "#34d375", label: "Outdoor", initial: "O" }, // oklch(74% 0.165 145.0) — Fresh Emerald
-  casino: { color: "#e5a828", label: "Casino", initial: "C" }, // oklch(74% 0.160 75.0) — Warm Gold
-  tv: { color: "#2dd4ea", label: "TV", initial: "T" }, // oklch(74% 0.150 215.0) — Broadcast Cyan
-  fundraiser: { color: "#fa6b82", label: "Fundraiser", initial: "G" }, // oklch(74% 0.170 20.0) — Coral Rose
-  special: { color: "#f26cb2", label: "Special", initial: "S" }, // oklch(74% 0.170 345.0) — Magenta Pink
+  // Base Design System Palette (#0B0912 / #16121F / #F6F3FC / #5B2EE6 / #9B7DFF / #FFE11A)
+  full: { color: "#f6f3fc", label: "Full Band", initial: "F" },
+  unplugged: { color: "#9b7dff", label: "Unplugged", initial: "U" },
+  outdoor: { color: "#5b2ee6", label: "Outdoor", initial: "O" },
+  casino: { color: "#ffe11a", label: "Casino", initial: "C" },
+  tv: { color: "#cfc2fc", label: "TV", initial: "T" },
+  fundraiser: { color: "#7448f2", label: "Fundraiser", initial: "G" },
+  special: { color: "#ffe11a", label: "Special", initial: "S" },
 };
 
 export function getShowType(showOrInfo: any): string {

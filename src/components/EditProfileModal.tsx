@@ -383,7 +383,7 @@ export default function EditProfileModal() {
       />
 
       {/* Modal Dialog Card */}
-      <div className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[var(--radius-box)] border border-purple-500/30 bg-[#0c0517] text-white shadow-[0_0_50px_rgba(147,51,234,0.25)]">
+      <div className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[var(--radius-box)] border border-purple-500/30 bg-[#0b0912] text-white shadow-[0_0_50px_rgba(91, 46, 230, 0.25)]">
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-purple-500/20 px-5 py-4 sm:px-6">
           <div className="flex items-center gap-3">

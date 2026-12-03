@@ -166,7 +166,7 @@ export default function ConnectedDateCapsule({
             data-lenis-prevent-touch="true"
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}
-            className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-52 rounded-2xl border border-white/20 bg-[#0f0724] pt-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
+            className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-52 rounded-2xl border border-white/20 bg-[#0b0912] pt-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
           >
             <div
               ref={monthListRef}
@@ -235,7 +235,7 @@ export default function ConnectedDateCapsule({
             data-lenis-prevent-touch="true"
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}
-            className="absolute top-[calc(100%+8px)] right-0 z-[99999] w-36 rounded-2xl border border-white/20 bg-[#0f0724] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden
+            className="absolute top-[calc(100%+8px)] right-0 z-[99999] w-36 rounded-2xl border border-white/20 bg-[#0b0912] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden
 "
           >
             <div

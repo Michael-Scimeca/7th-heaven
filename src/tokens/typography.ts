@@ -1,17 +1,17 @@
 /**
  * 7th Heaven Design System - Typography Tokens
  *
- * Headings: 'Anton' (punchy arena rock marquee)
- * Body: 'Inter' (geometric legibility)
+ * Headings: 'Tanker' (punchy arena rock marquee)
+ * Body: 'Switzer' (clean neo-grotesque legibility)
  * Fluid clamp scales for responsive 360px -> 1440px rendering
  */
 
 export const typography = {
   fontFamily: {
-    heading: "'Anton', var(--font-anton), sans-serif",
-    display: "'Anton', var(--font-anton), sans-serif",
-    body: "'Inter', var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    sans: "'Inter', var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    heading: "var(--font-godthem), 'Godthem', 'Anton', sans-serif",
+    display: "var(--font-godthem), 'Godthem', 'Anton', sans-serif",
+    body: "var(--font-switzer), 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    sans: "var(--font-switzer), 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     lemon: "'LTLemon', var(--font-ltlemon), cursive, sans-serif",
     quisas: "'Quisas', var(--font-quisas), cursive, sans-serif",
   },
@@ -27,6 +27,7 @@ export const typography = {
     h6: "clamp(0.95rem, 0.5vw + 0.5rem, 1.15rem)",   // 15.2px -> 18.4px
     bodyLg: "1.375rem",                              // 22px
     body: "clamp(1rem, 0.3846rem + 0.9615vw, 1.25rem)", // 16px -> 20px
+    button: "0.875rem",                              // 14px — Single canonical button text size site-wide
     small: "0.875rem",                               // 14px
     caption: "0.75rem",                              // 12px
   },

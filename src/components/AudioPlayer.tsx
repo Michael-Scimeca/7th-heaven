@@ -121,9 +121,9 @@ function SoundWaveCanvas({ isPlaying }: { isPlaying: boolean }) {
       }
 
       const gradient = ctx.createLinearGradient(0, 0, W, 0);
-      gradient.addColorStop(0, "rgba(168, 85, 247, 0.15)");
-      gradient.addColorStop(0.5, "#a855f7");
-      gradient.addColorStop(1, "rgba(168, 85, 247, 0.15)");
+      gradient.addColorStop(0, "rgba(116, 72, 242, 0.15)");
+      gradient.addColorStop(0.5, "#7448f2");
+      gradient.addColorStop(1, "rgba(116, 72, 242, 0.15)");
 
       ctx.strokeStyle = gradient;
       ctx.lineWidth = 2;
@@ -778,7 +778,7 @@ export default function AudioPlayerSection() {
             {/* Permanent Custom Interactive Purple Scrollbar Track & Thumb */}
             <div
               onClick={handleSidebarTrackClick}
-              className={`transition-colors relative mb-6 ml-1 w-2.5 shrink-0 cursor-pointer overflow-hidden border border-purple-500/30 bg-purple-950/50 shadow-[0_0_8px_rgba(147,51,234,0.2)] hover:bg-purple-900/60 ${sidebarThumbHeight >= 99 ? "pointer-events-none hidden opacity-0" : "opacity-100"}`}
+              className={`transition-colors relative mb-6 ml-1 w-2.5 shrink-0 cursor-pointer overflow-hidden border border-purple-500/30 bg-purple-950/50 shadow-[0_0_8px_rgba(91, 46, 230, 0.2)] hover:bg-purple-900/60 ${sidebarThumbHeight >= 99 ? "pointer-events-none hidden opacity-0" : "opacity-100"}`}
             >
               <div
                 onMouseDown={handleSidebarThumbMouseDown}
@@ -940,7 +940,7 @@ export default function AudioPlayerSection() {
                 {/* Permanent Custom Interactive Purple Scrollbar Track & Thumb */}
                 <div
                   onClick={handleTracklistTrackClick}
-                  className={`transition-colors relative z-20 my-8 mr-2 w-2.5 shrink-0 cursor-pointer overflow-hidden border border-purple-500/30 bg-purple-950/50 shadow-[0_0_8px_rgba(147,51,234,0.2)] hover:bg-purple-900/60 ${tracklistThumbHeight >= 99 ? "pointer-events-none hidden opacity-0" : "opacity-100"}`}
+                  className={`transition-colors relative z-20 my-8 mr-2 w-2.5 shrink-0 cursor-pointer overflow-hidden border border-purple-500/30 bg-purple-950/50 shadow-[0_0_8px_rgba(91, 46, 230, 0.2)] hover:bg-purple-900/60 ${tracklistThumbHeight >= 99 ? "pointer-events-none hidden opacity-0" : "opacity-100"}`}
                 >
                   <div
                     onMouseDown={handleTracklistThumbMouseDown}
@@ -968,7 +968,7 @@ export default function AudioPlayerSection() {
               {/* Animated gradient orb */}
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <div
-                  className="h-[300px] w-[300px] animate-[orbPulse_8s_ease-in-out_infinite] opacity-10 blur-3xl bg-[radial-gradient(circle,var(--color-accent),#3b82f6,transparent)]"
+                  className="h-[300px] w-[300px] animate-[orbPulse_8s_ease-in-out_infinite] opacity-10 blur-3xl bg-[radial-gradient(circle,var(--color-accent),#7448f2,transparent)]"
                 />
               </div>
 
@@ -1097,7 +1097,7 @@ export default function AudioPlayerSection() {
                             href={activeAlbum.spotifyUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="transition-colors flex w-full flex-1 items-center justify-center gap-1.5 border border-[#1DB954] bg-[#1DB954] px-3 py-2 hover:bg-[#179a45]"
+                            className="transition-colors flex w-full flex-1 items-center justify-center gap-1.5 border border-[#4520b8] bg-[#4520b8] px-3 py-2 hover:bg-[#311787]"
                           >
                             <svg
                               width="10"
@@ -1298,7 +1298,7 @@ export default function AudioPlayerSection() {
               {/* Track Background */}
               <div className="transition-colors h-1.5 w-full overflow-hidden border border-white/10 bg-white/15 backdrop-blur-2xl group-hover:bg-white/25">
                 <div
-                  className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-[#d946ef] shadow-[0_0_8px_rgba(217,70,239,0.8)]"
+                  className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-[#7448f2] shadow-[0_0_8px_rgba(116, 72, 242, 0.8)]"
                   style={{
                     width: `${duration ? (currentTime / duration) * 100 : 0}%`,
                   }}
@@ -1306,7 +1306,7 @@ export default function AudioPlayerSection() {
               </div>
               {/* Glowing Thumb Indicator Dot */}
               <div
-                className="transition-transform pointer-events-none absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 scale-90 border-2 border-[#d946ef] bg-white shadow-[0_0_10px_#d946ef] group-hover:scale-125"
+                className="transition-transform pointer-events-none absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 scale-90 border-2 border-[#7448f2] bg-white shadow-[0_0_10px_#d946ef] group-hover:scale-125"
                 style={{
                   left: `${duration ? (currentTime / duration) * 100 : 0}%`,
                 }}
@@ -1379,7 +1379,7 @@ export default function AudioPlayerSection() {
                   {/* Track Background */}
                   <div className="transition-colors h-1.5 w-full overflow-hidden border border-white/10 bg-white/15 backdrop-blur-2xl group-hover:bg-white/25">
                     <div
-                      className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-[#d946ef] shadow-[0_0_8px_rgba(217,70,239,0.8)]"
+                      className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-[#7448f2] shadow-[0_0_8px_rgba(116, 72, 242, 0.8)]"
                       style={{
                         width: `${Math.min(100, Math.max(0, volume * 100))}%`,
                       }}
@@ -1387,7 +1387,7 @@ export default function AudioPlayerSection() {
                   </div>
                   {/* Glowing Thumb Handle */}
                   <div
-                    className="transition-transform pointer-events-none absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 scale-90 border-2 border-[#d946ef] bg-white shadow-[0_0_8px_#d946ef] group-hover:scale-125"
+                    className="transition-transform pointer-events-none absolute top-1/2 -ml-1.5 h-3.5 w-3.5 -translate-y-1/2 scale-90 border-2 border-[#7448f2] bg-white shadow-[0_0_8px_#d946ef] group-hover:scale-125"
                     style={{
                       left: `${Math.min(100, Math.max(0, volume * 100))}%`,
                     }}

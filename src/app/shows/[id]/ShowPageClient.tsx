@@ -111,8 +111,8 @@ const tierColors: Record<string, string> = {
   Platinum: "border-purple-500/40  text-[var(--color-accent)]",
 };
 const tierGlow: Record<string, string> = {
-  Gold: "shadow-[0_0_12px_rgba(234,179,8,0.2)]",
-  Platinum: "shadow-[0_0_12px_rgba(255,10,61,0.2)]",
+  Gold: "shadow-[0_0_12px_rgba(69, 32, 184, 0.2)]",
+  Platinum: "shadow-[0_0_12px_rgba(91, 46, 230, 0.2)]",
 };
 
 const MONTH_NAMES = [
@@ -731,7 +731,7 @@ export default function ShowPageClient({
 
   return (
     <main
-      className="min-h-screen bg-[#050505] pt-[123px]"
+      className="min-h-screen bg-[#000000] pt-[123px]"
       id="show-details-page"
     >
       {jsonLd && (
@@ -759,7 +759,7 @@ export default function ShowPageClient({
                 <div className="flex items-center gap-3">
                   <span className="relative flex h-3 w-3">
                     <span className="absolute inline-flex h-full w-full animate-ping bg-red-500 opacity-75" />
-                    <span className="relative inline-flex h-3 w-3 bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]" />
+                    <span className="relative inline-flex h-3 w-3 bg-red-500 shadow-[0_0_8px_rgba(116, 72, 242, 0.8)]" />
                   </span>
                   <span>
                     🎥 {feed.host} is LIVE from the show
@@ -922,7 +922,7 @@ export default function ShowPageClient({
                         className="fixed inset-0 z-30"
                         onClick={() => setCalendarMenuOpen(false)}
                       />
-                      <div className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-2 z-40 w-52 rounded-xl border border-white/10 bg-[#0d0914] p-1.5 shadow-2xl backdrop-blur-xl font-mono text-xs">
+                      <div className="absolute left-0 sm:left-auto sm:right-0 bottom-full mb-2 z-40 w-52 rounded-xl border border-white/10 bg-[#0b0912] p-1.5 shadow-2xl backdrop-blur-xl font-mono text-xs">
                         <a
                           href={gcalUrl}
                           target="_blank"
@@ -1007,7 +1007,6 @@ export default function ShowPageClient({
                 <SeventhButton
                   onClick={handleOpenUploadModal}
                   icon={false}
-                  className="text-xs"
                 >
                   📸 Upload Photo
                 </SeventhButton>
@@ -1222,7 +1221,7 @@ export default function ShowPageClient({
                     <Link
                       key={vShow.id}
                       href={`/shows/${vShow.id}`}
-                      className="group relative flex overflow-hidden rounded-2xl border border-purple-500/40 bg-gradient-to-r from-purple-950/40 via-neutral-950 to-neutral-950 p-0 shadow-lg transition-all duration-300 hover:border-[var(--color-accent)] hover:shadow-[0_0_25px_rgba(255,10,61,0.25)] hover:-translate-y-1"
+                      className="group relative flex overflow-hidden rounded-2xl border border-purple-500/40 bg-gradient-to-r from-purple-950/40 via-neutral-950 to-neutral-950 p-0 shadow-lg transition-all duration-300 hover:border-[var(--color-accent)] hover:shadow-[0_0_25px_rgba(91, 46, 230, 0.25)] hover:-translate-y-1"
                     >
                       {/* Left Ticket Stub Notch */}
                       <div className="relative flex w-24 shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-white/20 bg-purple-950/60 p-3 text-center">
@@ -1230,8 +1229,8 @@ export default function ShowPageClient({
                         <span className="text-2xl font-black text-white">{day}</span>
                         <span className="text-xs font-black uppercase text-[var(--color-accent)]">{month}</span>
                         <span className="mt-2 text-[10px] text-white/40">{vShow.date.split("-")[0]}</span>
-                        <div className="absolute -top-3 -right-3 h-6 w-6 rounded-full bg-[#050505] border border-white/10" />
-                        <div className="absolute -bottom-3 -right-3 h-6 w-6 rounded-full bg-[#050505] border border-white/10" />
+                        <div className="absolute -top-3 -right-3 h-6 w-6 rounded-full bg-[#000000] border border-white/10" />
+                        <div className="absolute -bottom-3 -right-3 h-6 w-6 rounded-full bg-[#000000] border border-white/10" />
                       </div>
 
                       {/* Right Details with Simulated Barcode */}
@@ -1379,7 +1378,7 @@ export default function ShowPageClient({
                     <Link
                       key={vShow.id}
                       href={`/shows/${vShow.id}`}
-                      className="group rounded-lg border border-emerald-500/30 bg-black/90 p-4 relative overflow-hidden transition-all hover:border-emerald-400 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]"
+                      className="group rounded-lg border border-emerald-500/30 bg-black/90 p-4 relative overflow-hidden transition-all hover:border-emerald-400 hover:shadow-[0_0_20px_rgba(69, 32, 184, 0.15)]"
                     >
                       <div className="flex items-center justify-between text-[10px] text-emerald-400/80 mb-2">
                         <span>SYS.LOC // CONFIRMED</span>
@@ -1409,7 +1408,7 @@ export default function ShowPageClient({
                     <Link
                       key={vShow.id}
                       href={`/shows/${vShow.id}`}
-                      className="group relative overflow-hidden rounded-3xl border border-white/20 bg-white/[0.04] p-6 backdrop-blur-xl transition-all duration-300 hover:border-purple-300/60 hover:bg-white/[0.08] hover:shadow-[0_0_30px_rgba(168,85,247,0.25)]"
+                      className="group relative overflow-hidden rounded-3xl border border-white/20 bg-white/[0.04] p-6 backdrop-blur-xl transition-all duration-300 hover:border-purple-300/60 hover:bg-white/[0.08] hover:shadow-[0_0_30px_rgba(116, 72, 242, 0.25)]"
                     >
                       <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 blur-2xl group-hover:scale-150 transition-transform" />
                       <div className="relative z-10 flex items-center justify-between mb-4">
@@ -1441,7 +1440,7 @@ export default function ShowPageClient({
                     <Link
                       key={vShow.id}
                       href={`/shows/${vShow.id}`}
-                      className="group relative rounded-2xl border-2 border-yellow-500/40 bg-gradient-to-b from-yellow-950/20 via-black to-neutral-950 p-5 shadow-xl transition-all hover:border-yellow-400 hover:shadow-[0_0_25px_rgba(234,179,8,0.2)]"
+                      className="group relative rounded-2xl border-2 border-yellow-500/40 bg-gradient-to-b from-yellow-950/20 via-black to-neutral-950 p-5 shadow-xl transition-all hover:border-yellow-400 hover:shadow-[0_0_25px_rgba(69, 32, 184, 0.2)]"
                     >
                       {/* Lanyard Hole */}
                       <div className="mx-auto mb-3 h-2.5 w-12 rounded-full bg-black border border-white/20" />
@@ -1601,7 +1600,7 @@ export default function ShowPageClient({
                     <Link
                       key={vShow.id}
                       href={`/shows/${vShow.id}`}
-                      className="group relative flex overflow-hidden rounded-xl border-l-4 border-l-amber-500 border-y border-r border-white/10 bg-[#111] p-5 shadow-lg transition-all hover:border-l-[var(--color-accent)] hover:bg-[#151515]"
+                      className="group relative flex overflow-hidden rounded-xl border-l-4 border-l-amber-500 border-y border-r border-white/10 bg-[#000000] p-5 shadow-lg transition-all hover:border-l-[var(--color-accent)] hover:bg-[#0b0912]"
                     >
                       <div className="flex flex-col justify-between flex-1">
                         <div className="flex items-center justify-between text-xs text-amber-400 font-mono">
@@ -1667,7 +1666,7 @@ export default function ShowPageClient({
                     <Link
                       key={vShow.id}
                       href={`/shows/${vShow.id}`}
-                      className="group rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-cyan-400 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)]"
+                      className="group rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all hover:border-cyan-400 hover:shadow-[0_0_20px_rgba(69, 32, 184, 0.15)]"
                     >
                       {/* Fake Equalizer Bars */}
                       <div className="flex items-end gap-1 h-6 mb-3">
@@ -1698,7 +1697,7 @@ export default function ShowPageClient({
                     <Link
                       key={vShow.id}
                       href={`/shows/${vShow.id}`}
-                      className="group rounded-xl border-2 border-amber-500/40 bg-black p-5 shadow-2xl transition-all hover:border-amber-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.2)]"
+                      className="group rounded-xl border-2 border-amber-500/40 bg-black p-5 shadow-2xl transition-all hover:border-amber-400 hover:shadow-[0_0_20px_rgba(91, 46, 230, 0.2)]"
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono text-amber-500 tracking-wider">
                         <span>● JUMBOTRON FEED</span>
@@ -1754,7 +1753,7 @@ export default function ShowPageClient({
                     <Link
                       key={vShow.id}
                       href={`/shows/${vShow.id}`}
-                      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-rose-950/40 via-purple-950/40 to-indigo-950/40 p-5 transition-all hover:border-rose-400/50 hover:shadow-[0_0_25px_rgba(244,63,94,0.2)]"
+                      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-rose-950/40 via-purple-950/40 to-indigo-950/40 p-5 transition-all hover:border-rose-400/50 hover:shadow-[0_0_25px_rgba(116, 72, 242, 0.2)]"
                     >
                       <div className="text-xs font-bold text-rose-300 uppercase tracking-widest">{weekday}</div>
                       <div className="text-3xl font-black text-white my-1">{month} {day}</div>
@@ -2002,7 +2001,7 @@ export default function ShowPageClient({
               }
             }}
           >
-            <div className="relative w-full max-w-lg overflow-hidden rounded-[var(--radius-box)] border border-white/15 bg-[#0e0e12] p-6 shadow-2xl sm:p-8">
+            <div className="relative w-full max-w-lg overflow-hidden rounded-[var(--radius-box)] border border-white/15 bg-[#0b0912] p-6 shadow-2xl sm:p-8">
               <button
                 type="button"
                 onClick={() => setUploadModalOpen(false)}
@@ -2295,7 +2294,7 @@ export default function ShowPageClient({
             onClick={() => setNotifyModalOpen(false)}
           >
             <div
-              className="relative w-full max-w-md overflow-hidden rounded-[var(--radius-box)] border border-purple-500/30 bg-[#0c0817] p-6 shadow-2xl font-mono"
+              className="relative w-full max-w-md overflow-hidden rounded-[var(--radius-box)] border border-purple-500/30 bg-[#0b0912] p-6 shadow-2xl font-mono"
               onClick={(e) => e.stopPropagation()}
             >
               <button

@@ -84,7 +84,7 @@ export interface GooeyDropdownProps {
 }
 
 function hexToRgba(color: string, alpha: number = 1.0): string {
-  if (!color) return "rgba(30, 24, 58, 0.96)";
+  if (!color) return "rgba(22, 18, 31, 0.96)";
   if (color.startsWith("rgba") || color.startsWith("hsla")) return color;
   let c = color.replace("#", "");
   if (c.length === 8) {
@@ -113,10 +113,10 @@ const PANEL_PADDING_Y = 8;
 export default function GooeyDropdown({
   label,
   items,
-  accentColor = "#1e183a",
+  accentColor = "#16121f",
   textColor = "#ffffff",
   panelTextColor,
-  chevronColor = "#c084fc",
+  chevronColor = "#b5a0ff",
   showChevron = true,
   transparent = true,
   glassOpacity = 0.96,
@@ -234,7 +234,7 @@ export default function GooeyDropdown({
   if (textColor && textColor !== "#ffffff") {
     customVars["--drop-text-color"] = textColor;
   }
-  if (chevronColor && chevronColor !== "#c084fc") {
+  if (chevronColor && chevronColor !== "#b5a0ff") {
     customVars["--drop-chevron-color"] = chevronColor;
   }
   if (panelTextColor) {
@@ -258,8 +258,8 @@ export default function GooeyDropdown({
           aria-haspopup="menu"
           aria-expanded={open}
           aria-label={ariaLabel}
-          className={`relative flex items-center justify-between gap-2.5 w-full cursor-pointer rounded-full px-4 py-2 text-xs font-mono font-medium tracking-wide text-purple-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_12px_rgba(0,0,0,0.4)] transition-all duration-150 hover:bg-[#130728] hover:text-white active:scale-[0.98] ${open
-            ? " text-white shadow-[0_0_18px_rgba(168,85,247,0.35)]"
+          className={`relative flex items-center justify-between gap-2.5 w-full cursor-pointer rounded-full px-4 py-2 text-xs font-mono font-medium tracking-wide text-purple-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_12px_rgba(0,0,0,0.4)] transition-all duration-150 hover:bg-[#0b0912] hover:text-white active:scale-[0.98] ${open
+            ? " text-white shadow-[0_0_18px_rgba(116, 72, 242, 0.35)]"
             : ""
             } ${buttonClassName}`}
         >
@@ -281,7 +281,7 @@ export default function GooeyDropdown({
           open && (
             <div
               data-lenis-prevent
-              className="absolute top-[calc(100%+8px)] left-0 z-[9999] w-full min-w-[280px] max-w-[360px] rounded-2xl border border-purple-500/35 bg-[#0c061e]/98 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_25px_rgba(168,85,247,0.25)] backdrop-blur-2xl duration-150 animate-in fade-in zoom-in-95"
+              className="absolute top-[calc(100%+8px)] left-0 z-[9999] w-full min-w-[280px] max-w-[360px] rounded-2xl border border-purple-500/35 bg-[#0b0912]/98 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_25px_rgba(116, 72, 242, 0.25)] backdrop-blur-2xl duration-150 animate-in fade-in zoom-in-95"
             >
               {items.length > 5 && (
                 <div className="relative mb-2.5 px-0.5">
@@ -380,7 +380,7 @@ export default function GooeyDropdown({
           aria-expanded={open}
           aria-label={ariaLabel}
           className={`relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-full px-4 py-2 text-xs font-bold tracking-wider uppercase transition-all duration-200 ${open
-            ? "border border-purple-400 bg-purple-600/35 text-white shadow-[0_0_15px_rgba(192,132,252,0.45)]"
+            ? "border border-purple-400 bg-purple-600/35 text-white shadow-[0_0_15px_rgba(181, 160, 255, 0.45)]"
             : "border border-white/15 bg-white/10 text-white/90 hover:border-white/30 hover:bg-white/15 hover:text-white"
             } ${buttonClassName}`}
         >
@@ -396,7 +396,7 @@ export default function GooeyDropdown({
         {open && (
           <div
             data-lenis-prevent
-            className="absolute top-[calc(100%+8px)] left-0 z-[9999] min-w-[300px] rounded-2xl border border-white/20 bg-[#160a28]/95 p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(192,132,252,0.25)] backdrop-blur-2xl duration-150 animate-in fade-in zoom-in-95 sm:min-w-[380px]"
+            className="absolute top-[calc(100%+8px)] left-0 z-[9999] min-w-[300px] rounded-2xl border border-white/20 bg-[#0b0912]/95 p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(181, 160, 255, 0.25)] backdrop-blur-2xl duration-150 animate-in fade-in zoom-in-95 sm:min-w-[380px]"
           >
             <div className="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2">
               <span className="text-[11px] font-bold tracking-wider text-purple-300 uppercase">
@@ -419,7 +419,7 @@ export default function GooeyDropdown({
                     closeDropdown();
                   }}
                   className={`flex cursor-pointer items-center justify-between gap-1.5 rounded-xl px-2.5 py-2 text-left text-xs font-bold transition-all ${item.selected
-                    ? "border border-purple-400 bg-purple-600/50 text-white shadow-[0_0_12px_rgba(192,132,252,0.5)]"
+                    ? "border border-purple-400 bg-purple-600/50 text-white shadow-[0_0_12px_rgba(181, 160, 255, 0.5)]"
                     : "border border-white/10 bg-white/5 text-white/80 hover:border-white/20 hover:bg-white/15 hover:text-white"
                     }`}
                 >
@@ -606,7 +606,7 @@ export default function GooeyDropdown({
                               </span>
                             )}
                             {item.selected && (
-                              <Check className="h-3.5 w-3.5 text-purple-300 drop-shadow-[0_0_6px_rgba(192,132,252,0.8)]" />
+                              <Check className="h-3.5 w-3.5 text-purple-300 drop-shadow-[0_0_6px_rgba(181, 160, 255, 0.8)]" />
                             )}
                           </span>
                         </span>

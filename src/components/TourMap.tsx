@@ -54,24 +54,24 @@ function buildGCalUrl(show: {
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${formatGCalDate(start)}/${formatGCalDate(end)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
 }
 
-// SnazzyMaps Style 227862 ("My Custom Map": Royal Purple #3d1b76 & Midnight Water #160533)
+// SnazzyMaps Style 227862 ("My Custom Map": Royal Purple #311787 & Midnight Water #0b0912)
 // NOTE: this only takes effect on a real Google Map with NO Map ID set — a Map ID
 // forces Google's cloud-based styling and silently ignores this JSON style array.
 export const SNAZZY_MAPS_227862_STYLE: google.maps.MapTypeStyle[] = [
   {
     featureType: "all",
     elementType: "geometry",
-    stylers: [{ color: "#251244" }],
+    stylers: [{ color: "#000000" }],
   },
   {
     featureType: "all",
     elementType: "labels.text.fill",
-    stylers: [{ color: "#e9d5ff" }],
+    stylers: [{ color: "#ebdffa" }],
   },
   {
     featureType: "all",
     elementType: "labels.text.stroke",
-    stylers: [{ color: "#190832" }, { weight: 2 }],
+    stylers: [{ color: "#000000" }, { weight: 2 }],
   },
   {
     featureType: "administrative.country",
@@ -81,53 +81,58 @@ export const SNAZZY_MAPS_227862_STYLE: google.maps.MapTypeStyle[] = [
   {
     featureType: "administrative.province",
     elementType: "geometry.stroke",
-    stylers: [{ color: "#9333ea" }, { weight: 1.5 }, { visibility: "on" }],
+    stylers: [{ color: "#6b24ab" }, { weight: 1.5 }, { visibility: "on" }],
   },
   {
     featureType: "administrative.locality",
     elementType: "labels.text.fill",
-    stylers: [{ color: "#f3e8ff" }],
+    stylers: [{ color: "#ffffff" }],
   },
   {
     featureType: "landscape",
     elementType: "geometry",
-    stylers: [{ color: "#251244" }],
+    stylers: [{ color: "#000000" }],
   },
   {
     featureType: "landscape.natural",
     elementType: "geometry",
-    stylers: [{ color: "#1e0b39" }],
+    stylers: [{ color: "#000000" }],
   },
   { featureType: "poi", elementType: "all", stylers: [{ visibility: "off" }] },
   {
     featureType: "road",
     elementType: "geometry",
-    stylers: [{ color: "#3b1778" }],
+    stylers: [{ color: "#310952" }],
   },
   {
     featureType: "road",
     elementType: "labels.text.fill",
-    stylers: [{ color: "#c084fc" }],
+    stylers: [{ color: "#b68ce8" }],
   },
   {
     featureType: "road.highway",
     elementType: "geometry.fill",
-    stylers: [{ color: "#7e22ce" }, { visibility: "on" }],
+    stylers: [{ color: "#6b24ab" }, { visibility: "on" }],
   },
   {
     featureType: "road.highway",
     elementType: "geometry.stroke",
-    stylers: [{ color: "#5b21b6" }],
+    stylers: [{ color: "#561487" }],
+  },
+  {
+    featureType: "road.highway",
+    elementType: "labels.icon",
+    stylers: [{ visibility: "off" }],
   },
   {
     featureType: "road.highway",
     elementType: "labels.text.fill",
-    stylers: [{ color: "#f3e8ff" }],
+    stylers: [{ color: "#ffffff" }],
   },
   {
     featureType: "road.arterial",
     elementType: "geometry",
-    stylers: [{ color: "#4c1d95" }],
+    stylers: [{ color: "#43106e" }],
   },
   {
     featureType: "transit",
@@ -137,12 +142,12 @@ export const SNAZZY_MAPS_227862_STYLE: google.maps.MapTypeStyle[] = [
   {
     featureType: "water",
     elementType: "geometry",
-    stylers: [{ color: "#0c041d" }],
+    stylers: [{ color: "#000000" }],
   },
   {
     featureType: "water",
     elementType: "labels.text.fill",
-    stylers: [{ color: "#a855f7" }],
+    stylers: [{ color: "#6b24ab" }],
   },
 ];
 
@@ -323,15 +328,15 @@ export default function TourMap({
     (dateRange[0] > minShowTime || dateRange[1] < maxShowTime);
 
   // ── Directional Map Gradient Customizer states ──
-  const [mapGradTop] = useState(true);
-  const [mapGradBottom] = useState(true);
+  const [mapGradTop] = useState(false);
+  const [mapGradBottom] = useState(false);
   const [mapGradLeft] = useState(false);
   const [mapGradRight] = useState(false);
 
   const [mapGradSize] = useState(23); // %
   const [mapGradOpacity] = useState(0.691); // 0..1 → *0.75 = 0.518
   const [mapGradMidstop] = useState(35); // %
-  const mapGradColor = "rgba(10,10,12,1)";
+  const mapGradColor = "rgba(11, 9, 18, 1)";
   // Load the Google Maps API once the browser is idle (or after a short fallback delay)
   // rather than the instant this component mounts. TourMap already mounts lazily via
   // <LazySection>, but that trigger fires as soon as the section is within 100px of the
@@ -850,9 +855,9 @@ export default function TourMap({
         firstShow.info?.toLowerCase().includes("21+");
 
       const ageBadge = isAllAges
-        ? `<span style="font-size:10px; font-weight:800; background:rgba(34,197,94,0.15); color:#22c55e; border:1px solid rgba(34,197,94,0.3); padding:2px 6px; border-radius:4px; text-transform:; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:2px; height:18px;">👶 All Ages</span>`
+        ? `<span style="font-size:10px; font-weight:800; background:rgba(69, 32, 184, 0.15); color:#4520b8; border:1px solid rgba(69, 32, 184, 0.3); padding:2px 6px; border-radius:4px; text-transform:; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:2px; height:18px;">👶 All Ages</span>`
         : is21Plus
-          ? `<span style="font-size:10px; font-weight:800; background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.3); padding:2px 6px; border-radius:4px; text-transform:; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:2px; height:18px;">🔞 21+</span>`
+          ? `<span style="font-size:10px; font-weight:800; background:rgba(116, 72, 242, 0.15); color:#7448f2; border:1px solid rgba(116, 72, 242, 0.3); padding:2px 6px; border-radius:4px; text-transform:; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:2px; height:18px;">🔞 21+</span>`
           : "";
 
       const tooltipShowText =
@@ -873,18 +878,18 @@ export default function TourMap({
       </div>`;
 
       const tooltipCardHtml = `<div class="custom-tooltip-card">
-        <div style="background:rgba(8, 8, 18, 0.96); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); color:white; padding:12px 16px; width:max-content; min-width:230px; border:1px solid ${cfg.color}aa; font-family:system-ui,sans-serif; border-radius:8px; box-shadow:0 3px 9px #00000033; position:relative; text-align:left;">
+        <div style="background:rgba(11, 9, 18, 0.96); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); color:white; padding:12px 16px; width:max-content; min-width:230px; border:1px solid ${cfg.color}aa; font-family:system-ui,sans-serif; border-radius:8px; box-shadow:0 3px 9px #00000033; position:relative; text-align:left;">
           <div style="font-weight:800; font-size:15px; margin-bottom:4px; color:white; line-height:1.2;">${v.venue}</div>
           <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-bottom:8px;">📍 ${v.city}, ${v.state}</div>
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
             ${tooltipShowText}
             ${ageBadge}
           </div>
-          ${firstShow.parkingInfo ? `<div style="font-size:10px; color:#38bdf8; margin-bottom:6px; font-weight:700; display:flex; align-items:center; gap:4px;">🅿️ ${firstShow.parkingInfo}</div>` : ""}
+          ${firstShow.parkingInfo ? `<div style="font-size:10px; color:#7448f2; margin-bottom:6px; font-weight:700; display:flex; align-items:center; gap:4px;">🅿️ ${firstShow.parkingInfo}</div>` : ""}
           ${isHappening
-          ? '<div style="font-size:10px; margin-top:6px; margin-bottom:6px; color:#ef4444; font-weight:800; text-transform:; letter-spacing:1.5px; display:inline-flex; align-items:center; gap:4px;"><span style="width:6px; height:6px; background-color:#ef4444; border-radius:50%; display:inline-block;"></span>🔴 Happening Now</div>'
+          ? '<div style="font-size:10px; margin-top:6px; margin-bottom:6px; color:#7448f2; font-weight:800; text-transform:; letter-spacing:1.5px; display:inline-flex; align-items:center; gap:4px;"><span style="width:6px; height:6px; background-color:#7448f2; border-radius:50%; display:inline-block;"></span>🔴 Happening Now</div>'
           : isNext
-            ? '<div style="font-size:10px; margin-top:6px; margin-bottom:6px; color:#a855f7; font-weight:800; text-transform:; letter-spacing:1.5px;">⚡ Up Next</div>'
+            ? '<div style="font-size:10px; margin-top:6px; margin-bottom:6px; color:#7448f2; font-weight:800; text-transform:; letter-spacing:1.5px;">⚡ Up Next</div>'
             : ""
         }
 
@@ -902,7 +907,7 @@ export default function TourMap({
           <!-- Arrow border -->
           <div style="position:absolute; top:100%; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid ${cfg.color}aa; z-index:1; pointer-events:none;"></div>
           <!-- Arrow fill -->
-          <div style="position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(-1px); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid rgba(8, 8, 18, 0.96); z-index:2; pointer-events:none;"></div>
+          <div style="position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(-1px); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid rgba(11, 9, 18, 0.96); z-index:2; pointer-events:none;"></div>
         </div>
       </div>`;
 
@@ -918,9 +923,9 @@ export default function TourMap({
             s.info?.toLowerCase().includes("21 &") ||
             s.info?.toLowerCase().includes("21+");
           const sAgeBadge = sIsAllAges
-            ? `<span style="font-size:9px; font-weight:800; background:rgba(34,197,94,0.15); color:#22c55e; border:1px solid rgba(34,197,94,0.2); padding:1px 4px; border-radius:3px; text-transform:; margin-left:6px; display:inline-block; vertical-align:middle; line-height:1;">All Ages</span>`
+            ? `<span style="font-size:9px; font-weight:800; background:rgba(69, 32, 184, 0.15); color:#4520b8; border:1px solid rgba(69, 32, 184, 0.2); padding:1px 4px; border-radius:3px; text-transform:; margin-left:6px; display:inline-block; vertical-align:middle; line-height:1;">All Ages</span>`
             : sIs21Plus
-              ? `<span style="font-size:9px; font-weight:800; background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.2); padding:1px 4px; border-radius:3px; text-transform:; margin-left:6px; display:inline-block; vertical-align:middle; line-height:1;">21+</span>`
+              ? `<span style="font-size:9px; font-weight:800; background:rgba(116, 72, 242, 0.15); color:#7448f2; border:1px solid rgba(116, 72, 242, 0.2); padding:1px 4px; border-radius:3px; text-transform:; margin-left:6px; display:inline-block; vertical-align:middle; line-height:1;">21+</span>`
               : "";
           const timeText = s.playTime
             ? `Plays: ${s.playTime}${s.time ? ` (Event: ${s.time})` : ""}`
@@ -934,7 +939,7 @@ export default function TourMap({
               ${sAgeBadge}
             </div>
             ${s.info ? `<div style="font-size:10px; color:rgba(255,255,255,0.7); margin-top:2px;">${s.info}</div>` : ""}
-            ${s.parkingInfo ? `<div style="font-size:10px; color:#38bdf8; margin-top:3px; font-weight:600;">🅿️ Parking: ${s.parkingInfo}</div>` : ""}
+            ${s.parkingInfo ? `<div style="font-size:10px; color:#7448f2; margin-top:3px; font-weight:600;">🅿️ Parking: ${s.parkingInfo}</div>` : ""}
             ${s.websiteUrl
               ? `
               <div style="margin-top:4px;">
@@ -951,7 +956,7 @@ export default function TourMap({
         .join("");
 
       const popupHtml = `
-        <div style="background:#080812; color:white; padding:14px 16px; min-width:230px; max-width:290px; max-height:300px; overflow-y:auto; border:1px solid ${cfg.color}44; font-family:system-ui,sans-serif; border-radius:8px;">
+        <div style="background:#0b0912; color:white; padding:14px 16px; min-width:230px; max-width:290px; max-height:300px; overflow-y:auto; border:1px solid ${cfg.color}44; font-family:system-ui,sans-serif; border-radius:8px;">
           <div style="font-weight:800; font-size:15px; margin-bottom:3px;">${v.venue}</div>
           <div style="font-size:11px; color:rgba(255,255,255,0.5); margin-bottom:12px;">${v.city}, ${v.state}</div>
 
@@ -959,7 +964,7 @@ export default function TourMap({
             ${showsListHtml}
           </div>
 
-          ${isNext ? '<div style="font-size:9px; margin-bottom:10px; color:#a855f7; font-weight:700; text-transform:; letter-spacing:2px;">⚡ Up Next</div>' : ""}
+          ${isNext ? '<div style="font-size:9px; margin-bottom:10px; color:#7448f2; font-weight:700; text-transform:; letter-spacing:2px;">⚡ Up Next</div>' : ""}
           <div style="display:flex; flex-direction:column; gap:8px;">
             ${directionsHtml}
             <div style="display:flex; gap:6px;">
@@ -1077,19 +1082,10 @@ export default function TourMap({
   }, []);
 
   return (
-    <div
-      className="tour-map-canvas relative z-10 w-full"
-      style={{
-        transform: "translateZ(0)",
-        backfaceVisibility: "hidden",
-        WebkitBackfaceVisibility: "hidden",
-        border: "none",
-        outline: "none",
-      }}
-    >
+    <div className="tour-map-canvas relative w-full">
       <div
         ref={mapRef}
-        className={`map-masked-tiles absolute inset-0 h-full w-full ${isLoaded ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`map-masked-tiles tour-map-feathered-mask tour-map-grain-bleed absolute inset-0 h-full w-full ${isLoaded ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
 
       {/* ── Gradient Mask Edge Overlays ── */}
@@ -1149,14 +1145,14 @@ export default function TourMap({
               className="absolute inset-0 animate-spin"
               style={{ animationDuration: "3.5s" }}
             >
-              <span className="absolute top-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#4285F4] shadow-[0_0_10px_#4285F4]" />
-              <span className="absolute top-1/2 right-0 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#EA4335] shadow-[0_0_10px_#EA4335]" />
-              <span className="absolute bottom-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#FBBC05] shadow-[0_0_10px_#FBBC05]" />
-              <span className="absolute top-1/2 left-0 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#34A853] shadow-[0_0_10px_#34A853]" />
+              <span className="absolute top-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#7448f2] shadow-[0_0_10px_#4285F4]" />
+              <span className="absolute top-1/2 right-0 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#5b2ee6] shadow-[0_0_10px_#EA4335]" />
+              <span className="absolute bottom-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#5b2ee6] shadow-[0_0_10px_#FBBC05]" />
+              <span className="absolute top-1/2 left-0 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#4520b8] shadow-[0_0_10px_#34A853]" />
             </div>
 
             {/* Center Glowing Google Maps Pin Icon */}
-            <div className="relative z-10 flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl border border-purple-400/50 bg-gradient-to-br from-purple-600 to-indigo-900 shadow-[0_0_30px_rgba(168,85,247,0.6)]">
+            <div className="relative z-10 flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl border border-purple-400/50 bg-gradient-to-br from-purple-600 to-indigo-900 shadow-[0_0_30px_rgba(116, 72, 242, 0.6)]">
               <svg
                 width="24"
                 height="24"
@@ -1185,7 +1181,7 @@ export default function TourMap({
           {/* Animated 4-Color Google Shimmer Progress Bar */}
           <div className="relative h-1.5 w-56 overflow-hidden rounded-full border border-white/10 bg-white/10 p-0.5">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC05] to-[#34A853] shadow-[0_0_12px_rgba(66,133,244,0.7)]"
+              className="h-full rounded-full bg-gradient-to-r from-[#7448f2] via-[#5b2ee6] via-[#5b2ee6] to-[#4520b8] shadow-[0_0_12px_rgba(116, 72, 242, 0.7)]"
               style={{ width: `${isLoaded ? 100 : loadProgress}%` }}
             />
           </div>
@@ -1200,7 +1196,7 @@ export default function TourMap({
           {/* Left Map Controls: Show Types & Date Range Zoom */}
           <div className="pointer-events-auto flex max-w-[calc(100%-60px)] flex-wrap items-end gap-2 sm:max-w-[calc(100%-100px)] sm:gap-3 lg:max-w-none">
             {/* Legend / Show Types - Always Visible Box on Desktop, Hidden on Mobile/Tablet */}
-            <div className="hidden max-w-full rounded-2xl border border-purple-500/40 bg-[#0c0621]/95 p-3 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-4.5 lg:block">
+            <div className="hidden max-w-full rounded-2xl border border-purple-500/40 bg-[#0b0912]/95 p-3 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-4.5 lg:block">
               <div className="mb-2 flex items-center justify-between gap-2 border-b border-white/10 pb-1.5 sm:mb-3.5 sm:gap-3 sm:pb-2.5">
                 <div className="flex items-center gap-2 sm:gap-2.5">
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/10 bg-white/5 sm:h-8 sm:w-8">
@@ -1235,10 +1231,10 @@ export default function TourMap({
                   const isAnySelected = selectedTypes.size > 0;
                   const isActive = !isAnySelected || isSelected;
                   const isLightColor =
-                    cfg.color === "#9333ea" ||
-                    cfg.color === "#eab308" ||
-                    cfg.color === "#22c55e" ||
-                    cfg.color === "#06b6d4";
+                    cfg.color === "#5b2ee6" ||
+                    cfg.color === "#4520b8" ||
+                    cfg.color === "#4520b8" ||
+                    cfg.color === "#4520b8";
                   const textColor = isLightColor ? "#000000" : "#ffffff";
                   const showLetter =
                     key === "unplugged"
@@ -1336,7 +1332,7 @@ export default function TourMap({
               type="button"
               aria-label="Zoom In"
               title="Zoom In"
-              className="transition-colors flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-l from-[#581ed0] to-[#8b5cf6] bg-[size:200%_100%] bg-[position:100%] select-none hover:text-white active:scale-95 sm:h-12 sm:w-12 md:h-10 md:w-10"
+              className="transition-colors flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-l from-[#4520b8] to-[#7448f2] bg-[size:200%_100%] bg-[position:100%] select-none hover:text-white active:scale-95 sm:h-12 sm:w-12 md:h-10 md:w-10"
             >
               <svg
                 className="h-4 w-4"
@@ -1356,7 +1352,7 @@ export default function TourMap({
               type="button"
               aria-label="Zoom Out"
               title="Zoom Out"
-              className="transition-colors flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-l from-[#581ed0] to-[#8b5cf6] bg-[size:200%_100%] bg-[position:100%] select-none hover:text-white active:scale-95 sm:h-12 sm:w-12 md:h-10 md:w-10"
+              className="transition-colors flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-l from-[#4520b8] to-[#7448f2] bg-[size:200%_100%] bg-[position:100%] select-none hover:text-white active:scale-95 sm:h-12 sm:w-12 md:h-10 md:w-10"
             >
               <svg
                 className="h-4 w-4"
@@ -1398,7 +1394,7 @@ export default function TourMap({
             <div
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="custom-scrollbar flex max-h-[85vh] w-[360px] max-w-[90vw] flex-col gap-4 overflow-y-auto rounded-2xl border border-purple-500/40 bg-[#0c0621]/95 p-4.5 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-5"
+              className="custom-scrollbar flex max-h-[85vh] w-[360px] max-w-[90vw] flex-col gap-4 overflow-y-auto rounded-2xl border border-purple-500/40 bg-[#0b0912]/95 p-4.5 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-5"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -1536,7 +1532,7 @@ export default function TourMap({
             <div
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="custom-scrollbar flex max-h-[85vh] w-[360px] max-w-[90vw] flex-col gap-4 overflow-y-auto rounded-2xl border border-purple-500/40 bg-[#0c0621]/95 p-4.5 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-5"
+              className="custom-scrollbar flex max-h-[85vh] w-[360px] max-w-[90vw] flex-col gap-4 overflow-y-auto rounded-2xl border border-purple-500/40 bg-[#0b0912]/95 p-4.5 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-5"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -1566,10 +1562,10 @@ export default function TourMap({
                 {(["mobile", "tablet", "desktop"] as const).map((device) => {
                   const activeClasses =
                     device === "mobile"
-                      ? "max-md:border-2 max-md:border-purple-500 max-md:bg-[#160a36] max-md:shadow-[0_0_15px_rgba(168,85,247,0.3)] md:border-white/10 md:bg-[#130d2d]/80"
+                      ? "max-md:border-2 max-md:border-purple-500 max-md:bg-[#16121f] max-md:shadow-[0_0_15px_rgba(116, 72, 242, 0.3)] md:border-white/10 md:bg-[#16121f]/80"
                       : device === "tablet"
-                        ? "md:max-lg:border-2 md:max-lg:border-purple-500 md:max-lg:bg-[#160a36] md:max-lg:shadow-[0_0_15px_rgba(168,85,247,0.3)] max-md:border-white/10 max-md:bg-[#130d2d]/80 lg:border-white/10 lg:bg-[#130d2d]/80"
-                        : "lg:border-2 lg:border-purple-500 lg:bg-[#160a36] lg:shadow-[0_0_15px_rgba(168,85,247,0.3)] max-lg:border-white/10 max-lg:bg-[#130d2d]/80";
+                        ? "md:max-lg:border-2 md:max-lg:border-purple-500 md:max-lg:bg-[#16121f] md:max-lg:shadow-[0_0_15px_rgba(116, 72, 242, 0.3)] max-md:border-white/10 max-md:bg-[#16121f]/80 lg:border-white/10 lg:bg-[#16121f]/80"
+                        : "lg:border-2 lg:border-purple-500 lg:bg-[#16121f] lg:shadow-[0_0_15px_rgba(116, 72, 242, 0.3)] max-lg:border-white/10 max-lg:bg-[#16121f]/80";
 
                   const icon =
                     device === "mobile"
@@ -1706,7 +1702,7 @@ export default function TourMap({
             <div
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="custom-scrollbar flex max-h-[85vh] w-[360px] max-w-[90vw] flex-col gap-4 overflow-y-auto rounded-2xl border border-purple-500/40 bg-[#0c0621]/95 p-4.5 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-5"
+              className="custom-scrollbar flex max-h-[85vh] w-[360px] max-w-[90vw] flex-col gap-4 overflow-y-auto rounded-2xl border border-purple-500/40 bg-[#0b0912]/95 p-4.5 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-5"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2.5">
@@ -1746,10 +1742,10 @@ export default function TourMap({
                   const isAnySelected = selectedTypes.size > 0;
                   const isActive = !isAnySelected || isSelected;
                   const isLightColor =
-                    cfg.color === "#9333ea" ||
-                    cfg.color === "#eab308" ||
-                    cfg.color === "#22c55e" ||
-                    cfg.color === "#06b6d4";
+                    cfg.color === "#5b2ee6" ||
+                    cfg.color === "#4520b8" ||
+                    cfg.color === "#4520b8" ||
+                    cfg.color === "#4520b8";
                   const textColor = isLightColor ? "#000000" : "#ffffff";
                   const showLetter =
                     key === "unplugged"

@@ -314,10 +314,10 @@ export default function PixelFireplaceCanvas({
   sparkScale = 0.1,
   paletteTheme = 0,
   useCustomColors = false,
-  colorBaseHex = "#151150",
-  colorMidHex = "#611EBD",
-  colorCoreHex = "#FF7A29",
-  colorSparkHex = "#FF6124",
+  colorBaseHex = "#1e0f52",
+  colorMidHex = "#4520b8",
+  colorCoreHex = "#7448f2",
+  colorSparkHex = "#5b2ee6",
 }: PixelFireplaceCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -525,10 +525,10 @@ export default function PixelFireplaceCanvas({
       gl.uniform1i(uPaletteTheme, propsRef.current.paletteTheme);
       gl.uniform1i(uUseCustomColors, propsRef.current.useCustomColors ? 1 : 0);
 
-      const baseRgb = hexToRgb(propsRef.current.colorBaseHex || "#151150");
-      const midRgb = hexToRgb(propsRef.current.colorMidHex || "#611EBD");
-      const coreRgb = hexToRgb(propsRef.current.colorCoreHex || "#FF7A29");
-      const sparkRgb = hexToRgb(propsRef.current.colorSparkHex || "#FF6124");
+      const baseRgb = hexToRgb(propsRef.current.colorBaseHex || "#1e0f52");
+      const midRgb = hexToRgb(propsRef.current.colorMidHex || "#4520b8");
+      const coreRgb = hexToRgb(propsRef.current.colorCoreHex || "#7448f2");
+      const sparkRgb = hexToRgb(propsRef.current.colorSparkHex || "#5b2ee6");
 
       gl.uniform3f(uColorBase, baseRgb[0], baseRgb[1], baseRgb[2]);
       gl.uniform3f(uColorMid, midRgb[0], midRgb[1], midRgb[2]);

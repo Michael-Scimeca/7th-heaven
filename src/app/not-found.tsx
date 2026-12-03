@@ -2,7 +2,7 @@ import SeventhButton from "@/components/SeventhButton";
 
 export default function NotFound() {
   return (
-    <main className="site-container relative flex min-h-screen items-center justify-center overflow-hidden bg-[rgb(10,10,15)]">
+    <main className="site-container relative flex min-h-screen items-center justify-center overflow-hidden bg-[rgb(11, 9, 18)]">
       {/* Background ambient */}
       <div className="pointer-events-none absolute top-1/3 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-lg bg-[var(--color-accent)] opacity-[0.04] blur-3xl" />
 
@@ -10,7 +10,7 @@ export default function NotFound() {
         {/* Glitch 404 number */}
         <div className="relative mb-8">
           <h1
-            className="text-transparent select-none [-webkit-text-stroke:2px_rgba(255,10,61,0.3)]"
+            className="text-transparent select-none [-webkit-text-stroke:2px_rgba(91, 46, 230, 0.3)]"
           >
             404
           </h1>

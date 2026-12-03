@@ -94,7 +94,7 @@ export default function ChatInputBar({
             aria-label="Send message"
             type="submit"
             disabled={disabled || !value.trim()}
-            className="btn-interactive flex h-11 w-11 cursor-pointer items-center justify-center bg-purple-700/50 shadow-[0_0_10px_rgba(147,51,234,0.2)] disabled:opacity-30"
+            className="btn-interactive flex h-11 w-11 cursor-pointer items-center justify-center bg-purple-700/50 shadow-[0_0_10px_rgba(91, 46, 230, 0.2)] disabled:opacity-30"
           >
             <svg
               width="16"

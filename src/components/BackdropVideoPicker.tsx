@@ -151,7 +151,7 @@ export default function BackdropVideoPicker({ onClose }: { onClose: () => void }
       role="dialog"
       aria-label="Choose a background video"
       data-lenis-prevent="true"
-      className="fixed bottom-8 left-[200px] z-[999999] flex max-h-[80vh] w-[min(760px,calc(100vw-216px))] flex-col overflow-hidden rounded-xl border border-white/25 bg-[#100e14]/95 text-white backdrop-blur-md max-sm:left-2 max-sm:w-[calc(100vw-16px)]"
+      className="fixed bottom-8 left-[200px] z-[999999] flex max-h-[80vh] w-[min(760px,calc(100vw-216px))] flex-col overflow-hidden rounded-xl border border-white/25 bg-[#0b0912]/95 text-white backdrop-blur-md max-sm:left-2 max-sm:w-[calc(100vw-16px)]"
     >
       <div className="flex items-center gap-2 border-b border-white/15 p-3">
         <h2 className="m-0 mr-auto font-sans text-sm font-bold">Background videos ({clips.length})</h2>
@@ -166,7 +166,7 @@ export default function BackdropVideoPicker({ onClose }: { onClose: () => void }
         <button
           type="button"
           onClick={onClose}
-          className="cursor-pointer rounded border border-white/25 bg-transparent px-2 py-1 text-xs text-white hover:border-[#f5b942]"
+          className="cursor-pointer rounded border border-white/25 bg-transparent px-2 py-1 text-xs text-white hover:border-[#7448f2]"
         >
           Close
         </button>
@@ -175,7 +175,7 @@ export default function BackdropVideoPicker({ onClose }: { onClose: () => void }
         {groups.length === 0 && <p className="m-0 text-sm text-white/80">No videos match that search.</p>}
         {groups.map(([group, list]) => (
           <section key={group} className="mb-4">
-            <h3 className="m-0 mb-2 font-sans text-xs font-bold text-[#fffbb5]">{group}</h3>
+            <h3 className="m-0 mb-2 font-sans text-xs font-bold text-[#e7e0fd]">{group}</h3>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {list.map((clip) => (
                 <button
@@ -183,7 +183,7 @@ export default function BackdropVideoPicker({ onClose }: { onClose: () => void }
                   type="button"
                   aria-pressed={current === clip.src}
                   onClick={() => choose(clip.src)}
-                  className={`cursor-pointer overflow-hidden rounded-md border-2 bg-transparent p-0 text-left text-white ${current === clip.src ? "border-[#f5b942]" : "border-transparent hover:border-white/50"}`}
+                  className={`cursor-pointer overflow-hidden rounded-md border-2 bg-transparent p-0 text-left text-white ${current === clip.src ? "border-[#7448f2]" : "border-transparent hover:border-white/50"}`}
                 >
                   <Thumbnail src={clip.src} />
                   <span className="block truncate px-1 py-1 text-[11px]">{clip.title}</span>

@@ -341,7 +341,7 @@ export default function PaymentTestShopPage() {
 
         {/* ── Credit System Setup & Architecture Discussion ── */}
         {isAdmin && showCreditGuide && (
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-emerald-500/40 bg-[#0a0f1d] p-6 shadow-2xl">
+          <div className="relative mb-8 overflow-hidden rounded-2xl border border-emerald-500/40 bg-[#0b0912] p-6 shadow-2xl">
             <div className="mb-6 flex items-center justify-between border-b border-emerald-500/20 pb-4">
               <div className="flex items-center gap-3">
                 <span className="text-2xl">💳</span>
@@ -440,7 +440,7 @@ export default function PaymentTestShopPage() {
 
         {/* ── Store Features Breakdown ── */}
         {isAdmin && showLimitations && (
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-purple-500/30 bg-[#0e0e18] p-6">
+          <div className="relative mb-8 overflow-hidden rounded-2xl border border-purple-500/30 bg-[#0b0912] p-6">
             <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <h3>7th Heaven Direct Store Features &amp; Architecture</h3>
@@ -545,7 +545,7 @@ export default function PaymentTestShopPage() {
 
         {/* ── Roadmap: features buildable on North's actual API suite ── */}
         {isAdmin && showRoadmap && (
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#0e0e18] p-6">
+          <div className="relative mb-8 overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#0b0912] p-6">
             <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <h3>
@@ -738,7 +738,7 @@ export default function PaymentTestShopPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-2xl">
           <div
             data-lenis-prevent
-            className="custom-scrollbar max-h-[90vh] w-full max-w-lg flex flex-col gap-4 overflow-y-auto border border-white/[0.12] bg-[#0e0e18] p-6 shadow-[0_0_50px_rgba(0,0,0,0.5)] sm:p-8"
+            className="custom-scrollbar max-h-[90vh] w-full max-w-lg flex flex-col gap-4 overflow-y-auto border border-white/[0.12] bg-[#0b0912] p-6 shadow-[0_0_50px_rgba(0,0,0,0.5)] sm:p-8"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h2>My Cart</h2>

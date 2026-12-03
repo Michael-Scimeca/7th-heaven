@@ -50,74 +50,74 @@ import { DotChevronRight } from "@/components/ui/DotArrow";
 const COLOR_SCHEMES = {
   pink: {
     border: "border-pink-400/60 hover:border-pink-300",
-    bg: "bg-[#250d1a]/95",
+    bg: "bg-[#0b0912]/95",
     text: "text-pink-300",
     badge: "bg-pink-500/25 text-pink-200 border-pink-500/40",
-    glow: "shadow-[0_0_25px_rgba(236,72,153,0.3)]",
-    lineColor: "#ec4899",
+    glow: "shadow-[0_0_25px_rgba(116, 72, 242, 0.3)]",
+    lineColor: "#7448f2",
     dot: "bg-pink-400",
   },
   teal: {
     border: "border-teal-400/60 hover:border-teal-300",
-    bg: "bg-[#092220]/95",
+    bg: "bg-[#0b0912]/95",
     text: "text-teal-300",
     badge: "bg-teal-500/25 text-teal-200 border-teal-500/40",
-    glow: "shadow-[0_0_25px_rgba(20,184,166,0.3)]",
-    lineColor: "#14b8a6",
+    glow: "shadow-[0_0_25px_rgba(69, 32, 184, 0.3)]",
+    lineColor: "#4520b8",
     dot: "bg-teal-400",
   },
   blue: {
     border: "border-sky-400/60 hover:border-sky-300",
-    bg: "bg-[#091e30]/95",
+    bg: "bg-[#16121f]/95",
     text: "text-sky-300",
     badge: "bg-sky-500/25 text-sky-200 border-sky-500/40",
-    glow: "shadow-[0_0_25px_rgba(56,189,248,0.3)]",
-    lineColor: "#38bdf8",
+    glow: "shadow-[0_0_25px_rgba(116, 72, 242, 0.3)]",
+    lineColor: "#7448f2",
     dot: "bg-sky-400",
   },
   gold: {
     border: "border-amber-400/60 hover:border-amber-300",
-    bg: "bg-[#241a08]/95",
+    bg: "bg-[#0b0912]/95",
     text: "text-amber-300",
     badge: "bg-amber-500/25 text-amber-200 border-amber-500/40",
-    glow: "shadow-[0_0_25px_rgba(245,158,11,0.3)]",
-    lineColor: "#f59e0b",
+    glow: "shadow-[0_0_25px_rgba(91, 46, 230, 0.3)]",
+    lineColor: "#5b2ee6",
     dot: "bg-amber-400",
   },
   purple: {
     border: "border-purple-400/60 hover:border-purple-300",
-    bg: "bg-[#1d0d2a]/95",
+    bg: "bg-[#0b0912]/95",
     text: " ",
     badge: "bg-purple-500/25 text-purple-200 border-purple-500/40",
-    glow: "shadow-[0_0_25px_rgba(168,85,247,0.3)]",
-    lineColor: "#a855f7",
+    glow: "shadow-[0_0_25px_rgba(116, 72, 242, 0.3)]",
+    lineColor: "#7448f2",
     dot: "bg-purple-400",
   },
   peach: {
     border: "border-orange-400/60 hover:border-orange-300",
-    bg: "bg-[#28150a]/95",
+    bg: "bg-[#0b0912]/95",
     text: "text-orange-300",
     badge: "bg-orange-500/25 text-orange-200 border-orange-500/40",
-    glow: "shadow-[0_0_25px_rgba(249,115,22,0.3)]",
-    lineColor: "#f97316",
+    glow: "shadow-[0_0_25px_rgba(91, 46, 230, 0.3)]",
+    lineColor: "#5b2ee6",
     dot: "bg-orange-400",
   },
   emerald: {
     border: "border-emerald-400/60 hover:border-emerald-300",
-    bg: "bg-[#082216]/95",
+    bg: "bg-[#0b0912]/95",
     text: "text-emerald-300",
     badge: "bg-emerald-500/25 text-emerald-200 border-emerald-500/40",
-    glow: "shadow-[0_0_25px_rgba(16,185,129,0.3)]",
-    lineColor: "#10b981",
+    glow: "shadow-[0_0_25px_rgba(69, 32, 184, 0.3)]",
+    lineColor: "#4520b8",
     dot: "bg-emerald-400",
   },
   red: {
     border: "border-red-400/60 hover:border-red-300",
-    bg: "bg-[#260909]/95",
+    bg: "bg-[#0b0912]/95",
     text: "text-red-300",
     badge: "bg-red-500/25 text-red-200 border-red-500/40",
-    glow: "shadow-[0_0_25px_rgba(239,68,68,0.3)]",
-    lineColor: "#ef4444",
+    glow: "shadow-[0_0_25px_rgba(116, 72, 242, 0.3)]",
+    lineColor: "#7448f2",
     dot: "bg-red-400",
   },
 };
@@ -239,7 +239,7 @@ function NavSectionNode({ data }: NodeProps<Node<FlowNodeData>>) {
 // 3. Decision Branch Node (Gold Pill)
 function DecisionNode({ data }: NodeProps<Node<FlowNodeData>>) {
   return (
-    <div className="group relative w-48 cursor-pointer border border-amber-400/50 bg-[#2d1c07]/95 px-3 py-2 text-center shadow-[0_0_15px_rgba(245,158,11,0.25)] backdrop-blur-xl select-none">
+    <div className="group relative w-48 cursor-pointer border border-amber-400/50 bg-[#0b0912]/95 px-3 py-2 text-center shadow-[0_0_15px_rgba(91, 46, 230, 0.25)] backdrop-blur-xl select-none">
       <Handle
         type="target"
         position={Position.Top}
@@ -356,7 +356,7 @@ function EmailFlowNode({ data }: NodeProps<Node<FlowNodeData>>) {
       />
 
       <div className="flex items-start gap-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-amber-400/40 bg-amber-500/20 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.3)]">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-amber-400/40 bg-amber-500/20 text-amber-300 shadow-[0_0_12px_rgba(91, 46, 230, 0.3)]">
           <IconComp className="h-4 w-4 animate-pulse" />
         </div>
 
@@ -1115,49 +1115,49 @@ const REFERENCE_EDGES: Edge[] = [
     source: "root-home",
     target: "nav-shop",
     type: "smoothstep",
-    style: { stroke: "#14b8a6", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "er-2",
     source: "root-home",
     target: "nav-shows",
     type: "smoothstep",
-    style: { stroke: "#38bdf8", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "er-3",
     source: "root-home",
     target: "nav-cruise",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "er-4",
     source: "root-home",
     target: "nav-fans",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "er-5",
     source: "root-home",
     target: "nav-support",
     type: "smoothstep",
-    style: { stroke: "#f97316", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "er-6",
     source: "root-home",
     target: "nav-live",
     type: "smoothstep",
-    style: { stroke: "#ef4444", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "er-7",
     source: "root-home",
     target: "nav-admin",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
 
   {
@@ -1165,28 +1165,28 @@ const REFERENCE_EDGES: Edge[] = [
     source: "nav-shop",
     target: "c1-1",
     type: "smoothstep",
-    style: { stroke: "#14b8a6", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec1-2",
     source: "c1-1",
     target: "c1-2",
     type: "smoothstep",
-    style: { stroke: "#14b8a6", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec1-3",
     source: "c1-2",
     target: "c1-3",
     type: "smoothstep",
-    style: { stroke: "#14b8a6", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec1-4",
     source: "c1-3",
     target: "c1-dec",
     type: "smoothstep",
-    style: { stroke: "#14b8a6", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec1-5",
@@ -1194,7 +1194,7 @@ const REFERENCE_EDGES: Edge[] = [
     target: "c1-nolog",
     type: "smoothstep",
     label: "Not Logged In",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec1-6",
@@ -1202,21 +1202,21 @@ const REFERENCE_EDGES: Edge[] = [
     target: "c1-log",
     type: "smoothstep",
     label: "Logged In",
-    style: { stroke: "#14b8a6", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec1-7",
     source: "c1-nolog",
     target: "c1-log",
     type: "smoothstep",
-    style: { stroke: "#14b8a6", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec1-8",
     source: "c1-log",
     target: "c1-email",
     type: "smoothstep",
-    style: { stroke: "#14b8a6", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
 
   {
@@ -1224,42 +1224,42 @@ const REFERENCE_EDGES: Edge[] = [
     source: "nav-shows",
     target: "c2-1",
     type: "smoothstep",
-    style: { stroke: "#38bdf8", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec2-2",
     source: "c2-1",
     target: "c2-2",
     type: "smoothstep",
-    style: { stroke: "#38bdf8", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec2-3",
     source: "c2-2",
     target: "c2-3",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec2-4",
     source: "c2-3",
     target: "c2-api",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec2-5",
     source: "c2-api",
     target: "c2-email1",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec2-6",
     source: "c2-email1",
     target: "c2-dec",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec2-7",
@@ -1267,7 +1267,7 @@ const REFERENCE_EDGES: Edge[] = [
     target: "c2-rej",
     type: "smoothstep",
     label: "Rejected",
-    style: { stroke: "#ef4444", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec2-8",
@@ -1275,14 +1275,14 @@ const REFERENCE_EDGES: Edge[] = [
     target: "c2-appr",
     type: "smoothstep",
     label: "Approved",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec2-9",
     source: "c2-appr",
     target: "c2-planner",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
 
   {
@@ -1290,49 +1290,49 @@ const REFERENCE_EDGES: Edge[] = [
     source: "nav-cruise",
     target: "c3-1",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec3-2",
     source: "c3-1",
     target: "c3-api1",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec3-3",
     source: "c3-api1",
     target: "c3-email1",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec3-4",
     source: "c3-email1",
     target: "c3-page2",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec3-5",
     source: "c3-page2",
     target: "c3-api2",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec3-6",
     source: "c3-api2",
     target: "c3-email2",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec3-7",
     source: "c3-email2",
     target: "c3-dash",
     type: "smoothstep",
-    style: { stroke: "#f59e0b", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
 
   {
@@ -1340,63 +1340,63 @@ const REFERENCE_EDGES: Edge[] = [
     source: "nav-fans",
     target: "c4-1",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec4-2",
     source: "c4-1",
     target: "c4-api1",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec4-3",
     source: "c4-api1",
     target: "c4-email1",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec4-4",
     source: "c4-email1",
     target: "c4-verify",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec4-5",
     source: "c4-verify",
     target: "c4-profile",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec4-6",
     source: "c4-profile",
     target: "c4-dash",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec4-7",
     source: "c4-dash",
     target: "c4-wall",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec4-8",
     source: "c4-wall",
     target: "c4-lottery",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec4-9",
     source: "c4-lottery",
     target: "c4-email2",
     type: "smoothstep",
-    style: { stroke: "#a855f7", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
 
   {
@@ -1404,35 +1404,35 @@ const REFERENCE_EDGES: Edge[] = [
     source: "nav-support",
     target: "c5-1",
     type: "smoothstep",
-    style: { stroke: "#f97316", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec5-2",
     source: "c5-1",
     target: "c5-2",
     type: "smoothstep",
-    style: { stroke: "#f97316", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec5-3",
     source: "c5-2",
     target: "c5-3",
     type: "smoothstep",
-    style: { stroke: "#f97316", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec5-5",
     source: "c5-3",
     target: "c5-5",
     type: "smoothstep",
-    style: { stroke: "#f97316", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
   {
     id: "ec5-6",
     source: "c5-5",
     target: "c5-6",
     type: "smoothstep",
-    style: { stroke: "#f97316", strokeWidth: 2 },
+    style: { stroke: "#5b2ee6", strokeWidth: 2 },
   },
 
   {
@@ -1440,28 +1440,28 @@ const REFERENCE_EDGES: Edge[] = [
     source: "nav-live",
     target: "c6-1",
     type: "smoothstep",
-    style: { stroke: "#ef4444", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec6-2",
     source: "c6-1",
     target: "c6-2",
     type: "smoothstep",
-    style: { stroke: "#ef4444", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec6-3",
     source: "c6-2",
     target: "c6-3",
     type: "smoothstep",
-    style: { stroke: "#ef4444", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
   {
     id: "ec6-4",
     source: "c6-3",
     target: "c6-4",
     type: "smoothstep",
-    style: { stroke: "#ef4444", strokeWidth: 2 },
+    style: { stroke: "#7448f2", strokeWidth: 2 },
   },
 
   {
@@ -1469,35 +1469,35 @@ const REFERENCE_EDGES: Edge[] = [
     source: "nav-admin",
     target: "c7-1",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec7-2",
     source: "c7-1",
     target: "c7-2",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec7-3",
     source: "c7-2",
     target: "c7-email1",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec7-4",
     source: "c7-email1",
     target: "c7-3",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
   {
     id: "ec7-5",
     source: "c7-3",
     target: "c7-email2",
     type: "smoothstep",
-    style: { stroke: "#10b981", strokeWidth: 2 },
+    style: { stroke: "#4520b8", strokeWidth: 2 },
   },
 ];
 
@@ -1517,7 +1517,7 @@ export default function UserFlowMap() {
   );
 
   return (
-    <div className="relative h-[850px] w-full overflow-hidden border border-purple-500/30 bg-[#050505] backdrop-blur-2xl">
+    <div className="relative h-[850px] w-full overflow-hidden border border-purple-500/30 bg-[#000000] backdrop-blur-2xl">
       {/* Header Info Bar */}
       <div className="pointer-events-none absolute top-0 right-0 left-0 z-10 flex items-center justify-between border-b border-white/10 bg-black/90 px-4 py-2.5 backdrop-blur-2xl select-none">
         <div className="flex items-center gap-2">
@@ -1544,26 +1544,26 @@ export default function UserFlowMap() {
         colorMode="dark"
         className="pt-10"
       >
-        <Background color="#1e1b4b" gap={20} size={1} />
+        <Background color="#1e0f52" gap={20} size={1} />
         <Controls className="overflow-hidden border-white/10 !bg-black/80" />
         <MiniMap
           nodeColor={(n) => {
             const d = n.data as FlowNodeData;
             return d.system === "pink"
-              ? "#ec4899"
+              ? "#7448f2"
               : d.system === "teal"
-                ? "#14b8a6"
+                ? "#4520b8"
                 : d.system === "blue"
-                  ? "#38bdf8"
+                  ? "#7448f2"
                   : d.system === "gold"
-                    ? "#f59e0b"
+                    ? "#5b2ee6"
                     : d.system === "purple"
-                      ? "#a855f7"
+                      ? "#7448f2"
                       : d.system === "peach"
-                        ? "#f97316"
+                        ? "#5b2ee6"
                         : d.system === "red"
-                          ? "#ef4444"
-                          : "#10b981";
+                          ? "#7448f2"
+                          : "#4520b8";
           }}
           maskColor="rgba(0, 0, 0, 0.7)"
           className="!h-[110px] !w-[160px] !overflow-hidden !border-white/10 !bg-black/90"

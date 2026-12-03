@@ -174,7 +174,7 @@ export function Layout21CinemaWallGrid({
 
                 {/* Hover Play / View Glow Overlay */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30 backdrop-blur-xs z-10">
-                  <span className="p-4 rounded-full bg-amber-400 text-black shadow-[0_0_30px_rgba(251,191,36,0.8)] transform scale-90 group-hover:scale-100 transition-transform">
+                  <span className="p-4 rounded-full bg-amber-400 text-black shadow-[0_0_30px_rgba(91, 46, 230, 0.8)] transform scale-90 group-hover:scale-100 transition-transform">
                     {m.mediaFormat === "photo" ? <Maximize2 className="w-8 h-8" /> : <Play className="w-8 h-8 fill-current" />}
                   </span>
                 </div>

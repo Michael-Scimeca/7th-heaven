@@ -28,7 +28,7 @@ const VARIANT_CLASSES = {
   ghost:
     "border border-transparent text-white/20 hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-400",
   solid:
-    "border border-rose-500 bg-rose-500 text-white shadow-[0_0_15px_rgba(244,63,94,0.3)] hover:bg-rose-600",
+    "border border-rose-500 bg-rose-500 text-white shadow-[0_0_15px_rgba(116, 72, 242, 0.3)] hover:bg-rose-600",
 };
 
 export const TrashButton = React.forwardRef<

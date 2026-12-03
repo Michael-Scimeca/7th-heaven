@@ -1,9 +1,9 @@
 /* Rock 'n' Roll Kids — federicopian.com/projects layout (RnrProjectsClient.tsx) */
 
 .rnrp {
-  --rnrp-ink: #f3eef8;
-  --rnrp-soft: rgba(243, 238, 248, 0.62);
-  --rnrp-hair: rgba(243, 238, 248, 0.22);
+  --rnrp-ink: #ffffff;
+  --rnrp-soft: rgba(255, 255, 255, 0.62);
+  --rnrp-hair: rgba(255, 255, 255, 0.22);
   --rnrp-size: clamp(132px, 13.5vw, 196px);
   --rnrp-gap: 10px;
   position: relative;

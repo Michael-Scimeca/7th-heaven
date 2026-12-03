@@ -3,9 +3,9 @@
    shows through the canvas); text animates with fade only. */
 
 .reel {
-  --ink: #f3eef8;
-  --soft: rgba(243, 238, 248, 0.68);
-  --sun: #fffbb5;
+  --ink: #ffffff;
+  --soft: rgba(255, 255, 255, 0.68);
+  --sun: #e7e0fd;
   --display: var(--font-family-display, "Anton", var(--font-anton), sans-serif);
   --lemon: var(--font-family-lemon, "LTLemon", var(--font-ltlemon), cursive, sans-serif);
   --body: var(--font-family-sans, "Inter", var(--font-inter), sans-serif);
@@ -188,7 +188,7 @@
 }
 
 .reel-dialog::backdrop {
-  background: rgba(5, 3, 8, 0.86);
+  background: rgba(11, 9, 18, 0.86);
 }
 
 .reel-dialog-video {

@@ -82,11 +82,11 @@ function FallbackTopDownShip({
     <group ref={groupRef}>
       <mesh position={[0, 0, 0]}>
         <boxGeometry args={[3, 1, 8]} />
-        <meshStandardMaterial color="#9e852a" metalness={0.6} roughness={0.3} />
+        <meshStandardMaterial color="#4520b8" metalness={0.6} roughness={0.3} />
       </mesh>
       <mesh position={[0, 0, -4.5]} rotation={[0, 0, 0]}>
         <coneGeometry args={[1.5, 3, 4]} />
-        <meshStandardMaterial color="#9e852a" metalness={0.6} roughness={0.3} />
+        <meshStandardMaterial color="#4520b8" metalness={0.6} roughness={0.3} />
       </mesh>
       <mesh position={[0, 0.8, -0.5]}>
         <boxGeometry args={[2.2, 0.8, 4.5]} />
@@ -173,7 +173,7 @@ const DEFAULT_HISTORY_TUNING: HistoryTuningConfig = {
   scrollEndMul: 0.5,
   scrubDamping: 0.5,
   lineWidth: 6,
-  lineColor: "#780aed",
+  lineColor: "#5b2ee6",
 };
 
 export type HistoryItem = {
@@ -218,7 +218,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
         const savedStr = localStorage.getItem("7h_history_tuning_v6");
         if (savedStr) {
           const parsed = JSON.parse(savedStr);
-          if (parsed.lineColor === "#06b6d4") parsed.lineColor = "#780aed";
+          if (parsed.lineColor === "#4520b8") parsed.lineColor = "#5b2ee6";
           return { ...DEFAULT_HISTORY_TUNING, ...parsed };
         }
       } catch { }
@@ -603,10 +603,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
     return () => {
       if (resizeTimer) clearTimeout(resizeTimer);
       if (rafId) cancelAnimationFrame(rafId);
-      if (resizeObserver) {
-        if (el) resizeObserver.unobserve(el);
-        resizeObserver.disconnect();
-      }
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", handleWindowResize);
     };
   }, [rows.length, updatePathGeometry]);
@@ -771,13 +768,10 @@ export default function CruiseHistoryTimeline({ history }: Props) {
     return () => {
       isRunning = false;
       cancelAnimationFrame(rafId);
-      if (observer) observer.disconnect();
+      observer?.disconnect();
       const l = (window as any).__lenis;
-      if (l) {
-        l.off("scroll", onScroll);
-      } else {
-        window.removeEventListener("scroll", onScroll);
-      }
+      l?.off("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [desktopPathLength, mobilePathLength, pathLengthTo2026, tuning]);
   const [maskSettings, setMaskSettings] = useState({
@@ -898,7 +892,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
               <pointLight
                 position={[-5, 5, -5]}
                 intensity={1}
-                color="#9e852a"
+                color="#4520b8"
               />
               <ShipErrorBoundary fallback={<FallbackTopDownShip shipScaleRef={shipScaleRef} />}>
                 <React.Suspense fallback={null}>
@@ -924,9 +918,9 @@ export default function CruiseHistoryTimeline({ history }: Props) {
                 x2="100%"
                 y2="0%"
               >
-                <stop offset="0%" stopColor="#00f2fe" />
-                <stop offset="50%" stopColor="#06b6d4" />
-                <stop offset="100%" stopColor="#3b82f6" />
+                <stop offset="0%" stopColor="#5b2ee6" />
+                <stop offset="50%" stopColor="#4520b8" />
+                <stop offset="100%" stopColor="#7448f2" />
               </linearGradient>
 
               {/* SVG Animated Fluid Water Wave Turbulence Filter */}
@@ -965,7 +959,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
               d={pathD}
               fill="none"
               fillOpacity={0}
-              stroke="rgba(98, 25, 153, 0.7)"
+              stroke="rgba(49, 23, 135, 0.7)"
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -977,7 +971,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
                 d={staticFuturePathD}
                 fill="none"
                 fillOpacity={0}
-                stroke="rgba(75, 35, 93, 0.45)"
+                stroke="rgba(30, 15, 82, 0.45)"
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -989,7 +983,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
               ref={desktopGlowPathRef}
               d={pathD}
               fill="none"
-              stroke={tuning.lineColor || "#780aed"}
+              stroke={tuning.lineColor || "#5b2ee6"}
               strokeWidth={(tuning.lineWidth || 6) + 12}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -1005,7 +999,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
               ref={desktopPathRef}
               d={pathD}
               fill="none"
-              stroke={tuning.lineColor || "#780aed"}
+              stroke={tuning.lineColor || "#5b2ee6"}
               strokeWidth={tuning.lineWidth || 6}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -1093,7 +1087,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
                         >
                           <div
                             data-year-badge
-                            className={`z-40 inline-block ${isReached ? "scale-105 border-2 border-purple-400 bg-[#240852] shadow-[0_0_25px_rgba(6,182,212,0.4)]" : "border border-white/10 bg-[#240852]"}`}
+                            className={`z-40 inline-block ${isReached ? "scale-105 border-2 border-purple-400 bg-[#16121f] shadow-[0_0_25px_rgba(69, 32, 184, 0.4)]" : "border border-white/10 bg-[#16121f]"}`}
                             style={{
                               padding:
                                 "clamp(0.25rem, 0.6vw, 0.5rem) clamp(0.75rem, 1.5vw, 1.5rem)",
@@ -1191,7 +1185,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
             <div
               data-settings-panel
               data-lenis-prevent
-              className="custom-scrollbar pointer-events-auto fixed bottom-16 left-6 max-h-[85vh] w-[450px] max-w-[94vw] overflow-y-auto rounded-3xl border border-purple-400/40 bg-[#04040e]/30 p-6 text-left shadow-[0_0_60px_rgba(6,182,212,0.25)]"
+              className="custom-scrollbar pointer-events-auto fixed bottom-16 left-6 max-h-[85vh] w-[450px] max-w-[94vw] overflow-y-auto rounded-3xl border border-purple-400/40 bg-[#0b0912]/30 p-6 text-left shadow-[0_0_60px_rgba(69, 32, 184, 0.25)]"
             >
               <div className="mb-5 flex items-center justify-between border-b border-purple-500/30 pb-3">
                 <div className="flex items-center gap-2">
@@ -1263,7 +1257,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
                           onClick={() =>
                             setTuning({ ...tuning, scalingCurve: mode })
                           }
-                          className={`cursor-pointer border px-2 py-1.5 ${(tuning.scalingCurve || "linear") === mode ? "border-purple-300 bg-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.5)]" : "border-white/10 bg-[#00000029] hover:bg-white/10 hover:text-white"}`}
+                          className={`cursor-pointer border px-2 py-1.5 ${(tuning.scalingCurve || "linear") === mode ? "border-purple-300 bg-cyan-400 shadow-[0_0_12px_rgba(69, 32, 184, 0.5)]" : "border-white/10 bg-[#00000029] hover:bg-white/10 hover:text-white"}`}
                         >
                           {mode === "linear"
                             ? "Linear"
@@ -1489,12 +1483,12 @@ export default function CruiseHistoryTimeline({ history }: Props) {
                   <span className="mb-2 block">🎨 Line Glow Color</span>
                   <div className="flex items-center gap-2">
                     {[
-                      "#06b6d4",
-                      "#a855f7",
-                      "#3b82f6",
-                      "#10b981",
-                      "#9333ea",
-                      "#ec4899",
+                      "#4520b8",
+                      "#7448f2",
+                      "#7448f2",
+                      "#4520b8",
+                      "#5b2ee6",
+                      "#7448f2",
                     ].map((col) => (
                       <button
                         key={col}
@@ -1521,7 +1515,7 @@ export default function CruiseHistoryTimeline({ history }: Props) {
                   )}
                   <button
                     onClick={handleSaveTuning}
-                    className="transition-colors cursor-pointer bg-cyan-500 px-5 py-2 shadow-[0_0_20px_rgba(6,182,212,0.5)] hover:bg-cyan-400"
+                    className="transition-colors cursor-pointer bg-cyan-500 px-5 py-2 shadow-[0_0_20px_rgba(69, 32, 184, 0.5)] hover:bg-cyan-400"
                   >
                     💾 Save Settings
                   </button>

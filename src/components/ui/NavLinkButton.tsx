@@ -37,11 +37,11 @@ const colorStyles: Record<NonNullable<NavLinkButtonProps["color"]>, string> = {
 };
 
 const sizeStyles: Record<NonNullable<NavLinkButtonProps["size"]>, string> = {
-  none: "p-0 text-xs sm:text-sm gap-1.5",
-  xs: "px-2.5 py-1 text-xs gap-1",
-  sm: "px-3.5 py-1.5 text-xs sm:text-sm gap-1.5",
-  md: "px-4.5 py-2 text-sm sm:text-base gap-2",
-  lg: "px-6 py-3 text-base sm:text-lg gap-2.5",
+  none: "p-0 text-small gap-1.5",
+  xs: "px-3 py-1.5 text-small gap-1.5",
+  sm: "px-4 py-2 text-small gap-1.5",
+  md: "px-5 py-2.5 text-small gap-2",
+  lg: "px-6 py-3 text-small gap-2.5",
 };
 
 const weightStyles: Record<NonNullable<NavLinkButtonProps["fontWeight"]>, string> = {

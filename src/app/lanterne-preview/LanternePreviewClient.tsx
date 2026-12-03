@@ -35,7 +35,7 @@ const PRESETS: readonly StagePreset[] = [
       "Transparent premultiplied-alpha WebGL2 stage with vermilion risograph pigment grain, shallow z = 0 focal plane, and cursor-reactive portrait card shadow.",
     line1: "LANTERNE",
     line2: "ARCHITECTES",
-    color: "#E83D18",
+    color: "#5b2ee6",
     align: "center",
     showCardDefault: true,
     cardImageSrc: "/images/album/colot-in-motion.png",

@@ -252,7 +252,7 @@ function AvailabilityCardForm({
                 onChange={(val) => setAvailType(val as any)}
                 wrapperClassName="w-full"
                 className="border-white/10 !px-3 !py-2 !text-xs"
-                chevronColor="#c084fc"
+                chevronColor="#b5a0ff"
               />
             </div>
           </div>
@@ -279,7 +279,7 @@ function AvailabilityCardForm({
                 onChange={(val) => setAvailNote(val)}
                 wrapperClassName="w-full"
                 className="border-white/10 !px-3 !py-2 !text-xs"
-                chevronColor="#c084fc"
+                chevronColor="#b5a0ff"
               />
             </div>
             <SeventhButton
@@ -371,7 +371,7 @@ function TimeOffCardForm({
                 onChange={(val) => setTimeOffReason(val)}
                 wrapperClassName="w-full"
                 className="border-white/10 !px-3 !py-2 !text-xs"
-                chevronColor="#c084fc"
+                chevronColor="#b5a0ff"
               />
             </div>
             <SeventhButton
@@ -597,21 +597,21 @@ export function CrewDashboard({
       }
 
       const htmlContent = `
-        <div style="font-family: sans-serif; background-color: #0c0d12; color: #ffffff; padding: 24px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #1f2937;">
-          <h2 style="color: #c084fc; margin-top: 0; font-size: 20px; font-weight: 800; text-transform: ; letter-spacing: 0.05em;">Crew Member Message</h2>
-          <p style="font-size: 14px; color: #e5e7eb; margin-bottom: 20px;">
+        <div style="font-family: sans-serif; background-color: #0b0912; color: #ffffff; padding: 24px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #16121f;">
+          <h2 style="color: #b5a0ff; margin-top: 0; font-size: 20px; font-weight: 800; text-transform: ; letter-spacing: 0.05em;">Crew Member Message</h2>
+          <p style="font-size: 14px; color: #ffffff; margin-bottom: 20px;">
             You have received a new message from crew member <strong>${displayName}</strong> (${email}):
           </p>
           
-          <div style="background-color: #111827; padding: 16px; border-radius: 8px; border: 1px solid #374151; margin-bottom: 20px;">
-            <p style="font-size: 14px; color: #9ca3af; margin-top: 0; font-weight: bold; text-transform: ;">Subject:</p>
+          <div style="background-color: #0b0912; padding: 16px; border-radius: 8px; border: 1px solid #1e0f52; margin-bottom: 20px;">
+            <p style="font-size: 14px; color: #7448f2; margin-top: 0; font-weight: bold; text-transform: ;">Subject:</p>
             <p style="font-size: 15px; color: #ffffff; margin-bottom: 16px; font-weight: bold;">${emailSubject}</p>
             
-            <p style="font-size: 14px; color: #9ca3af; margin-top: 0; font-weight: bold; text-transform: ;">Message:</p>
-            <p style="font-size: 14px; color: #e5e7eb; white-space: pre-wrap; line-height: 1.6;">${emailMessage}</p>
+            <p style="font-size: 14px; color: #7448f2; margin-top: 0; font-weight: bold; text-transform: ;">Message:</p>
+            <p style="font-size: 14px; color: #ffffff; white-space: pre-wrap; line-height: 1.6;">${emailMessage}</p>
           </div>
           
-          <p style="font-size: 12px; color: #6b7280; border-top: 1px solid #1f2937; padding-top: 16px; margin-top: 24px;">
+          <p style="font-size: 12px; color: #b5a0ff; border-top: 1px solid #16121f; padding-top: 16px; margin-top: 24px;">
             Sent via 7th Heaven Crew Portal.
           </p>
         </div>
@@ -880,12 +880,12 @@ export function CrewDashboard({
         const requesterEmail = getCrewMemberEmail(previousCrewId);
 
         const requesterHtml = `
-        <div style="font-family: sans-serif; background-color: #0c0d12; color: #ffffff; padding: 24px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #1f2937;">
-          <h2 style="color: #10b981; margin-top: 0; font-size: 20px; font-weight: 800; text-transform: ; letter-spacing: 0.05em;">✓ Coverage Request Accepted</h2>
-          <p style="font-size: 14px; color: #e5e7eb; margin-bottom: 20px;">
+        <div style="font-family: sans-serif; background-color: #0b0912; color: #ffffff; padding: 24px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #16121f;">
+          <h2 style="color: #4520b8; margin-top: 0; font-size: 20px; font-weight: 800; text-transform: ; letter-spacing: 0.05em;">✓ Coverage Request Accepted</h2>
+          <p style="font-size: 14px; color: #ffffff; margin-bottom: 20px;">
             Good news! <strong>${displayName}</strong> has accepted coverage for your shift on <strong>${targetShift.date}</strong> at <strong>${targetShift.location}</strong>.
           </p>
-          <p style="font-size: 14px; color: #9ca3af;">
+          <p style="font-size: 14px; color: #7448f2;">
             You are no longer scheduled or responsible for this shift.
           </p>
         </div>
@@ -902,28 +902,28 @@ export function CrewDashboard({
         }).catch((err) => console.error("Failed to email requester:", err));
 
         const accepterHtml = `
-        <div style="font-family: sans-serif; background-color: #0c0d12; color: #ffffff; padding: 24px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #1f2937;">
-          <h2 style="color: #10b981; margin-top: 0; font-size: 20px; font-weight: 800; text-transform: ; letter-spacing: 0.05em;">📅 Coverage Shift Confirmed</h2>
-          <p style="font-size: 14px; color: #e5e7eb; margin-bottom: 20px;">
+        <div style="font-family: sans-serif; background-color: #0b0912; color: #ffffff; padding: 24px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #16121f;">
+          <h2 style="color: #4520b8; margin-top: 0; font-size: 20px; font-weight: 800; text-transform: ; letter-spacing: 0.05em;">📅 Coverage Shift Confirmed</h2>
+          <p style="font-size: 14px; color: #ffffff; margin-bottom: 20px;">
             You have successfully accepted the coverage shift for <strong>${previousCrewName}</strong>.
           </p>
-          <div style="background-color: #111827; padding: 16px; border-radius: 8px; border: 1px solid #374151;">
+          <div style="background-color: #0b0912; padding: 16px; border-radius: 8px; border: 1px solid #1e0f52;">
             <table style="width: 100%; font-size: 14px;">
               <tr>
-                <td style="color: #9ca3af; padding: 4px 0; font-weight: bold; width: 80px;">DATE:</td>
+                <td style="color: #7448f2; padding: 4px 0; font-weight: bold; width: 80px;">DATE:</td>
                 <td style="color: #ffffff; padding: 4px 0;">${targetShift.date}</td>
               </tr>
               <tr>
-                <td style="color: #9ca3af; padding: 4px 0; font-weight: bold;">TIME:</td>
+                <td style="color: #7448f2; padding: 4px 0; font-weight: bold;">TIME:</td>
                 <td style="color: #ffffff; padding: 4px 0;">${targetShift.time}</td>
               </tr>
               <tr>
-                <td style="color: #9ca3af; padding: 4px 0; font-weight: bold;">VENUE:</td>
+                <td style="color: #7448f2; padding: 4px 0; font-weight: bold;">VENUE:</td>
                 <td style="color: #ffffff; padding: 4px 0;">${targetShift.location}</td>
               </tr>
               <tr>
-                <td style="color: #9ca3af; padding: 4px 0; font-weight: bold;">ROLE:</td>
-                <td style="color: #10b981; padding: 4px 0; font-weight: bold;">${targetShift.role}</td>
+                <td style="color: #7448f2; padding: 4px 0; font-weight: bold;">ROLE:</td>
+                <td style="color: #4520b8; padding: 4px 0; font-weight: bold;">${targetShift.role}</td>
               </tr>
             </table>
           </div>
@@ -1394,7 +1394,7 @@ export function CrewDashboard({
           name: "Shopify Bot",
           displayName: "🛍️ STORE BOT",
           role: "admin",
-          color: "#10b981",
+          color: "#4520b8",
           avatar: "🛍️",
         },
         text: `🔥 A fan just purchased merch! Thank you for supporting the band! 🎸`,
@@ -2796,7 +2796,7 @@ export function CrewDashboard({
             name: "7th Heaven",
             displayName: "RAFFLE BOT",
             role: "admin",
-            color: "#c084fc",
+            color: "#b5a0ff",
             avatar: "🏆",
           },
           text: `🎉 CONGRATULATIONS to ${w.name} for winning ${prizeName}! Check your Fan Dashboard to claim your prize! 🏆`,
@@ -3055,7 +3055,7 @@ export function CrewDashboard({
         name: displayName,
         displayName: displayName,
         role: "crew",
-        color: "#f97316",
+        color: "#5b2ee6",
         avatar: displayName.slice(0, 2).toUpperCase(),
       },
       text: content.trim(),
@@ -3397,7 +3397,7 @@ export function CrewDashboard({
                   }}
                   wrapperClassName="w-auto min-w-[200px]"
 
-                  chevronColor="#c084fc"
+                  chevronColor="#b5a0ff"
                 />
               </div>
 
@@ -3427,7 +3427,7 @@ export function CrewDashboard({
 
             {/* Callout Link - Only visible when stream is LIVE */}
             {isLive && (
-              <div className="flex flex-col items-center justify-between border border-emerald-500/30 bg-gradient-to-r from-emerald-900/40 to-transparent p-4 shadow-[0_0_20px_rgba(16,185,129,0.15)] sm:flex-row">
+              <div className="flex flex-col items-center justify-between border border-emerald-500/30 bg-gradient-to-r from-emerald-900/40 to-transparent p-4 shadow-[0_0_20px_rgba(69, 32, 184, 0.15)] sm:flex-row">
                 <div className="mb-6 text-center sm:mb-0 sm:text-left">
                   <p className="flex flex-col items-center gap-1.5 sm:flex-row">
                     <span className="h-1.5 w-1.5 animate-pulse bg-emerald-400 shadow-[0_0_8px_#34d399]" />
@@ -3451,7 +3451,7 @@ export function CrewDashboard({
                         `${typeof window !== "undefined" ? window.location.origin : (process.env.NEXT_PUBLIC_SITE_URL || "https://7thheavenband.com")}/live/${defaultMemberId || memberSlug}`
                       )
                     }
-                    className="transition-[background-color,color,border-color,box-shadow] flex-1 cursor-pointer rounded bg-emerald-500 px-4 py-2 text-[#05110d] shadow-[0_0_10px_rgba(16,185,129,0.4)] hover:bg-emerald-400 hover:shadow-[0_0_15px_rgba(16,185,129,0.8)] sm:flex-none sm:py-1.5"
+                    className="transition-[background-color,color,border-color,box-shadow] flex-1 cursor-pointer rounded bg-emerald-500 px-4 py-2 text-[#0b0912] shadow-[0_0_10px_rgba(69, 32, 184, 0.4)] hover:bg-emerald-400 hover:shadow-[0_0_15px_rgba(69, 32, 184, 0.8)] sm:flex-none sm:py-1.5"
                   >
                     Copy Link
                   </button>
@@ -3654,19 +3654,19 @@ export function CrewDashboard({
                         p.text.includes("Warning");
                       const isBan = p.text.includes("banned");
                       const bg = isWarning
-                        ? "rgba(147, 51, 234,0.1)"
+                        ? "rgba(91, 46, 230, 0.1)"
                         : isBan
-                          ? "rgba(239,68,68,0.1)"
+                          ? "rgba(116, 72, 242, 0.1)"
                           : "rgba(255,255,255,0.05)";
                       const color = isWarning
-                        ? "#c084fc"
+                        ? "#b5a0ff"
                         : isBan
-                          ? "#f87171"
+                          ? "#b5a0ff"
                           : "rgba(255,255,255,0.35)";
                       const border = isWarning
-                        ? "1px solid rgba(147, 51, 234,0.2)"
+                        ? "1px solid rgba(91, 46, 230, 0.2)"
                         : isBan
-                          ? "1px solid rgba(239,68,68,0.2)"
+                          ? "1px solid rgba(116, 72, 242, 0.2)"
                           : "1px solid transparent";
                       return (
                         <div
@@ -3719,7 +3719,7 @@ export function CrewDashboard({
                             </p>
                             {(p.account?.role === "crew" ||
                               p.account?.role === "admin") && (
-                                <span className="rounded border border-[#8a1cfc]/40 bg-[var(--color-accent)]/20 px-1 py-0.5 text-[#c084fc] text-[var(--font-size-2xs)]">
+                                <span className="rounded border border-[#5b2ee6]/40 bg-[var(--color-accent)]/20 px-1 py-0.5 text-[#b5a0ff] text-[var(--font-size-2xs)]">
                                   CREW
                                 </span>
                               )}
@@ -4060,7 +4060,7 @@ export function CrewDashboard({
                             }}
                             wrapperClassName="w-full"
 
-                            chevronColor="#c084fc"
+                            chevronColor="#b5a0ff"
                           />
                         </div>
 
@@ -4472,7 +4472,7 @@ export function CrewDashboard({
                           <button
                             type="button"
                             onClick={rigWinForMe}
-                            className="transition-colors w-full rounded-[var(--radius-box)] border border-[#10b981]/30 bg-emerald-500/10 py-2 hover:bg-[#10b981]/25"
+                            className="transition-colors w-full rounded-[var(--radius-box)] border border-[#4520b8]/30 bg-emerald-500/10 py-2 hover:bg-[#4520b8]/25"
                           >
                             🧪 TEST: Rig Win for Me
                           </button>
@@ -4499,7 +4499,7 @@ export function CrewDashboard({
                         </SeventhButton>
                       ) : (
                         <div className="rounded-[var(--radius-box)] border border-purple-500/30 bg-gray-50 p-4 text-center">
-                          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center bg-purple-600 text-2xl shadow-[0_0_15px_rgba(147,51,234,0.5)]">
+                          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center bg-purple-600 text-2xl shadow-[0_0_15px_rgba(91, 46, 230, 0.5)]">
                             🎉
                           </div>
                           <h4 className="text-black">Winner Selected</h4>
@@ -5270,12 +5270,12 @@ export function CrewDashboard({
                       return (
                         <div
                           key={show.date + "_" + show.venue}
-                          className="group transition-[border-color,background-color,box-shadow] duration-200 flex flex-col justify-between gap-3 p-3.5 sm:p-4 mb-2.5 rounded-[var(--radius-box)] border border-white/10 bg-[#00000029] hover:border-purple-500/40 hover:bg-white/[0.03] hover:shadow-[0_4px_20px_rgba(168,85,247,0.15)] md:flex-row md:items-center backdrop-blur-md"
+                          className="group transition-[border-color,background-color,box-shadow] duration-200 flex flex-col justify-between gap-3 p-3.5 sm:p-4 mb-2.5 rounded-[var(--radius-box)] border border-white/10 bg-[#00000029] hover:border-purple-500/40 hover:bg-white/[0.03] hover:shadow-[0_4px_20px_rgba(116, 72, 242, 0.15)] md:flex-row md:items-center backdrop-blur-md"
                         >
                           {/* Date Column */}
                           <div className="flex shrink-0 items-center gap-3">
                             <div
-                              className={`flex h-13 w-13 shrink-0 flex-col items-center justify-center rounded-[var(--radius-box)] border text-center transition-transform group-hover:scale-105 ${userShift ? "border-purple-500/40 bg-gradient-to-b from-purple-600/30 to-purple-900/40 shadow-[0_0_12px_rgba(168,85,247,0.3)] text-purple-200" : "border-white/10 bg-white/5 text-white"}`}
+                              className={`flex h-13 w-13 shrink-0 flex-col items-center justify-center rounded-[var(--radius-box)] border text-center transition-transform group-hover:scale-105 ${userShift ? "border-purple-500/40 bg-gradient-to-b from-purple-600/30 to-purple-900/40 shadow-[0_0_12px_rgba(116, 72, 242, 0.3)] text-purple-200" : "border-white/10 bg-white/5 text-white"}`}
                             >
                               <span className="text-[9px] font-extrabold uppercase tracking-wider text-purple-300">
                                 {month}
@@ -5706,7 +5706,7 @@ export function CrewDashboard({
                   height="24"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#ef4444"
+                  stroke="#7448f2"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -5725,7 +5725,7 @@ export function CrewDashboard({
             <div className="relative z-10 flex flex-col gap-3">
               <button
                 onClick={confirmEndDiscard}
-                className="transition-colors w-full bg-red-500 py-4 shadow-[0_0_20px_rgba(239,68,68,0.3)] hover:bg-red-400"
+                className="transition-colors w-full bg-red-500 py-4 shadow-[0_0_20px_rgba(116, 72, 242, 0.3)] hover:bg-red-400"
               >
                 End Broadcast
               </button>
@@ -6188,7 +6188,7 @@ export function CrewDashboard({
                                     onChange={(e) =>
                                       setReplyText(e.target.value)
                                     }
-                                    className="focus-ring flex-1 rounded border border-black/10 bg-[#f0f2f5] px-2 py-1 outline-none"
+                                    className="focus-ring flex-1 rounded border border-black/10 bg-[#ffffff] px-2 py-1 outline-none"
                                   />
                                   <button
                                     type="button"
@@ -6265,7 +6265,7 @@ export function CrewDashboard({
                           placeholder="Post a gig note..."
                           value={newCommentText}
                           onChange={(e) => setNewCommentText(e.target.value)}
-                          className="focus-ring flex-1 border border-black/10 bg-[#f0f2f5] px-3 py-2 outline-none"
+                          className="focus-ring flex-1 border border-black/10 bg-[#ffffff] px-3 py-2 outline-none"
                         />
                         <button
                           type="button"

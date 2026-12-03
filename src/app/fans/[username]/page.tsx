@@ -750,7 +750,7 @@ export default function FanAccountPage({
           </div>
           <button
             onClick={() => openModal("login")}
-            className="transition-[filter] bg-[var(--color-accent)] px-8 py-3 shadow-[0_0_15px_rgba(255,10,61,0.3)] hover:brightness-110"
+            className="transition-[filter] bg-[var(--color-accent)] px-8 py-3 shadow-[0_0_15px_rgba(91, 46, 230, 0.3)] hover:brightness-110"
           >
             Login to Access
           </button>
@@ -836,7 +836,7 @@ export default function FanAccountPage({
 
           {/* Captain's Log */}
           {cruiseAnnouncement && (
-            <div className="relative mb-8 overflow-hidden rounded-[var(--radius-box)] border border-purple-500/30 bg-gradient-to-br from-cyan-50 to-[#0a0a0f]">
+            <div className="relative mb-8 overflow-hidden rounded-[var(--radius-box)] border border-purple-500/30 bg-gradient-to-br from-cyan-50 to-[#0b0912]">
               <div className="pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/3 -translate-y-1/2 blur-3xl" />
               <div className="absolute top-0 bottom-0 left-0 w-1 bg-cyan-500" />
               <div className="relative z-10 p-6 md:p-8">
@@ -1011,7 +1011,7 @@ export default function FanAccountPage({
                         <div className="flex items-center gap-4">
                           <span className="relative flex h-4 w-4">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
-                            <span className="relative inline-flex h-4 w-4 rounded-full bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.8)]" />
+                            <span className="relative inline-flex h-4 w-4 rounded-full bg-red-500 shadow-[0_0_12px_rgba(116, 72, 242, 0.8)]" />
                           </span>
                           <div>
                             <p>
@@ -1026,7 +1026,7 @@ export default function FanAccountPage({
                             </p>
                           </div>
                         </div>
-                        <span className="transition-colors rounded-[var(--radius-box)] bg-red-500 px-4 py-2 shadow-[0_0_15px_rgba(239,68,68,0.4)] group-hover:bg-red-400">
+                        <span className="transition-colors rounded-[var(--radius-box)] bg-red-500 px-4 py-2 shadow-[0_0_15px_rgba(116, 72, 242, 0.4)] group-hover:bg-red-400">
                           Watch Now{" "}
                         </span>
                       </div>
@@ -1069,7 +1069,7 @@ export default function FanAccountPage({
                       return [
                         <div
                           key={i}
-                          className={`border-2 bg-gradient-to-br from-[#1a1a25] to-[#0a0a0f] ${isClaimed ? "border-white/10 opacity-60" : "border-yellow-500/30"} group relative overflow-hidden rounded-[var(--radius-box)] p-6`}
+                          className={`border-2 bg-gradient-to-br from-[#16121f] to-[#0b0912] ${isClaimed ? "border-white/10 opacity-60" : "border-yellow-500/30"} group relative overflow-hidden rounded-[var(--radius-box)] p-6`}
                         >
                           <div className="transition-opacity absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10"></div>
                           <div className="relative z-10 flex items-start justify-between">
@@ -1188,10 +1188,10 @@ export default function FanAccountPage({
                             </p>
                           </div>
                           {isHappeningNow ? (
-                            <div className="flex items-center gap-3 rounded-[var(--radius-box)] border border-emerald-500/30 bg-emerald-500/10 px-5 py-3 shadow-[0_0_25px_rgba(16,185,129,0.15)]">
+                            <div className="flex items-center gap-3 rounded-[var(--radius-box)] border border-emerald-500/30 bg-emerald-500/10 px-5 py-3 shadow-[0_0_25px_rgba(69, 32, 184, 0.15)]">
                               <span className="relative flex h-3 w-3">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                                <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                                <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(69, 32, 184, 0.8)]" />
                               </span>
                               <span className="text-emerald-400">
                                 Happening Now
@@ -1395,7 +1395,7 @@ export default function FanAccountPage({
                       <article
                         key={cardKey}
                         className={`group relative flex flex-col justify-between rounded-2xl border p-5 transition-colors hover:border-white/25 hover:bg-white/[0.04] ${isClosest
-                          ? "border-[var(--color-accent)]/50 bg-[var(--color-accent)]/[0.05] shadow-[0_0_25px_rgba(255,10,61,0.1)]"
+                          ? "border-[var(--color-accent)]/50 bg-[var(--color-accent)]/[0.05] shadow-[0_0_25px_rgba(91, 46, 230, 0.1)]"
                           : "border-white/10 bg-white/[0.02]"
                           }`}
                       >
@@ -1503,7 +1503,7 @@ export default function FanAccountPage({
                                   <span>Notes</span>
                                 </button>
                                 {parkingNoteOpenIdx === i && (
-                                  <div className="absolute bottom-full left-0 z-50 mb-2 w-64 rounded-xl border border-white/15 bg-[#141416] p-3 shadow-2xl backdrop-blur-xl">
+                                  <div className="absolute bottom-full left-0 z-50 mb-2 w-64 rounded-xl border border-white/15 bg-[#0b0912] p-3 shadow-2xl backdrop-blur-xl">
                                     <div className="flex items-center justify-between mb-1 pb-1 border-b border-white/10">
                                       <span className="text-xs font-semibold text-white/60">
                                         Venue Info
@@ -1663,7 +1663,7 @@ export default function FanAccountPage({
                       </p>
                     </div>
                   </div>
-                  <span className="transition-colors shrink-0 bg-cyan-500 px-6 py-3 text-[#0a0a0f] shadow-[0_0_20px_rgba(6,182,212,0.3)] group-hover:bg-cyan-400">
+                  <span className="transition-colors shrink-0 bg-cyan-500 px-6 py-3 text-[#0b0912] shadow-[0_0_20px_rgba(69, 32, 184, 0.3)] group-hover:bg-cyan-400">
                     Learn More
                   </span>
                 </div>
@@ -1877,7 +1877,7 @@ export default function FanAccountPage({
                       VIP Inbox
                     </span>
                     {inboxMessages.filter((m) => m.isNew).length > 0 && (
-                      <span className="animate-pulse border border-white/10 bg-purple-500/10 px-3 py-1 text-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.2)]">
+                      <span className="animate-pulse border border-white/10 bg-purple-500/10 px-3 py-1 text-purple-400 shadow-[0_0_10px_rgba(116, 72, 242, 0.2)]">
                         {inboxMessages.filter((m) => m.isNew).length} New
                       </span>
                     )}

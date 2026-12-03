@@ -87,7 +87,7 @@ function CancelContent() {
               <div className="flex flex-col gap-3">
                 <button
                   onClick={handleCancel}
-                  className="transition-[background-color,color,border-color,box-shadow] w-full cursor-pointer rounded-[var(--radius-box)] bg-rose-600 px-8 py-4 shadow-[0_0_20px_rgba(225,29,72,0.2)] hover:bg-rose-500 hover:shadow-[0_0_30px_rgba(225,29,72,0.4)]"
+                  className="transition-[background-color,color,border-color,box-shadow] w-full cursor-pointer rounded-[var(--radius-box)] bg-rose-600 px-8 py-4 shadow-[0_0_20px_rgba(91, 46, 230, 0.2)] hover:bg-rose-500 hover:shadow-[0_0_30px_rgba(91, 46, 230, 0.4)]"
                 >
                   Yes, Cancel My Booking
                 </button>
@@ -118,7 +118,7 @@ function CancelContent() {
                   height="28"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#34d399"
+                  stroke="#5b2ee6"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -141,7 +141,7 @@ function CancelContent() {
               <div className="flex flex-col gap-3">
                 <Link
                   href="/book"
-                  className="transition-colors inline-flex w-full items-center justify-center rounded-[var(--radius-box)] bg-[var(--color-accent)] px-8 py-4 shadow-[0_0_20px_rgba(255,10,61,0.3)] hover:bg-[var(--color-accent)]/80"
+                  className="transition-colors inline-flex w-full items-center justify-center rounded-[var(--radius-box)] bg-[var(--color-accent)] px-8 py-4 shadow-[0_0_20px_rgba(91, 46, 230, 0.3)] hover:bg-[var(--color-accent)]/80"
                 >
                   Book a New Show
                 </Link>

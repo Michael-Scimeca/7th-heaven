@@ -89,7 +89,7 @@ function SitemapCardNode({ data }: NodeProps<Node<SitemapNodeData>>) {
   return (
     <div
       title={data.description || data.title}
-      className={`${isSmall ? "w-[190px]" : "w-60"} transition-[background-color,color,border-color,box-shadow,transform] overflow-hidden border border-white/10 bg-[#0d0d14] select-none hover:-translate-y-0.5 hover:text-white hover:shadow-black/40 ${accent.ring} group`}
+      className={`${isSmall ? "w-[190px]" : "w-60"} transition-[background-color,color,border-color,box-shadow,transform] overflow-hidden border border-white/10 bg-[#0b0912] select-none hover:-translate-y-0.5 hover:text-white hover:shadow-black/40 ${accent.ring} group`}
     >
       <Handle
         type="target"
@@ -114,7 +114,7 @@ function SitemapCardNode({ data }: NodeProps<Node<SitemapNodeData>>) {
         </div>
 
         <div
-          className={`w-full ${isSmall ? "h-14" : "h-24"} relative overflow-hidden border-y border-white/10 bg-[#08080d]`}
+          className={`w-full ${isSmall ? "h-14" : "h-24"} relative overflow-hidden border-y border-white/10 bg-[#0b0912]`}
         >
           {!imgError ? (
             <Image
@@ -181,7 +181,7 @@ function CustomTreeEdge({
       style={{
         ...style,
         fill: "none",
-        stroke: "#52525b",
+        stroke: "#16121f",
         strokeWidth: 1.5,
       }}
     />
@@ -2234,9 +2234,9 @@ export default function VisualSitemapClient() {
           : ARCHITECTURE_EDGES;
 
   return (
-    <div className="min-h-screen bg-[#050505] pt-20 pb-12" id="sitemap-page">
+    <div className="min-h-screen bg-[#000000] pt-20 pb-12" id="sitemap-page">
       {/* Header bar with View Selector Tabs */}
-      <div className="mx-auto mb-6 flex max-w-[1700px] flex-wrap items-center justify-between gap-4 border border-purple-500/30 bg-[#0c0c14] px-6 py-4 backdrop-blur-xl">
+      <div className="mx-auto mb-6 flex max-w-[1700px] flex-wrap items-center justify-between gap-4 border border-purple-500/30 bg-[#0b0912] px-6 py-4 backdrop-blur-xl">
         <div className="flex items-center gap-3">
           <div className="flex h-8 w-8 items-center justify-center bg-gradient-to-r from-purple-600 to-pink-600">
             7H
@@ -2306,7 +2306,7 @@ export default function VisualSitemapClient() {
       </div>
 
       {/* Interactive Flow Canvas */}
-      <div className="relative mx-auto h-[calc(100vh-180px)] min-h-[650px] max-w-[1700px] overflow-hidden border border-white/10 bg-[#09090f]">
+      <div className="relative mx-auto h-[calc(100vh-180px)] min-h-[650px] max-w-[1700px] overflow-hidden border border-white/10 bg-[#0b0912]">
         <ReactFlow
           key={activeTab}
           nodes={nodes}
@@ -2319,11 +2319,11 @@ export default function VisualSitemapClient() {
           maxZoom={1.5}
           colorMode="dark"
         >
-          <Background color="#1e1b2e" gap={24} size={1} />
+          <Background color="#16121f" gap={24} size={1} />
           <Controls className="overflow-hidden border-white/10 !bg-black/90 !shadow-2xl" />
           <MiniMap
             maskColor="rgba(0, 0, 0, 0.8)"
-            nodeColor="#71717a"
+            nodeColor="#b5a0ff"
             className="!h-[110px] !w-[160px] !border-white/10 !bg-black/90 !shadow-2xl"
           />
         </ReactFlow>

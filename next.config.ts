@@ -215,11 +215,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/news",
-        destination: "/#news",
-        permanent: true,
-      },
-      {
         source: "/7hrrk",
         destination: "/rock-and-roll-kids",
         permanent: true,

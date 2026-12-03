@@ -370,11 +370,9 @@ function buildYearMediaGallery(
     0
   );
 
-  // 8-tile mosaic layout order:
-  // [0] Hero Video (6x2), [1] Stage Cam Video (3x1), [2] Primary Era Photo (3x1),
-  // [3] Wide Panoramic Photo (6x1), [4] Companion Era Photo (3x1), [5] Vault Frame Photo A (3x1),
-  // [6] Broadcast/Encore Video (3x1), [7] Vault Frame Photo B (3x1)
-  return [
+  // 20-tile mosaic layout order:
+  // [0..7] Core 8-tile set + [8..19] 12 additional archival Polaroids & vault frames
+  const baseTiles: StoriaGalleryTile[] = [
     {
       id: `${m.id}-tile-0`,
       kind: "video",
@@ -440,6 +438,27 @@ function buildYearMediaGallery(
       label: vaultStillB.label,
     },
   ];
+
+  const extraTiles: StoriaGalleryTile[] = Array.from({ length: 12 }, (_, k) => {
+    const slotNum = k + 8;
+    const candidate = pickUniquePhoto(
+      [
+        vaultFramePhoto((yearIdx * 5 + k * 7 + 11) % VAULT_PREVIEW_IDS.length, k),
+        ...photoPool,
+      ],
+      yearIdx * 2 + k
+    );
+    return {
+      id: `${m.id}-tile-${slotNum}`,
+      kind: "photo",
+      src: candidate.src,
+      posterSrc: candidate.src,
+      alt: `${m.year} ${candidate.label}`,
+      label: candidate.label,
+    };
+  });
+
+  return [...baseTiles, ...extraTiles];
 }
 
 /**

@@ -84,11 +84,11 @@ export const CosmicTrackCard = React.forwardRef<
         const start =
           getComputedStyle(button)
             .getPropertyValue("--button-glow-start")
-            .trim() || "#B000E8";
+            .trim() || "#4520b8";
         const end =
           getComputedStyle(button)
             .getPropertyValue("--button-glow-end")
-            .trim() || "#009FFD";
+            .trim() || "#5b2ee6";
 
         gsap.to(button, {
           "--button-glow": mixHex(start, end, rect.width ? x / rect.width : 0),

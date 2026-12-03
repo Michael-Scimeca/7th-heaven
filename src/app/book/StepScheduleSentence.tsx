@@ -316,8 +316,8 @@ export default function StepScheduleSentence({
           {/* Top Row: Dashed 02 Box + Step Progress */}
           <div className="flex items-center gap-5">
             {/* Outline 02 in Dashed Box */}
-            <div className="flex h-24 w-28 shrink-0 items-center justify-center rounded-2xl border border-dashed border-pink-500/50 bg-pink-950/10 shadow-[0_0_20px_rgba(236,72,153,0.15)]">
-              <span className="font-[family-name:var(--font-anton)] text-6xl tracking-tight text-transparent [-webkit-text-stroke:2px_#ec4899] drop-shadow-[0_0_14px_rgba(236,72,153,0.5)] select-none">
+            <div className="flex h-24 w-28 shrink-0 items-center justify-center rounded-2xl border border-dashed border-pink-500/50 bg-pink-950/10 shadow-[0_0_20px_rgba(116, 72, 242, 0.15)]">
+              <span className="font-[family-name:var(--font-heading)] text-6xl tracking-tight text-transparent [-webkit-text-stroke:2px_#ec4899] drop-shadow-[0_0_14px_rgba(116, 72, 242, 0.5)] select-none">
                 02
               </span>
             </div>
@@ -356,7 +356,7 @@ export default function StepScheduleSentence({
           </div>
 
           {/* Headline: YOUR SHOW, IN ONE SENTENCE */}
-          <h2 className="mt-8 font-[family-name:var(--font-anton)] text-4xl uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-[46px]">
+          <h2 className="mt-8 font-[family-name:var(--font-heading)] text-4xl uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-[46px]">
             YOUR SHOW,
             <br />
             IN ONE SENTENCE
@@ -365,7 +365,7 @@ export default function StepScheduleSentence({
           {/* Interactive Live Sentence */}
           <p className="mt-6 text-lg font-normal leading-[1.7] text-white/85 sm:text-xl">
             We&apos;d like 7th Heaven on{" "}
-            <span className="inline-flex items-center rounded-md bg-[#f5c344] px-2.5 py-0.5 font-semibold text-[#120826] shadow-sm">
+            <span className="inline-flex items-center rounded-md bg-[#7448f2] px-2.5 py-0.5 font-semibold text-[#0b0912] shadow-sm">
               {formattedDate}
             </span>
             . Load-in at{" "}
@@ -409,7 +409,7 @@ export default function StepScheduleSentence({
             <button
               type="button"
               onClick={onNext}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 px-7 py-3.5 text-sm font-bold text-white shadow-[0_4px_24px_rgba(236,72,153,0.4)] transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 px-7 py-3.5 text-sm font-bold text-white shadow-[0_4px_24px_rgba(116, 72, 242, 0.4)] transition-all hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <span>Continue to Venue</span>
               <ArrowRight className="h-4 w-4" />
@@ -427,7 +427,7 @@ export default function StepScheduleSentence({
         {/* ══════════════ RIGHT COLUMN ══════════════ */}
         <div className="flex flex-col gap-4">
           {/* Card 1: PRIMARY EVENT SCHEDULE */}
-          <div className="rounded-[24px] border border-white/10 bg-[#160b29]/80 p-5 backdrop-blur-xl shadow-[0_12px_40px_rgba(10,4,20,0.6)] sm:p-6">
+          <div className="rounded-[24px] border border-white/10 bg-[#0b0912]/80 p-5 backdrop-blur-xl shadow-[0_12px_40px_rgba(11, 9, 18, 0.6)] sm:p-6">
             {/* Card Header: Title + Month Nav */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -441,7 +441,7 @@ export default function StepScheduleSentence({
               </div>
 
               {/* Month Navigator Capsule */}
-              <div className="flex shrink-0 items-center justify-between rounded-full border border-white/10 bg-[#0d061b]/80 px-3 py-1.5">
+              <div className="flex shrink-0 items-center justify-between rounded-full border border-white/10 bg-[#0b0912]/80 px-3 py-1.5">
                 <button
                   type="button"
                   onClick={handlePrevMonth}
@@ -492,7 +492,7 @@ export default function StepScheduleSentence({
                     onClick={() => handleDateClick(dateString)}
                     aria-pressed={isSelected}
                     className={`relative flex h-11 w-full cursor-pointer items-center justify-center rounded-xl font-mono text-xs sm:h-12 sm:text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 ${isSelected
-                        ? "bg-[#f5c344] text-[#120826] shadow-lg shadow-amber-500/20"
+                        ? "bg-[#7448f2] text-[#0b0912] shadow-lg shadow-amber-500/20"
                         : isScheduled
                           ? "border border-white/10 bg-white/[0.04] text-white/90 hover:border-pink-500/50 hover:bg-pink-950/20"
                           : "border border-transparent bg-white/[0.02] text-white/70 hover:bg-white/10 hover:text-white"
@@ -512,7 +512,7 @@ export default function StepScheduleSentence({
                     {isSelected && (
                       <span
                         aria-hidden="true"
-                        className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#120826]"
+                        className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#0b0912]"
                       />
                     )}
                   </button>
@@ -531,7 +531,7 @@ export default function StepScheduleSentence({
                 Show scheduled (double-booking allowed)
               </span>
               <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#f5c344]" />
+                <span className="h-2 w-2 rounded-full bg-[#7448f2]" />
                 Your pick
               </span>
             </div>
@@ -540,7 +540,7 @@ export default function StepScheduleSentence({
           {/* Middle Row: BEFORE THE SHOW + THE SET */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {/* Card 2: BEFORE THE SHOW */}
-            <div className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-[#160b29]/80 p-5 backdrop-blur-xl shadow-[0_12px_40px_rgba(10,4,20,0.6)]">
+            <div className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-[#0b0912]/80 p-5 backdrop-blur-xl shadow-[0_12px_40px_rgba(11, 9, 18, 0.6)]">
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-white/40">
                   BEFORE THE SHOW
@@ -573,7 +573,7 @@ export default function StepScheduleSentence({
                   </div>
 
                   {isLoadInUnsure ? (
-                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/60 px-4 py-3 text-xs text-white/40">
+                    <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/60 px-4 py-3 text-xs text-white/40">
                       <span>Band admin will coordinate setup time</span>
                       <Clock className="h-4 w-4 text-white/30" />
                     </div>
@@ -586,14 +586,14 @@ export default function StepScheduleSentence({
                             openTimePicker === "loadIn" ? null : "loadIn",
                           )
                         }
-                        className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#120826]"
+                        className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#0b0912]"
                       >
                         <span>{formatMonoTime(loadInTime)}</span>
                         <Clock className="h-4 w-4 text-white/40" />
                       </button>
 
                       {openTimePicker === "loadIn" && (
-                        <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#160b29] p-2 shadow-2xl backdrop-blur-xl">
+                        <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#0b0912] p-2 shadow-2xl backdrop-blur-xl">
                           <div className="grid grid-cols-2 gap-1">
                             {TIME_OPTIONS.map((t) => (
                               <button
@@ -633,14 +633,14 @@ export default function StepScheduleSentence({
                           openTimePicker === "eventStart" ? null : "eventStart",
                         )
                       }
-                      className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#120826]"
+                      className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#0b0912]"
                     >
                       <span>{formatMonoTime(eventStartTime)}</span>
                       <Clock className="h-4 w-4 text-white/40" />
                     </button>
 
                     {openTimePicker === "eventStart" && (
-                      <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#160b29] p-2 shadow-2xl backdrop-blur-xl">
+                      <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#0b0912] p-2 shadow-2xl backdrop-blur-xl">
                         <div className="grid grid-cols-2 gap-1">
                           {TIME_OPTIONS.map((t) => (
                             <button
@@ -667,7 +667,7 @@ export default function StepScheduleSentence({
             </div>
 
             {/* Card 3: THE SET */}
-            <div className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-[#160b29]/80 p-5 backdrop-blur-xl shadow-[0_12px_40px_rgba(10,4,20,0.6)]">
+            <div className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-[#0b0912]/80 p-5 backdrop-blur-xl shadow-[0_12px_40px_rgba(11, 9, 18, 0.6)]">
               <div>
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-white/40">
@@ -694,14 +694,14 @@ export default function StepScheduleSentence({
                           openTimePicker === "bandStart" ? null : "bandStart",
                         )
                       }
-                      className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#120826]"
+                      className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#0b0912]"
                     >
                       <span>{formatMonoTime(bandStartTime)}</span>
                       <Clock className="h-4 w-4 text-white/40" />
                     </button>
 
                     {openTimePicker === "bandStart" && (
-                      <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#160b29] p-2 shadow-2xl backdrop-blur-xl">
+                      <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#0b0912] p-2 shadow-2xl backdrop-blur-xl">
                         <div className="grid grid-cols-2 gap-1">
                           {TIME_OPTIONS.map((t) => (
                             <button
@@ -741,14 +741,14 @@ export default function StepScheduleSentence({
                           openTimePicker === "bandEnd" ? null : "bandEnd",
                         )
                       }
-                      className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#120826]"
+                      className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#0b0912]"
                     >
                       <span>{formatMonoTime(bandEndTime)}</span>
                       <Clock className="h-4 w-4 text-white/40" />
                     </button>
 
                     {openTimePicker === "bandEnd" && (
-                      <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#160b29] p-2 shadow-2xl backdrop-blur-xl">
+                      <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#0b0912] p-2 shadow-2xl backdrop-blur-xl">
                         <div className="grid grid-cols-2 gap-1">
                           {TIME_OPTIONS.map((t) => (
                             <button
@@ -795,7 +795,7 @@ export default function StepScheduleSentence({
           </div>
 
           {/* Card 4: AFTER THE SHOW */}
-          <div className="flex flex-col justify-between gap-4 rounded-[24px] border border-white/10 bg-[#160b29]/80 p-5 backdrop-blur-xl shadow-[0_12px_40px_rgba(10,4,20,0.6)] sm:p-6 md:flex-row md:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-[24px] border border-white/10 bg-[#0b0912]/80 p-5 backdrop-blur-xl shadow-[0_12px_40px_rgba(11, 9, 18, 0.6)] sm:p-6 md:flex-row md:items-center">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-white/40">
                 AFTER THE SHOW
@@ -819,14 +819,14 @@ export default function StepScheduleSentence({
                       openTimePicker === "eventEnd" ? null : "eventEnd",
                     )
                   }
-                  className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#120826]"
+                  className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/90 px-4 py-3 font-mono text-base font-semibold tracking-wider text-white transition-colors hover:border-purple-400/40 hover:bg-[#0b0912]"
                 >
                   <span>{formatMonoTime(eventEndTime)}</span>
                   <Clock className="h-4 w-4 text-white/40" />
                 </button>
 
                 {openTimePicker === "eventEnd" && (
-                  <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#160b29] p-2 shadow-2xl backdrop-blur-xl">
+                  <div className="absolute z-50 mt-2 max-h-52 w-full overflow-y-auto rounded-xl border border-purple-500/30 bg-[#0b0912] p-2 shadow-2xl backdrop-blur-xl">
                     <div className="grid grid-cols-2 gap-1">
                       {TIME_OPTIONS.map((t) => (
                         <button

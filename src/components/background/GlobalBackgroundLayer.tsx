@@ -3,7 +3,7 @@
 import React, { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { BackgroundViewRenderer } from "./BackgroundViewRenderer";
-import { BG_EVENT_KEY, getActiveBgView } from "./BackgroundViewsSwitcher";
+import { BG_EVENT_KEY, DEFAULT_BG_VIEW, getActiveBgView } from "./BackgroundViewsSwitcher";
 
 const emptySubscribe = () => () => {};
 
@@ -17,6 +17,8 @@ function subscribeBgView(callback: () => void) {
   };
 }
 
+const EXCLUDED_ROUTES = new Set(["/media", "/theme-test", "/prism-gradient"]);
+
 export default function GlobalBackgroundLayer() {
   const pathname = usePathname();
   const mounted = useSyncExternalStore(
@@ -27,10 +29,10 @@ export default function GlobalBackgroundLayer() {
   const activeView = useSyncExternalStore(
     subscribeBgView,
     getActiveBgView,
-    () => "arena-concert"
+    () => DEFAULT_BG_VIEW
   );
 
-  if (!mounted || pathname === "/media") return null;
+  if (!mounted || (pathname && EXCLUDED_ROUTES.has(pathname))) return null;
 
   return (
     <div

@@ -781,7 +781,7 @@ export default function FanPhotoWallClient({
                         onClick={() => handleRejectPhoto(photo.id)}
                         disabled={moderatingId === photo.id}
                         icon={false}
-                        color="#f43f5e"
+                        color="#7448f2"
                         className="text-center cursor-pointer"
                       >
                         Reject
@@ -874,7 +874,7 @@ export default function FanPhotoWallClient({
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Filters</span>
                 {activeFilterCount > 0 && (
-                  <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-action,#f5b942)] px-1 text-[11px] font-bold text-black">
+                  <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-action,#7448f2)] px-1 text-[11px] font-bold text-black">
                     {activeFilterCount}
                   </span>
                 )}
@@ -981,7 +981,7 @@ export default function FanPhotoWallClient({
                             </div>
 
                             <div className="flex flex-col xl:flex-row xl:items-baseline gap-1 xl:gap-3 min-w-0">
-                              <h3 className="font-heading text-lg sm:text-xl md:text-2xl uppercase tracking-tight text-white group-hover:text-[#f2efa3] transition-colors truncate">
+                              <h3 className="font-heading text-lg sm:text-xl md:text-2xl uppercase tracking-tight text-white group-hover:text-[#e7e0fd] transition-colors truncate">
                                 {photo.name}
                               </h3>
                               <span className="font-serif italic font-normal text-white/50 text-xs sm:text-sm md:text-base shrink-0 whitespace-nowrap">
@@ -1474,7 +1474,7 @@ export default function FanPhotoWallClient({
                         role="button"
                         tabIndex={0}
                         onClick={() => setSelectedPhoto(centerPolaroid)}
-                        className="group bg-[#fcfcfd] text-black p-6 pb-8 rounded-sm shadow-2xl transition-transform hover:scale-[1.01] -rotate-1 cursor-pointer max-w-2xl w-full border border-neutral-300"
+                        className="group bg-[#ffffff] text-black p-6 pb-8 rounded-sm shadow-2xl transition-transform hover:scale-[1.01] -rotate-1 cursor-pointer max-w-2xl w-full border border-neutral-300"
                       >
                         <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/95">
                           <Image
@@ -1514,7 +1514,7 @@ export default function FanPhotoWallClient({
                             role="button"
                             tabIndex={0}
                             onClick={() => setSelectedPhoto(photo)}
-                            className={`group bg-[#f8f8fa] text-black p-4 pb-6 rounded-sm shadow-xl transition-all hover:-translate-y-1.5 cursor-pointer ${rotationClass}`}
+                            className={`group bg-[#ffffff] text-black p-4 pb-6 rounded-sm shadow-xl transition-all hover:-translate-y-1.5 cursor-pointer ${rotationClass}`}
                           >
                             <div className="relative aspect-square w-full overflow-hidden bg-black/90">
                               <Image
@@ -2471,7 +2471,7 @@ export default function FanPhotoWallClient({
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <h3
-                              className="font-heading text-lg sm:text-xl lg:text-2xl uppercase text-white group-hover:text-[#f2efa3] transition-colors duration-150 line-clamp-1 leading-tight tracking-normal"
+                              className="font-heading text-lg sm:text-xl lg:text-2xl uppercase text-white group-hover:text-[#e7e0fd] transition-colors duration-150 line-clamp-1 leading-tight tracking-normal"
                               title={photo.name}
                             >
                               {photo.name}
@@ -2602,7 +2602,7 @@ export default function FanPhotoWallClient({
                           role="button"
                           tabIndex={0}
                           onClick={() => setSelectedPhoto(photo)}
-                          className="group border-2 border-amber-400 bg-black p-4 text-left shadow-[6px_6px_0px_0px_rgba(251,191,36,0.8)] hover:shadow-[10px_10px_0px_0px_rgba(251,191,36,1)] transition-all cursor-pointer"
+                          className="group border-2 border-amber-400 bg-black p-4 text-left shadow-[6px_6px_0px_0px_rgba(91, 46, 230, 0.8)] hover:shadow-[10px_10px_0px_0px_rgba(91, 46, 230, 1)] transition-all cursor-pointer"
                         >
                           <div className="flex items-center justify-between border-b-2 border-amber-400 pb-2 mb-3 text-xs">
                             <span className="bg-amber-400 text-black px-2 py-0.5 font-black uppercase">SYS.0{idx + 1}</span>
@@ -2941,7 +2941,7 @@ export default function FanPhotoWallClient({
           <div className="fixed inset-0 z-[9999] flex animate-[fade-in_0.2s_ease-out] items-center justify-center bg-black/80 p-4 backdrop-blur-md">
             <div
               data-lenis-prevent
-              className="custom-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-purple-500/30 bg-[#12071f] p-6 text-left sm:p-8"
+              className="custom-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-purple-500/30 bg-[#0b0912] p-6 text-left sm:p-8"
             >
               <button
                 type="button"
@@ -3045,7 +3045,7 @@ export default function FanPhotoWallClient({
                           type: val as "image" | "video",
                         }))
                       }
-                      chevronColor="#c084fc"
+                      chevronColor="#b5a0ff"
                       className="!border-white/15 !bg-black/50 !px-5 !py-2.5 !font-normal"
                     />
                   </div>
@@ -3112,27 +3112,27 @@ export default function FanPhotoWallClient({
                 </div>
 
                 <div className="flex items-center justify-end gap-3 border-t border-white/10 pt-4">
-                  <button
+                  <Button
                     type="button"
+                    variant="secondary"
+                    size="md"
                     onClick={() => setIsAddCmsModalOpen(false)}
-                    className="btn-secondary cursor-pointer px-5 py-2.5"
                   >
                     Cancel
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="submit"
+                    variant="primary"
+                    size="md"
                     disabled={isSavingCms}
-                    className="btn-primary flex cursor-pointer items-center gap-2 px-6 py-2.5 disabled:opacity-50"
-                  >
-                    {isSavingCms ? (
-                      <>
+                    icon={
+                      isSavingCms ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Saving Moment...</span>
-                      </>
-                    ) : (
-                      <span>+ ADD MOMENT TO SANITY</span>
-                    )}
-                  </button>
+                      ) : undefined
+                    }
+                  >
+                    {isSavingCms ? "Saving Moment..." : "+ ADD MOMENT TO SANITY"}
+                  </Button>
                 </div>
               </form>
             </div>

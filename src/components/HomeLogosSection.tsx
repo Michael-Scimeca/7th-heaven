@@ -71,25 +71,14 @@ export default function HomeLogosSection({
   return (
     <section
       id="logos"
-      aria-labelledby="logos-heading"
+      aria-label={
+        sanityContent?.logosTitle ||
+        sanityContent?.logosBadge ||
+        "Who We've Played With & Where We've Been Featured"
+      }
       className="section cv-auto relative z-20 flex w-full flex-col items-start text-left"
       style={{ "--cv-size": "361px", "--cv-size-lg": "334px" } as React.CSSProperties}
     >
-      <div className="site-container w-full">
-        <div className="mb-6 flex flex-col items-start text-left">
-          <div className="title-group title-group--section max-w-3xl text-left">
-            <h2 id="logos-heading" className="text-amber-50">
-              {sanityContent?.logosTitle ||
-                sanityContent?.logosBadge ||
-                "Who We've Played With & Where We've Been Featured"}
-            </h2>
-            <p className="text-secondary max-w-[65ch]">
-              {sanityContent?.logosSubtitle ||
-                "Over the years, 7th Heaven has shared the stage with legendary artists and has been featured across top national TV networks, radio stations, and major press publications."}
-            </p>
-          </div>
-        </div>
-      </div>
       <div className="w-full flex flex-col gap-4">
         <LogoTicker
           items={artistItems}

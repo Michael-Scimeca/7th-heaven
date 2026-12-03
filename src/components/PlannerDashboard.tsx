@@ -705,7 +705,7 @@ export default function PlannerDashboard() {
             onClick={() => setShowCancelConfirm(false)}
             className="fixed inset-0 h-full w-full cursor-default border-0 bg-black/70 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-md cursor-auto rounded-[var(--radius-box)] border border-rose-500/30 bg-[var(--color-bg-surface)] p-8 text-left shadow-[0_0_60px_rgba(244,63,94,0.15)]">
+          <div className="relative z-10 w-full max-w-md cursor-auto rounded-[var(--radius-box)] border border-rose-500/30 bg-[var(--color-bg-surface)] p-8 text-left shadow-[0_0_60px_rgba(116, 72, 242, 0.15)]">
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-[var(--radius-box)] bg-rose-500/10">
               <History className="h-5 w-5 text-rose-500" />
             </div>
@@ -1019,7 +1019,7 @@ export default function PlannerDashboard() {
                       {/* Timeline dot */}
                       <div className="z-10 shrink-0">
                         <div
-                          className={`h-3 w-3 rounded-full ${sc.dot} ring-4 ring-[#e1e6ff29]`}
+                          className={`h-3 w-3 rounded-full ${sc.dot} ring-4 ring-[#ffffff29]`}
                         />
                       </div>
 

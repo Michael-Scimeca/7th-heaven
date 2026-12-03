@@ -181,7 +181,7 @@ export default function CrewVerifyClient({
             className="rounded-[var(--radius-box)] p-6 text-center shadow-[0_30px_90px_rgba(0,0,0,0.6)]"
             style={MODAL_GLASS_STYLE}
           >
-            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-[var(--radius-box)] border border-amber-500/30 bg-amber-500/10 text-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.3)]">
+            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-[var(--radius-box)] border border-amber-500/30 bg-amber-500/10 text-amber-400 shadow-[0_0_20px_rgba(91, 46, 230, 0.3)]">
               <ShieldAlert className="h-8 w-8" />
             </div>
 
@@ -202,7 +202,7 @@ export default function CrewVerifyClient({
                 <button
                   type="button"
                   onClick={() => openModal()}
-                  className="transition-colors w-full cursor-pointer rounded-[var(--radius-box)] bg-[var(--color-accent)] py-3.5 shadow-[0_0_25px_rgba(16,185,129,0.3)] hover:bg-emerald-500"
+                  className="transition-colors w-full cursor-pointer rounded-[var(--radius-box)] bg-[var(--color-accent)] py-3.5 shadow-[0_0_25px_rgba(69, 32, 184, 0.3)] hover:bg-emerald-500"
                 >
                   Sign In to Access
                 </button>
@@ -255,7 +255,7 @@ export default function CrewVerifyClient({
             className="rounded-[var(--radius-box)] p-6 text-center shadow-[0_30px_90px_rgba(0,0,0,0.6)]"
             style={MODAL_GLASS_STYLE}
           >
-            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-[var(--radius-box)] border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 shadow-[0_0_25px_rgba(16,185,129,0.3)]">
+            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-[var(--radius-box)] border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 shadow-[0_0_25px_rgba(69, 32, 184, 0.3)]">
               <Trophy className="h-8 w-8" />
             </div>
 
@@ -287,7 +287,7 @@ export default function CrewVerifyClient({
                   onKeyDown={(e) => handleKeyDown(idx, e)}
                   onPaste={handlePaste}
                   onFocus={() => setFocusedIndex(idx)}
-                  className={`focus-ring h-14 w-11 rounded-[var(--radius-box)] border bg-black/60 text-center text-xl tabular-nums ${focusedIndex === idx ? "border-[var(--color-accent)] bg-black/80 shadow-[0_0_15px_rgba(16,185,129,0.5)]" : digit ? "border-white/40 bg-black/70" : "border-white/15"}`}
+                  className={`focus-ring h-14 w-11 rounded-[var(--radius-box)] border bg-black/60 text-center text-xl tabular-nums ${focusedIndex === idx ? "border-[var(--color-accent)] bg-black/80 shadow-[0_0_15px_rgba(69, 32, 184, 0.5)]" : digit ? "border-white/40 bg-black/70" : "border-white/15"}`}
                   aria-label={`PIN digit ${idx + 1}`}
                 />
               ))}
@@ -304,7 +304,7 @@ export default function CrewVerifyClient({
                 type="button"
                 onClick={verifyPin}
                 disabled={fullPin.length !== 6}
-                className={`w-full cursor-pointer rounded-[var(--radius-box)] py-3.5 ${fullPin.length === 6 ? "bg-[var(--color-accent)] shadow-[0_0_25px_rgba(16,185,129,0.4)] hover:bg-emerald-500" : "cursor-not-allowed border border-white/10 bg-white/10 text-white/40"}`}
+                className={`w-full cursor-pointer rounded-[var(--radius-box)] py-3.5 ${fullPin.length === 6 ? "bg-[var(--color-accent)] shadow-[0_0_25px_rgba(69, 32, 184, 0.4)] hover:bg-emerald-500" : "cursor-not-allowed border border-white/10 bg-white/10 text-white/40"}`}
               >
                 Verify PIN Code
               </button>
@@ -318,7 +318,7 @@ export default function CrewVerifyClient({
             className="rounded-[var(--radius-box)] border-emerald-500/50 p-6 text-center shadow-[0_30px_90px_rgba(0,0,0,0.6)]"
             style={MODAL_GLASS_STYLE}
           >
-            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-[var(--radius-box)] border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.4)]">
+            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-[var(--radius-box)] border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 shadow-[0_0_30px_rgba(69, 32, 184, 0.4)]">
               <Trophy className="h-9 w-9" />
             </div>
 
@@ -357,7 +357,7 @@ export default function CrewVerifyClient({
 
             <Link
               href="/crew"
-              className="transition-colors mb-3 block w-full cursor-pointer rounded-[var(--radius-box)] bg-[var(--color-accent)] py-3.5 text-center shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:bg-emerald-500"
+              className="transition-colors mb-3 block w-full cursor-pointer rounded-[var(--radius-box)] bg-[var(--color-accent)] py-3.5 text-center shadow-[0_0_20px_rgba(69, 32, 184, 0.4)] hover:bg-emerald-500"
             >
               Access My Dashboard →
             </Link>
@@ -378,7 +378,7 @@ export default function CrewVerifyClient({
             className="rounded-[var(--radius-box)] p-6 text-center shadow-[0_30px_90px_rgba(0,0,0,0.6)]"
             style={MODAL_GLASS_STYLE}
           >
-            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-[var(--radius-box)] border border-red-500/30 bg-red-500/10 text-red-400 shadow-[0_0_20px_rgba(239,68,68,0.3)]">
+            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-[var(--radius-box)] border border-red-500/30 bg-red-500/10 text-red-400 shadow-[0_0_20px_rgba(116, 72, 242, 0.3)]">
               <XCircle className="h-8 w-8" />
             </div>
             <h2 className="mb-2">Invalid PIN</h2>

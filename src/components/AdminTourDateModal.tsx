@@ -335,7 +335,7 @@ function AdminTourDateForm({
   };
 
   return (
-    <div className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[var(--radius-box)] border border-white/15 bg-[#0e0722]/98 shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
+    <div className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[var(--radius-box)] border border-white/15 bg-[#0b0912]/98 shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
       {/* Header */}
       <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-white/[0.03] px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
@@ -585,7 +585,7 @@ function AdminTourDateForm({
                     setAgeRestriction(e.target.value);
                     setAllAges(e.target.value === "All Ages");
                   }}
-                  className="w-full rounded-lg border border-white/15 bg-[#140b2e] px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+                  className="w-full rounded-lg border border-white/15 bg-[#16121f] px-3 py-2 text-sm text-white focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
                 >
                   <option value="All Ages">All Ages</option>
                   <option value="21+">21+ Only</option>
@@ -644,7 +644,7 @@ function AdminTourDateForm({
                     type="button"
                     onClick={() => handleSelectParkingType(opt.id)}
                     className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 text-center transition-all ${isSelected
-                        ? "border-purple-400 bg-purple-500/20 text-white shadow-[0_0_15px_rgba(168,85,247,0.3)]"
+                        ? "border-purple-400 bg-purple-500/20 text-white shadow-[0_0_15px_rgba(116, 72, 242, 0.3)]"
                         : "border-white/10 bg-white/[0.02] text-white/60 hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
                       }`}
                   >

@@ -434,7 +434,7 @@ export default function MemberDashboard() {
       <section className="flex min-h-[calc(100vh-72px)] items-center justify-center py-20">
         <div className="site-container w-full max-w-xl">
           <div className="relative overflow-hidden border border-white/10 bg-[var(--color-bg-surface)]">
-            <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[var(--color-accent)] via-[#c026d3] to-[var(--color-accent)]" />
+            <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[var(--color-accent)] via-[#5b2ee6] to-[var(--color-accent)]" />
             <div className="p-10">
               <div className="mb-10 text-center">
                 <h1 className="mb-3">
@@ -451,7 +451,7 @@ export default function MemberDashboard() {
               <div className="flex flex-col gap-4">
                 <button
                   onClick={() => openModal("signup")}
-                  className="transition-[filter] w-full cursor-pointer rounded bg-[var(--color-accent)] py-4 shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:brightness-110"
+                  className="transition-[filter] w-full cursor-pointer rounded bg-[var(--color-accent)] py-4 shadow-[0_0_20px_rgba(116, 72, 242, 0.3)] hover:brightness-110"
                 >
                   Create Fan Account
                 </button>
@@ -578,8 +578,8 @@ export default function MemberDashboard() {
         <PushAlertsCard group="fans" className="mb-10" />
 
         {/* Digital Tickets / Inbox moved to top */}
-        <div className="group relative mb-10 overflow-hidden border border-white/10 bg-gradient-to-r from-red-950/40 via-purple-950/40 to-black bg-cover bg-center p-6 shadow-[0_0_40px_rgba(255,10,61,0.15)]">
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-[#0a0a14]/90 to-black/80" />
+        <div className="group relative mb-10 overflow-hidden border border-white/10 bg-gradient-to-r from-red-950/40 via-purple-950/40 to-black bg-cover bg-center p-6 shadow-[0_0_40px_rgba(91, 46, 230, 0.15)]">
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-[#0b0912]/90 to-black/80" />
           <div className="transition-[background-color,color,border-color,box-shadow,transform] group-hover:blur-none absolute top-0 right-0 translate-x-4 -translate-y-4 p-4 opacity-30 blur-[2px] group-hover:opacity-40">
             <svg
               width="150"
@@ -627,7 +627,7 @@ export default function MemberDashboard() {
                     return (
                       <div
                         key={msg.id}
-                        className={`flex flex-col items-center justify-between gap-4 border bg-black/40 p-4 backdrop-blur-2xl sm:flex-row ${msg.color === "yellow" ? "border-yellow-400/40 shadow-[0_0_20px_rgba(250,204,21,0.1)]" : "border-white/10"}`}
+                        className={`flex flex-col items-center justify-between gap-4 border bg-black/40 p-4 backdrop-blur-2xl sm:flex-row ${msg.color === "yellow" ? "border-yellow-400/40 shadow-[0_0_20px_rgba(91, 46, 230, 0.1)]" : "border-white/10"}`}
                       >
                         <div className="flex w-full items-center gap-4">
                           <div
@@ -639,7 +639,7 @@ export default function MemberDashboard() {
                             <div className="mb-1 flex items-center gap-2">
                               <h4>{msg.title}</h4>
                               {msg.isNew && (
-                                <span className="rounded-lg bg-yellow-500 px-2 py-0.5 text-[var(--font-size-2xs)] shadow-[0_0_10px_rgba(250,204,21,0.5)]">
+                                <span className="rounded-lg bg-yellow-500 px-2 py-0.5 text-[var(--font-size-2xs)] shadow-[0_0_10px_rgba(91, 46, 230, 0.5)]">
                                   New
                                 </span>
                               )}
@@ -669,7 +669,7 @@ export default function MemberDashboard() {
                                 </p>
                                 <button
                                   onClick={() => executeClaimFlash(msg.id)}
-                                  className="transition-colors w-full rounded bg-red-600 py-2 shadow-[0_0_15px_rgba(220,38,38,0.5)] hover:bg-red-500"
+                                  className="transition-colors w-full rounded bg-red-600 py-2 shadow-[0_0_15px_rgba(91, 46, 230, 0.5)] hover:bg-red-500"
                                 >
                                   CLICK TO FLASH & CLAIM
                                 </button>
@@ -683,7 +683,7 @@ export default function MemberDashboard() {
                             ) : (
                               <button
                                 onClick={() => setClaimConfirmId(msg.id)}
-                                className="transition-colors cursor-pointer border border-yellow-400/50 bg-yellow-400/10 px-6 py-3 text-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.2)] hover:bg-yellow-400/20"
+                                className="transition-colors cursor-pointer border border-yellow-400/50 bg-yellow-400/10 px-6 py-3 text-yellow-400 shadow-[0_0_15px_rgba(91, 46, 230, 0.2)] hover:bg-yellow-400/20"
                               >
                                 Redeem Prize
                               </button>
@@ -722,7 +722,7 @@ export default function MemberDashboard() {
               {myPhotos.map((photo: any) => (
                 <div
                   key={photo.id}
-                  className={`group relative overflow-hidden border bg-black/40 backdrop-blur-2xl ${photo.rejected ? "border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.05)]" : photo.approved ? "border-white/10 shadow-[0_0_15px_rgba(16,185,129,0.05)]" : "border-white/10"}`}
+                  className={`group relative overflow-hidden border bg-black/40 backdrop-blur-2xl ${photo.rejected ? "border-red-500/30 shadow-[0_0_15px_rgba(116, 72, 242, 0.05)]" : photo.approved ? "border-white/10 shadow-[0_0_15px_rgba(69, 32, 184, 0.05)]" : "border-white/10"}`}
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#00000029]">
                     <Image
@@ -969,7 +969,7 @@ export default function MemberDashboard() {
         <div
           className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center animate-[strobe_0.15s_ease-in-out_infinite]"
         >
-          <div className="scale-125 rotate-3 border-8 border-green-500 p-10 text-center shadow-[0_0_100px_rgba(34,197,94,1)] sm:scale-150">
+          <div className="scale-125 rotate-3 border-8 border-green-500 p-10 text-center shadow-[0_0_100px_rgba(69, 32, 184, 1)] sm:scale-150">
             <h1>WINNER</h1>
             <p className="mt-4">CLAIMING PRIZE</p>
           </div>

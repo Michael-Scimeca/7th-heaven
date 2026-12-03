@@ -175,7 +175,7 @@ export default function MediaEditorialLayouts({
   // =========================================================================
   if (layoutId === 4) {
     return (
-      <div className="w-full text-left p-4 sm:p-5 rounded-xl bg-[#0d0918] border border-purple-500/30">
+      <div className="w-full text-left p-4 sm:p-5 rounded-xl bg-[#0b0912] border border-purple-500/30">
         <div className="flex items-center justify-between font-mono text-[10px] text-purple-300 pb-2 border-b border-purple-500/20 mb-3">
           <div className="flex items-center gap-4">
             <span className="font-extrabold text-white">PROD // 7TH HEAVEN</span>
@@ -294,7 +294,7 @@ export default function MediaEditorialLayouts({
       <div className="w-full text-left p-4 rounded-xl bg-black/90 border border-red-900/40 font-mono text-xs">
         <div className="flex items-center justify-between text-red-400 text-[10px] pb-1.5 border-b border-red-900/30 mb-2">
           <span>DARKROOM PROOF SHEET // KODAK TX-400</span>
-          <span>FRAME #14A APPROVED</span>
+          <span>FRAME #311787 APPROVED</span>
         </div>
         <h2 className="font-bold text-xl text-white mb-1">{activeItem.title}</h2>
         <p className="text-zinc-400 text-[11px] leading-relaxed mb-2">{activeItem.synopsis}</p>
@@ -460,7 +460,7 @@ export default function MediaEditorialLayouts({
   // =========================================================================
   if (layoutId === 18) {
     return (
-      <div className="w-full text-left p-4 rounded-xl bg-[#141008] border border-amber-600/30 font-mono text-xs">
+      <div className="w-full text-left p-4 rounded-xl bg-[#0b0912] border border-amber-600/30 font-mono text-xs">
         <div className="text-[10px] text-amber-400 font-bold uppercase mb-1">
           [DECLASSIFIED BAND ARCHIVE] // CASE VERIFIED
         </div>

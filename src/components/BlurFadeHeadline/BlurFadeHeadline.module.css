@@ -103,7 +103,7 @@ button.iconButton:active {
 }
 
 button.iconButton:focus-visible {
-  outline: 2px solid var(--color-action, #f5b942);
+  outline: 2px solid var(--color-action, #7448f2);
   outline-offset: 4px;
 }
 
@@ -114,7 +114,7 @@ button.iconButton:focus-visible {
   overflow: hidden;
   border-radius: 30%;
   /* Tile behind the member cutouts so they read as icons, not floating heads */
-  background: radial-gradient(circle at 50% 30%, #3b2468 0%, #140c24 75%);
+  background: radial-gradient(circle at 50% 30%, #1e0f52 0%, #0b0912 75%);
   opacity: 0;
   filter: blur(7px);
   transform: scale(0.78);

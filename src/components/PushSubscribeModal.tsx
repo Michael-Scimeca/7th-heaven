@@ -110,7 +110,7 @@ export default function PushSubscribeModal({
 
   return (
     <ModalOverlay isOpen={isOpen} onClose={onClose} blur="lg">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-[var(--radius-box)] border border-purple-500/30 bg-[#0e0a1a] p-6 shadow-2xl sm:p-8">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-[var(--radius-box)] border border-purple-500/30 bg-[#0b0912] p-6 shadow-2xl sm:p-8">
         {/* Close Button */}
         <button
           type="button"

@@ -342,7 +342,7 @@ export default function StickyNotesOverlay() {
       {/* Admin Notes Slide-Over Drawer */}
       {isDrawerOpen && (
         <div className="fixed inset-0 z-[100000] flex justify-end bg-black/70 backdrop-blur-md">
-          <div className="flex h-full w-full max-w-md flex-col gap-6 overflow-hidden border-l border-white/10 bg-[#0a0713] p-6">
+          <div className="flex h-full w-full max-w-md flex-col gap-6 overflow-hidden border-l border-white/10 bg-[#0b0912] p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2 text-amber-400">
                 <StickyNote className="h-5 w-5" />
@@ -618,7 +618,7 @@ function SingleStickyCard({
   return (
     <div
       onPointerDown={handlePointerDown}
-      className={`sticky-note-card bg-[#0c0915]/95 backdrop-blur-xl fixed z-[99990] w-72 cursor-grab rounded-2xl border p-4 transition-shadow active:cursor-grabbing ${isHighlighted ? "scale-105 border-amber-300 shadow-[0_0_40px_rgba(245,158,11,0.8)] ring-4 ring-amber-400/50" : note.status === "submitted" ? "border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.2)]" : "border-amber-400/40 shadow-[0_0_25px_rgba(245,158,11,0.25)]"}`}
+      className={`sticky-note-card bg-[#0b0912]/95 backdrop-blur-xl fixed z-[99990] w-72 cursor-grab rounded-2xl border p-4 transition-shadow active:cursor-grabbing ${isHighlighted ? "scale-105 border-amber-300 shadow-[0_0_40px_rgba(91, 46, 230, 0.8)] ring-4 ring-amber-400/50" : note.status === "submitted" ? "border-emerald-500/40 shadow-[0_0_20px_rgba(69, 32, 184, 0.2)]" : "border-amber-400/40 shadow-[0_0_25px_rgba(91, 46, 230, 0.25)]"}`}
       style={{
         left: `${pos.left}px`,
         top: `${pos.top}px`,

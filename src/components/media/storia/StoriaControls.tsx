@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
+/* eslint-disable @next/next/no-img-element, react-doctor/no-pass-live-state-to-parent */
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import SeventhButton from "@/components/SeventhButton";
 import {
@@ -91,25 +91,41 @@ export function StoriaLayoutSwitcher({
 export interface StoriaRulerScrubberProps {
   milestones: readonly StoriaMilestone[];
   activeIdx: number;
+  externalVisualIdx?: number | null;
   onSelectIdx: (idx: number) => void;
   onScrubIdx?: (idx: number) => void;
+  onScrubProgress?: (visualIdx: number, isDragging: boolean) => void;
   variant?: "centered" | "column";
 }
 
 export function StoriaRulerScrubber({
   milestones,
   activeIdx,
+  externalVisualIdx = null,
   onSelectIdx,
   onScrubIdx,
+  onScrubProgress,
   variant = "centered",
 }: StoriaRulerScrubberProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
   const pointerMovedRef = useRef(false);
   const startClientXRef = useRef(0);
+  const startVisualIdxRef = useRef(activeIdx);
+  const visualIdxRef = useRef(activeIdx);
+  const targetIdxRef = useRef(activeIdx);
+  const activeIdxRef = useRef(activeIdx);
+  const onSelectIdxRef = useRef(onSelectIdx);
+  const onScrubIdxRef = useRef(onScrubIdx);
+  const onScrubProgressRef = useRef(onScrubProgress);
+  const rafRef = useRef<number | null>(null);
+  const lastFrameTimeRef = useRef<number>(0);
+
   const [isDragging, setIsDragging] = useState(false);
+  const [visualIdx, setVisualIdx] = useState(activeIdx);
 
   const total = milestones.length;
+  const maxIdx = Math.max(0, total - 1);
   const activeMilestone = milestones[activeIdx] ?? milestones[0];
   const firstYear = milestones[0]?.year ?? "1985";
   const lastYear = milestones[total - 1]?.year ?? "2026";
@@ -119,19 +135,117 @@ export function StoriaRulerScrubber({
   const babyCy = 780;
   const babyRadius = 746;
 
-  const scrubFromClientX = (clientX: number) => {
+  useEffect(() => {
+    activeIdxRef.current = activeIdx;
+    onSelectIdxRef.current = onSelectIdx;
+    onScrubIdxRef.current = onScrubIdx;
+    onScrubProgressRef.current = onScrubProgress;
+  }, [activeIdx, onSelectIdx, onScrubIdx, onScrubProgress]);
+
+  const startAnimationLoop = useCallback(() => {
+    if (rafRef.current !== null) return;
+    lastFrameTimeRef.current = performance.now();
+
+    const step = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTimeRef.current) / 1000));
+      lastFrameTimeRef.current = now;
+
+      const current = visualIdxRef.current;
+      const target = targetIdxRef.current;
+      const diff = target - current;
+
+      if (Math.abs(diff) <= 0.0015 && !isDraggingRef.current) {
+        visualIdxRef.current = target;
+        setVisualIdx(target);
+        onScrubProgressRef.current?.(target, false);
+        rafRef.current = null;
+        return;
+      }
+
+      const damping = isDraggingRef.current ? 24 : 14;
+      const alpha = 1 - Math.exp(-damping * dt);
+      const nextVisual = current + diff * alpha;
+      visualIdxRef.current = nextVisual;
+      setVisualIdx(nextVisual);
+      onScrubProgressRef.current?.(nextVisual, isDraggingRef.current);
+
+      if (isDraggingRef.current) {
+        const nearestIdx = Math.max(0, Math.min(maxIdx, Math.round(nextVisual)));
+        if (nearestIdx !== activeIdxRef.current) {
+          activeIdxRef.current = nearestIdx;
+          if (onScrubIdxRef.current) {
+            onScrubIdxRef.current(nearestIdx);
+          } else {
+            onSelectIdxRef.current(nearestIdx);
+          }
+        }
+      }
+
+      rafRef.current = window.requestAnimationFrame(step);
+    };
+
+    rafRef.current = window.requestAnimationFrame(step);
+  }, [maxIdx]);
+
+  useEffect(() => {
+    if (!isDraggingRef.current && externalVisualIdx === null) {
+      targetIdxRef.current = activeIdx;
+      startAnimationLoop();
+    }
+  }, [activeIdx, externalVisualIdx, startAnimationLoop]);
+
+  useEffect(() => {
+    if (!isDraggingRef.current && externalVisualIdx !== null) {
+      visualIdxRef.current = externalVisualIdx;
+      targetIdxRef.current = externalVisualIdx;
+    }
+  }, [externalVisualIdx]);
+
+  const displayedVisualIdx =
+    !isDragging && externalVisualIdx !== null ? externalVisualIdx : visualIdx;
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, []);
+
+  const updateDragFromClientX = (clientX: number) => {
     const el = trackRef.current;
     if (!el || total <= 1) return;
     const rect = el.getBoundingClientRect();
     if (rect.width <= 0) return;
-    const clamped = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-    const nextIdx = Math.round(clamped * (total - 1));
-    if (nextIdx !== activeIdx) {
-      if (onScrubIdx) {
-        onScrubIdx(nextIdx);
-      } else {
-        onSelectIdx(nextIdx);
+
+    const deltaX = clientX - startClientXRef.current;
+    const pxPerYear = Math.max(26, Math.min(44, rect.width / 11));
+    const rawTarget = startVisualIdxRef.current + deltaX / pxPerYear;
+    const clampedTarget = Math.min(maxIdx, Math.max(0, rawTarget));
+    targetIdxRef.current = clampedTarget;
+    startAnimationLoop();
+  };
+
+  const finishDrag = () => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    setIsDragging(false);
+
+    if (pointerMovedRef.current) {
+      const snappedIdx = Math.max(0, Math.min(maxIdx, Math.round(targetIdxRef.current)));
+      targetIdxRef.current = snappedIdx;
+      if (snappedIdx !== activeIdxRef.current) {
+        activeIdxRef.current = snappedIdx;
+        if (onScrubIdxRef.current) {
+          onScrubIdxRef.current(snappedIdx);
+        } else {
+          onSelectIdxRef.current(snappedIdx);
+        }
       }
+      startAnimationLoop();
+    } else {
+      onScrubProgressRef.current?.(visualIdxRef.current, false);
     }
   };
 
@@ -196,6 +310,9 @@ export function StoriaRulerScrubber({
         ref={trackRef}
         role="slider"
         tabIndex={0}
+        data-lenis-prevent="true"
+        data-lenis-prevent-wheel="true"
+        data-lenis-prevent-touch="true"
         aria-label="7th Heaven historical year scrubber"
         aria-valuemin={milestones[0]?.yearNum ?? 1985}
         aria-valuemax={milestones[total - 1]?.yearNum ?? 2026}
@@ -206,31 +323,30 @@ export function StoriaRulerScrubber({
           isDraggingRef.current = true;
           pointerMovedRef.current = false;
           startClientXRef.current = e.clientX;
+          startVisualIdxRef.current = visualIdxRef.current;
+          targetIdxRef.current = visualIdxRef.current;
           setIsDragging(true);
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
           if (!isDraggingRef.current) return;
-          if (Math.abs(e.clientX - startClientXRef.current) > 4) {
+          if (Math.abs(e.clientX - startClientXRef.current) > 3) {
             pointerMovedRef.current = true;
           }
           if (pointerMovedRef.current) {
-            scrubFromClientX(e.clientX);
+            updateDragFromClientX(e.clientX);
           }
         }}
         onPointerUp={(e) => {
-          if (!isDraggingRef.current) return;
-          isDraggingRef.current = false;
-          setIsDragging(false);
           if (e.currentTarget.hasPointerCapture(e.pointerId)) {
             e.currentTarget.releasePointerCapture(e.pointerId);
           }
+          finishDrag();
         }}
         onPointerCancel={() => {
-          isDraggingRef.current = false;
-          setIsDragging(false);
+          finishDrag();
         }}
-        className="@container relative aspect-[500/110] w-full cursor-grab overflow-hidden select-none touch-none active:cursor-grabbing focus-visible:outline-none"
+        className="storia-baby-meridian-mask @container relative aspect-[500/110] w-full cursor-grab overflow-hidden select-none touch-none active:cursor-grabbing focus-visible:outline-none"
       >
         <svg
           viewBox="0 0 500 110"
@@ -254,24 +370,22 @@ export function StoriaRulerScrubber({
         </svg>
 
         {milestones.map((m, idx) => {
-          const offset = idx - activeIdx;
+          const offset = idx - displayedVisualIdx;
           const absOffset = Math.abs(offset);
-          const isVisible = absOffset <= 3;
-          const isActive = offset === 0;
+          const isVisible = absOffset <= 3.6;
+          if (!isVisible) return null;
+
+          const isCentered = absOffset < 0.45;
           const clampedOffset = Math.max(-4, Math.min(4, offset));
           const angleFromTopDeg = clampedOffset * 5.8;
           const rad = ((-90 + angleFromTopDeg) * Math.PI) / 180;
           const svgX = babyCx + babyRadius * Math.cos(rad);
           const svgY = babyCy + babyRadius * Math.sin(rad);
-          const nodeOpacity = !isVisible
-            ? 0
-            : isActive
-              ? 1
-              : absOffset === 1
-                ? 0.86
-                : absOffset === 2
-                  ? 0.64
-                  : 0.38;
+
+          const fadeRatio = Math.min(1, absOffset / 3.6);
+          const nodeOpacity = Math.max(0, Math.pow(1 - fadeRatio * fadeRatio, 1.3));
+          const centerProx = Math.max(0, 1 - absOffset);
+          const focusWeight = centerProx * centerProx * (3 - 2 * centerProx);
 
           return (
             <button
@@ -287,38 +401,39 @@ export function StoriaRulerScrubber({
               }}
               style={
                 {
-                  "--storia-svg-x": svgX.toFixed(2),
-                  "--storia-svg-y": svgY.toFixed(2),
-                  "--storia-rot": `${angleFromTopDeg.toFixed(2)}deg`,
-                  "--storia-opacity": nodeOpacity,
+                  "--storia-svg-x": svgX.toFixed(3),
+                  "--storia-svg-y": svgY.toFixed(3),
+                  "--storia-rot": `${angleFromTopDeg.toFixed(3)}deg`,
+                  "--storia-opacity": nodeOpacity.toFixed(3),
+                  "--storia-focus": focusWeight.toFixed(3),
                 } as React.CSSProperties
               }
-              className={`storia-baby-meridian-pin group absolute top-0 left-0 flex flex-col items-center gap-1.5 focus-visible:outline-none ${
-                isVisible ? "pointer-events-auto cursor-pointer" : "pointer-events-none"
+              className={`storia-baby-meridian-pin group pointer-events-auto absolute top-0 left-0 flex w-16 flex-col items-center gap-1.5 focus-visible:outline-none ${
+                isDragging ? "cursor-grabbing" : "cursor-grab active:cursor-grabbing"
               }`}
             >
-              <span className="flex size-5 shrink-0 items-center justify-center">
+              <span className="relative flex size-5 shrink-0 items-center justify-center">
                 <span
-                  className={`block rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "size-3 bg-white ring-6 ring-purple-200/25"
-                      : absOffset === 1
-                        ? "size-2 bg-purple-200/65 group-hover:scale-110 group-hover:bg-white"
-                        : absOffset === 2
-                          ? "size-1.5 bg-purple-200/50 group-hover:scale-110 group-hover:bg-white"
-                          : "size-1.5 bg-purple-200/35 group-hover:scale-110 group-hover:bg-white"
+                  aria-hidden="true"
+                  className="storia-baby-meridian-halo pointer-events-none absolute size-6 rounded-full bg-purple-200"
+                />
+                <span
+                  className={`storia-baby-meridian-dot block size-2 rounded-full transition-colors duration-150 ${
+                    isCentered
+                      ? "bg-white"
+                      : absOffset <= 1.5
+                        ? "bg-purple-200/75 group-hover:bg-white"
+                        : "bg-purple-200/50 group-hover:bg-white"
                   }`}
                 />
               </span>
               <span
-                className={`font-sans tabular-nums leading-none tracking-tight transition-colors ${
-                  isActive
-                    ? "text-xl font-bold text-white sm:text-2xl"
-                    : absOffset === 1
-                      ? "text-xs font-light text-purple-100/85 group-hover:text-white sm:text-sm"
-                      : absOffset === 2
-                        ? "text-xs font-light text-purple-200/65 group-hover:text-white"
-                        : "text-xs font-light text-purple-200/45 group-hover:text-white"
+                className={`storia-baby-meridian-year font-sans text-xs sm:text-sm tabular-nums leading-none tracking-tight transition-colors duration-150 ${
+                  isCentered
+                    ? "font-bold text-white"
+                    : absOffset <= 1.5
+                      ? "font-light text-purple-100/85 group-hover:text-white"
+                      : "font-light text-purple-200/65 group-hover:text-white"
                 }`}
               >
                 {m.year}

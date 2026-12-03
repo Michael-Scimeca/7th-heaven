@@ -213,7 +213,7 @@ const CATEGORIES = [
     id: "all",
     label: "All Questions",
     icon: HelpIcon,
-    color: "text-[#8a1cfc]",
+    color: "text-[#5b2ee6]",
   },
   {
     id: "booking",
@@ -359,7 +359,7 @@ export default function FaqClient({ sanityContent }: { sanityContent?: any }) {
                     className="overflow-hidden border-b border-white/10"
                     style={{
                       borderBottomColor: isExpanded
-                        ? "rgba(192, 132, 252, 0.6)"
+                        ? "rgba(181, 160, 255, 0.6)"
                         : undefined,
                     }}
                   >

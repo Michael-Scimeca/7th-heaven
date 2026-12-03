@@ -534,7 +534,7 @@ export function FakeLiveStream({
       radial-gradient(ellipse 60% 50% at 80% 70%, hsla(${h2}, 80%, 25%, 0.4) 0%, transparent 60%),
       radial-gradient(ellipse 100% 40% at 50% 100%, hsla(${h3}, 70%, 20%, 0.6) 0%, transparent 50%),
       radial-gradient(circle at 50% 30%, rgba(255,255,255,0.03) 0%, transparent 40%),
-      linear-gradient(180deg, #050508 0%, #0a0a12 40%, #0d0b18 100%)
+      linear-gradient(180deg, #0b0912 0%, #0b0912 40%, #0b0912 100%)
     `;
   }, []);
 
@@ -642,7 +642,7 @@ export function FakeLiveStream({
         body: JSON.stringify({
           to: targetEmail,
           subject: "🏆 You Won the 7th Heaven Raffle!",
-          html: `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#0a0a0a;font-family:'Barlow',Helvetica,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#0a0a0a;padding:40px 0;"><tr><td align="center"><table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;"><tr><td style="background:linear-gradient(135deg,#7c3aed,#a855f7);padding:22px 40px;text-align:center;border-radius:12px 12px 0 0;"><p style="margin:0;color:#fff;font-size:22px;font-weight:900;letter-spacing:4px;text-transform:;">7TH HEAVEN</p></td></tr><tr><td style="background:#111118;padding:48px 40px;text-align:center;border-left:1px solid #1f1f2e;border-right:1px solid #1f1f2e;"><p style="font-size:52px;margin:0 0 16px;">🏆</p><h1 style="margin:0 0 12px;color:#fff;font-size:32px;font-weight:900;letter-spacing:1px;text-transform:;">YOU WON THE RAFFLE</h1><p style="margin:0 0 36px;color:#888;font-size:16px;">Congratulations — your name was drawn live in front of everyone.</p><table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;"><tr><td style="background:#0a0a0e;border:2px solid #c084fc;border-radius:12px;padding:24px;text-align:center;"><p style="margin:0 0 8px;color:#92600a;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:;">Your Prize</p><p style="margin:0;color:#fff;font-size:24px;font-weight:900;">${prizeName}</p></td></tr></table>${pin ? `<p style="margin:0 0 12px;color:#555;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:;">Your Claim PIN</p><table cellpadding="0" cellspacing="0" style="margin:0 auto 8px;"><tr>${pinDigits}</tr></table><p style="margin:0 0 32px;color:#444;font-size:11px;">Show this PIN to the 7th Heaven crew at the merch table</p>` : ""}<a href="${claimUrl}" style="display:inline-block;background:#c084fc;color:#000;font-weight:900;font-size:14px;letter-spacing:2px;text-transform:;text-decoration:none;padding:16px 40px;border-radius:10px;margin-bottom:24px;">Open My Claim Page</a><p style="margin:0;color:#555;font-size:13px;">Or show this page to the crew at the merch table to collect your prize.</p></td></tr><tr><td style="background:#0d0d14;padding:24px 40px;text-align:center;border:1px solid #1f1f2e;border-top:none;border-radius:0 0 12px 12px;"><p style="margin:0 0 8px;color:#444;font-size:12px;">This email was sent because you entered the 7th Heaven live stream raffle.</p><p style="margin:0;color:#7c3aed;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:;">7TH HEAVEN</p></td></tr></table></td></tr></table></body></html>`,
+          html: `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:0;background:#000000;font-family:'Barlow',Helvetica,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#000000;padding:40px 0;"><tr><td align="center"><table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;"><tr><td style="background:linear-gradient(135deg,#5b2ee6,#7448f2);padding:22px 40px;text-align:center;border-radius:12px 12px 0 0;"><p style="margin:0;color:#fff;font-size:22px;font-weight:900;letter-spacing:4px;text-transform:;">7TH HEAVEN</p></td></tr><tr><td style="background:#0b0912;padding:48px 40px;text-align:center;border-left:1px solid #16121f;border-right:1px solid #16121f;"><p style="font-size:52px;margin:0 0 16px;">🏆</p><h1 style="margin:0 0 12px;color:#fff;font-size:32px;font-weight:900;letter-spacing:1px;text-transform:;">YOU WON THE RAFFLE</h1><p style="margin:0 0 36px;color:#b5a0ff;font-size:16px;">Congratulations — your name was drawn live in front of everyone.</p><table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;"><tr><td style="background:#0b0912;border:2px solid #b5a0ff;border-radius:12px;padding:24px;text-align:center;"><p style="margin:0 0 8px;color:#311787;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:;">Your Prize</p><p style="margin:0;color:#fff;font-size:24px;font-weight:900;">${prizeName}</p></td></tr></table>${pin ? `<p style="margin:0 0 12px;color:#16121f;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:;">Your Claim PIN</p><table cellpadding="0" cellspacing="0" style="margin:0 auto 8px;"><tr>${pinDigits}</tr></table><p style="margin:0 0 32px;color:#16121f;font-size:11px;">Show this PIN to the 7th Heaven crew at the merch table</p>` : ""}<a href="${claimUrl}" style="display:inline-block;background:#b5a0ff;color:#000;font-weight:900;font-size:14px;letter-spacing:2px;text-transform:;text-decoration:none;padding:16px 40px;border-radius:10px;margin-bottom:24px;">Open My Claim Page</a><p style="margin:0;color:#16121f;font-size:13px;">Or show this page to the crew at the merch table to collect your prize.</p></td></tr><tr><td style="background:#0b0912;padding:24px 40px;text-align:center;border:1px solid #16121f;border-top:none;border-radius:0 0 12px 12px;"><p style="margin:0 0 8px;color:#16121f;font-size:12px;">This email was sent because you entered the 7th Heaven live stream raffle.</p><p style="margin:0;color:#5b2ee6;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:;">7TH HEAVEN</p></td></tr></table></td></tr></table></body></html>`,
         }),
       }).catch(console.error);
     },
@@ -681,7 +681,7 @@ export function FakeLiveStream({
         .split("")
         .map(
           (d: string) =>
-            `<td style="padding:0 3px;"><div style="width:40px;height:52px;background:#0a0a0a;border:2px solid rgba(192, 132, 252,0.4);border-radius:8px;display:flex;align-items:center;justify-content:center;"><span style="color:#c084fc;font-size:24px;font-weight:900;font-family:monospace;">${d}</span></div></td>`,
+            `<td style="padding:0 3px;"><div style="width:40px;height:52px;background:#000000;border:2px solid rgba(181, 160, 255, 0.4);border-radius:8px;display:flex;align-items:center;justify-content:center;"><span style="color:#b5a0ff;font-size:24px;font-weight:900;font-family:monospace;">${d}</span></div></td>`,
         )
         .join("");
 
@@ -818,7 +818,7 @@ export function FakeLiveStream({
           price: price ? `$${parseFloat(price).toFixed(2)}` : "$45.00",
           stock: stock || 15,
           emoji: "🛍",
-          color: "#ec4899",
+          color: "#7448f2",
           badge: "LIMITED",
           image: image || "/images/mockups/merch-hoodie.png",
           description: description || "",
@@ -993,7 +993,7 @@ export function FakeLiveStream({
           price: price ? `$${parseFloat(price).toFixed(2)}` : "$45.00",
           stock: stock || 15,
           emoji: "🛍",
-          color: "#ec4899",
+          color: "#7448f2",
           badge: "LIMITED",
           image: image || "/images/mockups/merch-hoodie.png",
           description: description || "",
@@ -1078,7 +1078,7 @@ export function FakeLiveStream({
                 price: price ? `$${parseFloat(price).toFixed(2)}` : "$45.00",
                 stock: stock || 15,
                 emoji: "🛍",
-                color: "#ec4899",
+                color: "#7448f2",
                 badge: "LIMITED",
                 image: image || "/images/mockups/merch-hoodie.png",
                 description: description || "",
@@ -1616,7 +1616,7 @@ export function FakeLiveStream({
       id: "user-you",
       displayName: "You",
       role: "fan",
-      color: "#8b5cf6",
+      color: "#7448f2",
       avatar: "YO",
       tier: "🥇 Gold",
     };
@@ -1657,12 +1657,12 @@ export function FakeLiveStream({
   /* ── Hype color ── */
   const hypeColor =
     hype > 80
-      ? "#ef4444"
+      ? "#7448f2"
       : hype > 50
-        ? "#f97316"
+        ? "#5b2ee6"
         : hype > 25
-          ? "#eab308"
-          : "#a855f7";
+          ? "#4520b8"
+          : "#7448f2";
 
   useEffect(() => {
     document.body.classList.add("fake-livestream-active");
@@ -1828,7 +1828,7 @@ export function FakeLiveStream({
                 {crewIsLive ? (
                   <>
                     <span
-                      className="animate-in fade-in flex items-center gap-1.5 rounded-lg bg-red-600 px-2.5 py-1 text-3xs font-bold text-white shadow-[0_0_12px_rgba(220,38,38,0.5)]"
+                      className="animate-in fade-in flex items-center gap-1.5 rounded-lg bg-red-600 px-2.5 py-1 text-3xs font-bold text-white shadow-[0_0_12px_rgba(91, 46, 230, 0.5)]"
                     >
                       <span className="h-1.5 w-1.5 animate-pulse rounded-lg bg-white" />
                       LIVE
@@ -1886,7 +1886,7 @@ export function FakeLiveStream({
                 if (!activeSong) return null;
                 return (
                   <div className="absolute bottom-3 left-3 z-30 flex max-w-[calc(100%-2rem)] items-center gap-2">
-                    <div className="flex items-center gap-2 border border-white/10 px-3 py-1.5 shadow-[0_0_15px_rgba(255,10,61,0.3)] bg-gradient-to-br from-purple-900/80 to-[#ff0a3d]/40 backdrop-blur-sm">
+                    <div className="flex items-center gap-2 border border-white/10 px-3 py-1.5 shadow-[0_0_15px_rgba(91, 46, 230, 0.3)] bg-gradient-to-br from-purple-900/80 to-[#5b2ee6]/40 backdrop-blur-sm">
                       <span className="h-2 w-2 shrink-0 animate-ping rounded-lg bg-[var(--color-accent)]" />
                       <span className="shrink-0 text-[var(--color-accent)]">
                         Now Playing:
@@ -1913,7 +1913,7 @@ export function FakeLiveStream({
                     );
                   return (
                     <div className="absolute top-20 left-4 z-40 w-[calc(100%-2rem)] sm:right-4 sm:left-auto sm:w-full sm:max-w-xs">
-                      <div className="pointer-events-auto relative flex flex-col overflow-hidden border-2 border-yellow-500/50 bg-gray-50/95 px-4 py-5 shadow-[0_0_40px_rgba(234,179,8,0.3)] backdrop-blur-xl">
+                      <div className="pointer-events-auto relative flex flex-col overflow-hidden border-2 border-yellow-500/50 bg-gray-50/95 px-4 py-5 shadow-[0_0_40px_rgba(69, 32, 184, 0.3)] backdrop-blur-xl">
                         <button
                           aria-label="Close live raffle widget"
                           onClick={() => setRaffleWidgetClosed(true)}
@@ -2039,7 +2039,7 @@ export function FakeLiveStream({
                                         "fan@7thheavenband.com",
                                       subject:
                                         "🎟️ You are entered into the 7th Heaven Raffle!",
-                                      html: `<div style="font-family:'Barlow',sans-serif;background:#000;color:#fff;padding:40px 20px;text-align:center;"><h1 style="color:#c084fc;">RAFFLE ENTRY CONFIRMED</h1><p>You entered the raffle for <strong>${raffleState?.prizes[0]?.name || "the live drop"}</strong>.</p></div>`,
+                                      html: `<div style="font-family:'Barlow',sans-serif;background:#000;color:#fff;padding:40px 20px;text-align:center;"><h1 style="color:#b5a0ff;">RAFFLE ENTRY CONFIRMED</h1><p>You entered the raffle for <strong>${raffleState?.prizes[0]?.name || "the live drop"}</strong>.</p></div>`,
                                     }),
                                   }).catch(console.error);
                                   try {
@@ -2134,7 +2134,7 @@ export function FakeLiveStream({
                                 return (
                                   <div
                                     key={wObj?.name || wObj?.id || i}
-                                    className={`overflow-hidden border ${isMine ? "border-yellow-400 shadow-[0_0_20px_rgba(250,204,21,0.3)]" : "border-black/10"}`}
+                                    className={`overflow-hidden border ${isMine ? "border-yellow-400 shadow-[0_0_20px_rgba(91, 46, 230, 0.3)]" : "border-black/10"}`}
                                   >
                                     <div
                                       className={`px-3 py-1 text-center text-[var(--font-size-2xs)] ${isMine ? "bg-purple-600" : "bg-gray-50 text-black/30"}`}
@@ -2363,7 +2363,7 @@ export function FakeLiveStream({
                           {spotlight.account.tier}
                         </span>
                       )}
-                      <span className="rounded-lg px-1.5 py-0.5 bg-[#ff0a3d]/20 text-purple-400 text-[9px]">
+                      <span className="rounded-lg px-1.5 py-0.5 bg-[#5b2ee6]/20 text-purple-400 text-[9px]">
                         📌 SPOTLIGHT
                       </span>
                     </div>
@@ -2382,7 +2382,7 @@ export function FakeLiveStream({
 
               {/* Hype burst overlay */}
               {hypeBurst && (
-                <div className="pointer-events-none absolute inset-0 z-25 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.15)_0%,transparent_70%)] animate-[hypePulse_0.5s_ease-in-out]" />
+                <div className="pointer-events-none absolute inset-0 z-25 bg-[radial-gradient(circle_at_center,rgba(116, 72, 242, 0.15)_0%,transparent_70%)] animate-[hypePulse_0.5s_ease-in-out]" />
               )}
             </div>
           </div>
@@ -2400,7 +2400,7 @@ export function FakeLiveStream({
                       height="14"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#f87171"
+                      stroke="#b5a0ff"
                       strokeWidth="2.5"
                     >
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -2419,7 +2419,7 @@ export function FakeLiveStream({
                       style={{
                         color:
                           bannedUsers.size > 0
-                            ? "#f87171"
+                            ? "#b5a0ff"
                             : "rgba(255,255,255,0.3)",
                       }}
                     >
@@ -2430,7 +2430,7 @@ export function FakeLiveStream({
                       style={{
                         color:
                           mutedUsers.size > 0
-                            ? "#c084fc"
+                            ? "#b5a0ff"
                             : "rgba(255,255,255,0.3)",
                       }}
                     >
@@ -2459,38 +2459,38 @@ export function FakeLiveStream({
                         background:
                           adminTab === tab
                             ? tab === "live"
-                              ? "rgba(34,197,94,0.18)"
+                              ? "rgba(69, 32, 184, 0.18)"
                               : tab === "flagged"
-                                ? "rgba(239,68,68,0.2)"
+                                ? "rgba(116, 72, 242, 0.2)"
                                 : tab === "merch"
-                                  ? "rgba(192, 132, 252,0.18)"
+                                  ? "rgba(181, 160, 255, 0.18)"
                                   : tab === "stats"
-                                    ? "rgba(16,185,129,0.15)"
-                                    : "rgba(255,10,61,0.15)"
+                                    ? "rgba(69, 32, 184, 0.15)"
+                                    : "rgba(91, 46, 230, 0.15)"
                             : "rgba(255,255,255,0.04)",
                         color:
                           adminTab === tab
                             ? tab === "live"
-                              ? "#4ade80"
+                              ? "#7448f2"
                               : tab === "flagged"
-                                ? "#f87171"
+                                ? "#b5a0ff"
                                 : tab === "merch"
-                                  ? "#c084fc"
+                                  ? "#b5a0ff"
                                   : tab === "stats"
-                                    ? "#34d399"
-                                    : "#c084fc"
+                                    ? "#5b2ee6"
+                                    : "#b5a0ff"
                             : "rgba(255,255,255,0.35)",
                         border:
                           adminTab === tab
                             ? tab === "live"
-                              ? "1px solid rgba(34,197,94,0.35)"
+                              ? "1px solid rgba(69, 32, 184, 0.35)"
                               : tab === "flagged"
-                                ? "1px solid rgba(239,68,68,0.3)"
+                                ? "1px solid rgba(116, 72, 242, 0.3)"
                                 : tab === "merch"
-                                  ? "1px solid rgba(192, 132, 252,0.35)"
+                                  ? "1px solid rgba(181, 160, 255, 0.35)"
                                   : tab === "stats"
-                                    ? "1px solid rgba(16,185,129,0.3)"
-                                    : "1px solid rgba(255,10,61,0.25)"
+                                    ? "1px solid rgba(69, 32, 184, 0.3)"
+                                    : "1px solid rgba(91, 46, 230, 0.25)"
                             : "1px solid transparent",
                       }}
                     >
@@ -2572,10 +2572,10 @@ export function FakeLiveStream({
                               className="group mb-2 flex items-start gap-2.5 px-3 py-2 shadow-2xs"
                               style={{
                                 background: isFlagged
-                                  ? "rgba(239,68,68,0.1)"
+                                  ? "rgba(116, 72, 242, 0.1)"
                                   : "rgba(0,0,0,0.04)",
                                 border: isFlagged
-                                  ? "1px solid rgba(239,68,68,0.25)"
+                                  ? "1px solid rgba(116, 72, 242, 0.25)"
                                   : "1px solid rgba(0,0,0,0.08)",
                                 opacity: isBanned ? 0.4 : 1,
                                 animationName:
@@ -2595,7 +2595,7 @@ export function FakeLiveStream({
                                   <div
                                     className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg"
                                     style={{
-                                      background: msg.account?.color ?? "#555",
+                                      background: msg.account?.color ?? "#16121f",
                                       fontSize: 9,
                                     }}
                                   >
@@ -2605,7 +2605,7 @@ export function FakeLiveStream({
                                     <div className="flex flex-wrap items-center gap-1.5">
                                       <span
                                         style={{
-                                          color: msg.account?.color ?? "#888",
+                                          color: msg.account?.color ?? "#b5a0ff",
                                         }}
                                       >
                                         {msg.account?.displayName}
@@ -2708,14 +2708,14 @@ export function FakeLiveStream({
                               <div
                                 className="flex h-5 w-5 items-center justify-center rounded-lg text-black"
                                 style={{
-                                  background: msg.account?.color ?? "#555",
+                                  background: msg.account?.color ?? "#16121f",
                                   fontSize: 8,
                                 }}
                               >
                                 {msg.account?.avatar}
                               </div>
                               <span
-                                style={{ color: msg.account?.color ?? "#888" }}
+                                style={{ color: msg.account?.color ?? "#b5a0ff" }}
                               >
                                 {msg.account?.displayName}
                               </span>
@@ -2815,14 +2815,14 @@ export function FakeLiveStream({
                           className="p-3"
                           style={{
                             background: isBanned
-                              ? "rgba(239,68,68,0.06)"
+                              ? "rgba(116, 72, 242, 0.06)"
                               : isMuted
-                                ? "rgba(156,163,175,0.05)"
+                                ? "rgba(116, 72, 242, 0.05)"
                                 : "rgba(255,255,255,0.03)",
                             border: isBanned
-                              ? "1px solid rgba(239,68,68,0.2)"
+                              ? "1px solid rgba(116, 72, 242, 0.2)"
                               : isMuted
-                                ? "1px solid rgba(156,163,175,0.12)"
+                                ? "1px solid rgba(116, 72, 242, 0.12)"
                                 : "1px solid rgba(255,255,255,0.06)",
                             opacity: isBanned ? 0.65 : 1,
                           }}
@@ -3103,7 +3103,7 @@ export function FakeLiveStream({
                             handleAddCustomWord(newCustomWord);
                             setNewCustomWord("");
                           }}
-                          className="transition-colors shrink-0 cursor-pointer rounded-lg border border-[#ec4899]/30 bg-[var(--color-accent-pink)]/20 px-4 py-1.5 text-[var(--color-accent-pink)] hover:border-[#ec4899]/50 hover:bg-[var(--color-accent-pink)]/30"
+                          className="transition-colors shrink-0 cursor-pointer rounded-lg border border-[#7448f2]/30 bg-[var(--color-accent-pink)]/20 px-4 py-1.5 text-[var(--color-accent-pink)] hover:border-[#7448f2]/50 hover:bg-[var(--color-accent-pink)]/30"
                         >
                           Add
                         </button>
@@ -3463,7 +3463,7 @@ export function FakeLiveStream({
                           )
                         }
                         disabled={merchTimerActive}
-                        className="transition-transform w-full rounded-[var(--radius-box)] border border-purple-400/50 bg-gradient-to-r from-purple-500/30 to-purple-700/30 py-3 text-purple-300 shadow-[0_0_20px_rgba(192,132,252,0.15)] hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="transition-transform w-full rounded-[var(--radius-box)] border border-purple-400/50 bg-gradient-to-r from-purple-500/30 to-purple-700/30 py-3 text-purple-300 shadow-[0_0_20px_rgba(181, 160, 255, 0.15)] hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         🛍 Start Drop with Timer
                       </button>
@@ -3630,8 +3630,8 @@ export function FakeLiveStream({
 
               {!isSignedInUser ? (
                 /* ─────────────── GUEST LOCKED CHAT PANEL ─────────────── */
-                <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-[#07040d]/50 p-6 pb-1 text-center backdrop-blur-xl">
-                  <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-full border border-purple-500/40 bg-gradient-to-tr from-purple-600/30 to-pink-600/30 shadow-[0_0_30px_rgba(168,85,247,0.3)]">
+                <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-[#0b0912]/50 p-6 pb-1 text-center backdrop-blur-xl">
+                  <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-full border border-purple-500/40 bg-gradient-to-tr from-purple-600/30 to-pink-600/30 shadow-[0_0_30px_rgba(116, 72, 242, 0.3)]">
                     <MessageSquare className="h-8 w-8" />
                   </div>
 
@@ -3653,7 +3653,7 @@ export function FakeLiveStream({
                           }),
                         );
                       }}
-                      className="transition-[background-color,color,border-color,box-shadow,transform] flex w-full cursor-pointer items-center justify-center gap-2 !rounded-full bg-gradient-to-r from-[#9333ea] via-[#d946ef] to-[#ec4899] shadow-[0_0_25px_rgba(217,70,239,0.5)] hover:scale-[1.02] hover:from-[#a855f7] hover:via-[#e879f9] hover:to-[#f43f5e] hover:shadow-[0_0_35px_rgba(217,70,239,0.75)] active:scale-[0.98]"
+                      className="transition-[background-color,color,border-color,box-shadow,transform] flex w-full cursor-pointer items-center justify-center gap-2 !rounded-full bg-gradient-to-r from-[#5b2ee6] via-[#7448f2] to-[#7448f2] shadow-[0_0_25px_rgba(116, 72, 242, 0.5)] hover:scale-[1.02] hover:from-[#7448f2] hover:via-[#b5a0ff] hover:to-[#7448f2] hover:shadow-[0_0_35px_rgba(116, 72, 242, 0.75)] active:scale-[0.98]"
                     >
                       Sign Up as a Fan
                     </SeventhButton>
@@ -3674,7 +3674,7 @@ export function FakeLiveStream({
                   </div>
                 </div>
               ) : activeSidebarTab === "setlist" ? (
-                <div className="flex min-h-0 flex-1 flex-col bg-[#07040d]">
+                <div className="flex min-h-0 flex-1 flex-col bg-[#0b0912]">
                   {/* Sort Toggle header */}
                   <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-white/[0.02] px-4 py-2">
                     <span className="text-[var(--font-size-2xs)] text-white/40">
@@ -3717,7 +3717,7 @@ export function FakeLiveStream({
                         return (
                           <div
                             key={song.id}
-                            className={`flex items-center justify-between gap-3 border-b border-white/[0.12] p-3 ${song.isPlaying ? "bg-purple-950/40 shadow-[0_0_15px_rgba(192,132,252,0.15)]" : "hover:bg-white/[0.03]"}`}
+                            className={`flex items-center justify-between gap-3 border-b border-white/[0.12] p-3 ${song.isPlaying ? "bg-purple-950/40 shadow-[0_0_15px_rgba(181, 160, 255, 0.15)]" : "hover:bg-white/[0.03]"}`}
                           >
                             <div className="min-w-0 flex-1">
                               <p className={`${song.isPlaying ? " " : "/90"}`}>
@@ -3998,54 +3998,54 @@ export function FakeLiveStream({
 
                   const emailHtml =
                     checkoutDeliveryMethod === "merch_table"
-                      ? `<div style="font-family: sans-serif; padding: 24px; max-width: 600px; margin: 0 auto; border: 1px solid #eaeaea; border-radius: 12px; background: #ffffff; color: #1a1a1a;">
-                      <h2 style="color: #10b981; margin-top: 0; text-transform: ;">Merch Ready for Pickup</h2>
+                      ? `<div style="font-family: sans-serif; padding: 24px; max-width: 600px; margin: 0 auto; border: 1px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b0912;">
+                      <h2 style="color: #4520b8; margin-top: 0; text-transform: ;">Merch Ready for Pickup</h2>
                       <p>Hello <strong>${shippingDetails.name || "Fan"}</strong>,</p>
                       <p>Thank you for purchasing live! Your order has been registered for <strong>Merch Table Pickup</strong> at the venue.</p>
                       
-                      <div style="background: #f4f4f5; padding: 24px; border-radius: 8px; text-align: center; margin: 20px 0;">
+                      <div style="background: #ffffff; padding: 24px; border-radius: 8px; text-align: center; margin: 20px 0;">
                         <div style="margin-bottom: 16px;">
-                          <Image width={200} height={200} unoptimized src="${activeMerchDrop.product.image}" alt="${activeMerchDrop.product.name}" width="140" height="140" style="border-radius: 12px; border: 1px solid #eaeaea; display: inline-block; object-fit: cover;" />
+                          <Image width={200} height={200} unoptimized src="${activeMerchDrop.product.image}" alt="${activeMerchDrop.product.name}" width="140" height="140" style="border-radius: 12px; border: 1px solid #ffffff; display: inline-block; object-fit: cover;" />
                         </div>
                         <p style="font-weight: bold; font-size: 16px; margin: 0 0 4px 0; color: #000;">${activeMerchDrop.product.name}</p>
-                        ${activeMerchDrop.product.description ? `<p style="font-size: 12px; color: #666; margin: 4px 0 8px 0;">${activeMerchDrop.product.description}</p>` : ""}
-                        ${checkoutSelectedSize ? `<p style="font-size: 13px; color: #333; margin: 4px 0 4px 0;"><strong>Size:</strong> ${checkoutSelectedSize}</p>` : ""}
-                        ${checkoutSelectedColor ? `<p style="font-size: 13px; color: #333; margin: 4px 0 8px 0;"><strong>Color:</strong> ${checkoutSelectedColor}</p>` : ""}
-                        <p style="font-size: 12px; color: #666; margin: 0 0 24px 0;">Price Paid: ${activeMerchDrop.product.price}</p>
+                        ${activeMerchDrop.product.description ? `<p style="font-size: 12px; color: #b5a0ff; margin: 4px 0 8px 0;">${activeMerchDrop.product.description}</p>` : ""}
+                        ${checkoutSelectedSize ? `<p style="font-size: 13px; color: #16121f; margin: 4px 0 4px 0;"><strong>Size:</strong> ${checkoutSelectedSize}</p>` : ""}
+                        ${checkoutSelectedColor ? `<p style="font-size: 13px; color: #16121f; margin: 4px 0 8px 0;"><strong>Color:</strong> ${checkoutSelectedColor}</p>` : ""}
+                        <p style="font-size: 12px; color: #b5a0ff; margin: 0 0 24px 0;">Price Paid: ${activeMerchDrop.product.price}</p>
 
-                        <p style="text-transform: ; font-size: 11px; color: #666; margin: 0 0 8px 0; letter-spacing: 0.1em; font-weight: 800;">Your Single-Use QR Code</p>
+                        <p style="text-transform: ; font-size: 11px; color: #b5a0ff; margin: 0 0 8px 0; letter-spacing: 0.1em; font-weight: 800;">Your Single-Use QR Code</p>
                         <Image width={200} height={200} unoptimized src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PU-${claimPin}" alt="Scan QR Code" style="display: block; margin: 12px auto; border: 4px solid #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" width="150" height="150" />
-                        <p style="font-size: 11px; color: #6b21a8; font-weight: bold; margin: 12px 0 0 0;">⚠️ This QR code is only valid for ONE claim. Do not share this email.</p>
+                        <p style="font-size: 11px; color: #4520b8; font-weight: bold; margin: 12px 0 0 0;">⚠️ This QR code is only valid for ONE claim. Do not share this email.</p>
                       </div>
                       
-                      <p style="font-weight: bold; color: #111827; font-size: 14px;">Please bring this QR code to the merch table to claim your item.</p>
-                      <p style="color: #888888; font-size: 11px; border-top: 1px solid #eaeaea; padding-top: 12px; margin-top: 24px;">
+                      <p style="font-weight: bold; color: #0b0912; font-size: 14px;">Please bring this QR code to the merch table to claim your item.</p>
+                      <p style="color: #b5a0ff; font-size: 11px; border-top: 1px solid #ffffff; padding-top: 12px; margin-top: 24px;">
                         7th Heaven Band Live Stream. Thank you for your support!
                       </p>
                     </div>`
-                      : `<div style="font-family: sans-serif; padding: 24px; max-width: 600px; margin: 0 auto; border: 1px solid #eaeaea; border-radius: 12px; background: #ffffff; color: #1a1a1a;">
-                      <h2 style="color: #3b82f6; margin-top: 0; text-transform: ;">Order Confirmed</h2>
+                      : `<div style="font-family: sans-serif; padding: 24px; max-width: 600px; margin: 0 auto; border: 1px solid #ffffff; border-radius: 12px; background: #ffffff; color: #0b0912;">
+                      <h2 style="color: #7448f2; margin-top: 0; text-transform: ;">Order Confirmed</h2>
                       <p>Hello <strong>${shippingDetails.name || "Fan"}</strong>,</p>
                       <p>Your order has been successfully confirmed. It will be shipped to you shortly.</p>
                       
-                      <div style="background: #f4f4f5; padding: 24px; border-radius: 8px; margin: 20px 0; text-align: center;">
+                      <div style="background: #ffffff; padding: 24px; border-radius: 8px; margin: 20px 0; text-align: center;">
                         <div style="margin-bottom: 12px;">
-                          <Image width={200} height={200} unoptimized src="${activeMerchDrop.product.image}" alt="${activeMerchDrop.product.name}" width="140" height="140" style="border-radius: 12px; border: 1px solid #eaeaea; display: inline-block; object-fit: cover;" />
+                          <Image width={200} height={200} unoptimized src="${activeMerchDrop.product.image}" alt="${activeMerchDrop.product.name}" width="140" height="140" style="border-radius: 12px; border: 1px solid #ffffff; display: inline-block; object-fit: cover;" />
                         </div>
                         <p style="font-weight: bold; font-size: 16px; margin: 0 0 4px 0; color: #000;">${activeMerchDrop.product.name}</p>
-                        ${activeMerchDrop.product.description ? `<p style="font-size: 12px; color: #666; margin: 4px 0 8px 0;">${activeMerchDrop.product.description}</p>` : ""}
-                        ${checkoutSelectedSize ? `<p style="font-size: 13px; color: #333; margin: 4px 0 4px 0;"><strong>Size:</strong> ${checkoutSelectedSize}</p>` : ""}
-                        ${checkoutSelectedColor ? `<p style="font-size: 13px; color: #333; margin: 4px 0 8px 0;"><strong>Color:</strong> ${checkoutSelectedColor}</p>` : ""}
-                        <p style="font-size: 12px; color: #666; margin: 0;">Price Paid: ${activeMerchDrop.product.price}</p>
+                        ${activeMerchDrop.product.description ? `<p style="font-size: 12px; color: #b5a0ff; margin: 4px 0 8px 0;">${activeMerchDrop.product.description}</p>` : ""}
+                        ${checkoutSelectedSize ? `<p style="font-size: 13px; color: #16121f; margin: 4px 0 4px 0;"><strong>Size:</strong> ${checkoutSelectedSize}</p>` : ""}
+                        ${checkoutSelectedColor ? `<p style="font-size: 13px; color: #16121f; margin: 4px 0 8px 0;"><strong>Color:</strong> ${checkoutSelectedColor}</p>` : ""}
+                        <p style="font-size: 12px; color: #b5a0ff; margin: 0;">Price Paid: ${activeMerchDrop.product.price}</p>
                       </div>
 
-                      <div style="background: #f4f4f5; padding: 16px; border-radius: 8px; margin: 20px 0;">
-                        <h4 style="margin: 0 0 8px 0; font-size: 12px; text-transform: ; color: #666;">Shipping Address</h4>
+                      <div style="background: #ffffff; padding: 16px; border-radius: 8px; margin: 20px 0;">
+                        <h4 style="margin: 0 0 8px 0; font-size: 12px; text-transform: ; color: #b5a0ff;">Shipping Address</h4>
                         <p style="margin: 0; font-weight: bold;">${shippingDetails.name}</p>
                         <p style="margin: 4px 0 0 0;">${shippingDetails.address}, ${shippingDetails.city}, ${shippingDetails.zip}</p>
                       </div>
                       <p>Your tracking number will be emailed to you as soon as the item ships.</p>
-                      <p style="color: #888888; font-size: 11px; border-top: 1px solid #eaeaea; padding-top: 12px; margin-top: 24px;">
+                      <p style="color: #b5a0ff; font-size: 11px; border-top: 1px solid #ffffff; padding-top: 12px; margin-top: 24px;">
                         7th Heaven Band Live Stream. Thank you for your support!
                       </p>
                     </div>`;
@@ -4259,12 +4259,12 @@ export function FakeLiveStream({
                             name.includes("cap");
                           if (!isClothing) return null;
                           const COLORS = [
-                            { name: "Black", hex: "#1a1a1a" },
-                            { name: "White", hex: "#f5f5f5" },
-                            { name: "Heather Grey", hex: "#9ca3af" },
-                            { name: "Navy", hex: "#1e3a5f" },
-                            { name: "Red", hex: "#dc2626" },
-                            { name: "Forest Green", hex: "#166534" },
+                            { name: "Black", hex: "#0b0912" },
+                            { name: "White", hex: "#ffffff" },
+                            { name: "Heather Grey", hex: "#7448f2" },
+                            { name: "Navy", hex: "#1e0f52" },
+                            { name: "Red", hex: "#5b2ee6" },
+                            { name: "Forest Green", hex: "#1e0f52" },
                           ];
                           return (
                             <div>
@@ -4287,7 +4287,7 @@ export function FakeLiveStream({
                                         background: c.hex,
                                         borderColor:
                                           c.name === "White"
-                                            ? "#d1d5db"
+                                            ? "#e7e0fd"
                                             : c.hex,
                                       }}
                                     />
@@ -4486,7 +4486,7 @@ export function FakeLiveStream({
                       return (
                         <div className="flex flex-col gap-4 py-4 text-center">
                           <div
-                            className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.1)]"
+                            className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-emerald-500/20 shadow-[0_0_20px_rgba(69, 32, 184, 0.1)]"
                           >
                             <svg
                               width="32"
@@ -4600,22 +4600,22 @@ export function FakeLiveStream({
                                       style={{
                                         background:
                                           checkoutSelectedColor === "Black"
-                                            ? "#1a1a1a"
+                                            ? "#0b0912"
                                             : checkoutSelectedColor === "White"
-                                              ? "#f5f5f5"
+                                              ? "#ffffff"
                                               : checkoutSelectedColor ===
                                                 "Heather Grey"
-                                                ? "#9ca3af"
+                                                ? "#7448f2"
                                                 : checkoutSelectedColor ===
                                                   "Navy"
-                                                  ? "#1e3a5f"
+                                                  ? "#1e0f52"
                                                   : checkoutSelectedColor ===
                                                     "Red"
-                                                    ? "#dc2626"
+                                                    ? "#5b2ee6"
                                                     : checkoutSelectedColor ===
                                                       "Forest Green"
-                                                      ? "#166534"
-                                                      : "#888",
+                                                      ? "#1e0f52"
+                                                      : "#b5a0ff",
                                       }}
                                     />
                                     {checkoutSelectedColor}

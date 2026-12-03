@@ -188,10 +188,10 @@ export default function TransitionTestPageB() {
             </h3>
             <ol className="text-sm text-zinc-300 space-y-2 list-decimal list-inside leading-relaxed">
               <li>
-                <strong className="text-white">Codrops Default Preset (#beb9b8):</strong> Use the floating tuner at the bottom-right to test the original muted stone color from the Codrops demo.
+                <strong className="text-white">Codrops Default Preset (#e7e0fd):</strong> Use the floating tuner at the bottom-right to test the original muted stone color from the Codrops demo.
               </li>
               <li>
-                <strong className="text-white">7th Heaven Signature Purple (#8a1cfc):</strong> Switch to electric purple to see how the band branding looks with the WebGL dissolve.
+                <strong className="text-white">7th Heaven Signature Purple (#5b2ee6):</strong> Switch to electric purple to see how the band branding looks with the WebGL dissolve.
               </li>
               <li>
                 <strong className="text-white">Adjust Edge Softness:</strong> Increase edge width to 0.35+ for a smoky fog dissolve, or reduce to 0.05 for a gritty pixelated stencil dissolve.

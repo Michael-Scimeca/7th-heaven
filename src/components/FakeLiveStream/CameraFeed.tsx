@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from "react";
 
-export function CameraFeed({ crewColor = "#a855f7" }: { crewColor?: string }) {
+export function CameraFeed({ crewColor = "#7448f2" }: { crewColor?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef(0);
   const timeRef = useRef(0);
@@ -19,7 +19,7 @@ export function CameraFeed({ crewColor = "#a855f7" }: { crewColor?: string }) {
       const b = parseInt(hex.slice(5, 7), 16);
       return { r, g, b };
     };
-    const accent = hexToRgb(crewColor.length === 7 ? crewColor : "#a855f7");
+    const accent = hexToRgb(crewColor.length === 7 ? crewColor : "#7448f2");
 
     const resize = () => {
       const rect = canvas.parentElement?.getBoundingClientRect();
@@ -52,7 +52,7 @@ export function CameraFeed({ crewColor = "#a855f7" }: { crewColor?: string }) {
       const H = canvas.height;
       if (W === 0 || H === 0) return;
 
-      ctx.fillStyle = "#040408";
+      ctx.fillStyle = "#0b0912";
       ctx.fillRect(0, 0, W, H);
 
       const ambH = H * 0.55;
@@ -240,7 +240,7 @@ export function CameraFeed({ crewColor = "#a855f7" }: { crewColor?: string }) {
     return () => {
       cancelAnimationFrame(frameRef.current);
       ro.disconnect();
-      if (visibilityObserver) visibilityObserver.disconnect();
+      visibilityObserver?.disconnect();
     };
   }, [crewColor]);
 

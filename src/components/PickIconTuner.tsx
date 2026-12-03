@@ -183,7 +183,7 @@ export default function PickIconTuner() {
     <aside
       data-lenis-prevent
       aria-label="Guitar pick icon tuner"
-      className="custom-scrollbar fixed bottom-4 right-4 z-[1000000] mb-[env(safe-area-inset-bottom)] max-h-[85dvh] w-[280px] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-[#0b0812]/95 p-4 text-white shadow-2xl"
+      className="custom-scrollbar fixed bottom-4 right-4 z-[1000000] mb-[env(safe-area-inset-bottom)] max-h-[85dvh] w-[280px] overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-[#0b0912]/95 p-4 text-white shadow-2xl"
     >
       <div className="mb-3 flex items-center justify-between">
         <strong className="text-sm">Guitar pick icon</strong>

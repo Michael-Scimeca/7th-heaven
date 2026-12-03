@@ -568,7 +568,7 @@ export function EmergencyBroadcastCenter({
           </div>
 
           {/* SMS Bubble */}
-          <div className="flex flex-col gap-1 rounded-[var(--radius-box)] border border-white/10 bg-[#a855f71f] p-3.5">
+          <div className="flex flex-col gap-1 rounded-[var(--radius-box)] border border-white/10 bg-[#7448f21f] p-3.5">
             <span className="block text-rose-400">{activeTitle}</span>
             <p>{activeBody}</p>
             <span className="block pt-1 text-right text-white/50">

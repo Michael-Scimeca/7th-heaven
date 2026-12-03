@@ -854,7 +854,7 @@ export default function HomeVideoShowcase({
                       setPlayingVideoId(video.id);
                     }
                   }}
-                  className={`relative h-[300px] w-full sm:h-[400px] md:h-[500px] ${borderRadius || "rounded-[var(--radius-box)]"} cursor-pointer overflow-hidden bg-black/60 ${playingVideoId === video.id ? "shadow-[0_0_35px_rgba(217,70,239,0.6)] ring-2 ring-purple-400" : "group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.6)]"}`}
+                  className={`relative h-[300px] w-full sm:h-[400px] md:h-[500px] ${borderRadius || "rounded-[var(--radius-box)]"} cursor-pointer overflow-hidden bg-black/60 ${playingVideoId === video.id ? "shadow-[0_0_35px_rgba(116, 72, 242, 0.6)] ring-2 ring-purple-400" : "group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.6)]"}`}
                 >
                   {playingVideoId === video.id ? (
                     <div className="relative z-30 h-full w-full bg-black">
@@ -1136,7 +1136,7 @@ export default function HomeVideoShowcase({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="transition-colors cursor-pointer rounded-[var(--radius-box)] bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 shadow-[0_0_20px_rgba(217,70,239,0.4)] hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
+                    className="transition-colors cursor-pointer rounded-[var(--radius-box)] bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 shadow-[0_0_20px_rgba(116, 72, 242, 0.4)] hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
                   >
                     {submitting ? "Saving..." : "+ SAVE VIDEO TO SANITY"}
                   </button>

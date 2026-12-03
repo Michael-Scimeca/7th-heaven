@@ -109,9 +109,9 @@ export default function CountdownTimer({
 
   const urgency = Math.max(0, Math.min(1, 1 - timeLeft.totalDays / 14));
   const numberColor = isHappening
-    ? "#34d399"
+    ? "#5b2ee6"
     : urgency > 0.5
-      ? "#a855f7"
+      ? "#7448f2"
       : "#ffffff";
 
   const units = [

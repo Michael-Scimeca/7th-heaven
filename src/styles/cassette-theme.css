@@ -1,0 +1,330 @@
+/* ─────────────────────────────────────────────────────────
+   Cassette theme — shared pieces
+   Label stripes, J-card label, deck keys, reels, tracklist.
+   Flat printed colors only: no glows, no blurs.
+───────────────────────────────────────────────────────── */
+:root {
+  --cas-gold: #ffe11a;
+  --cas-violet: #5b2ee6;
+  --cas-lilac: #9b7dff;
+  --cas-paper: #f6f3fc;
+  --cas-ink: #0b0912;
+  --cas-shell: #16121f;
+  --cas-edge: #2a2338;
+  --cas-rule: rgba(246, 243, 252, 0.16);
+}
+
+/* Stacked label stripes removed per user request */
+.cas-stripes {
+  display: none;
+}
+
+/* Small printed eyebrow, like the spec line on a tape insert */
+.cas-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cas-gold);
+}
+
+.cas-eyebrow::before,
+.cas-eyebrow::after {
+  content: "";
+  width: 2.5rem;
+  height: 6px;
+  background: linear-gradient(to bottom, var(--cas-gold) 0 2px, var(--cas-violet) 2px 4px, var(--cas-lilac) 4px 6px);
+}
+
+/* J-card label: flat card with a stripe band across the top */
+.cas-jcard.cas-jcard {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(1rem + 14px);
+  background: var(--cas-shell);
+  border: 1px solid var(--cas-edge);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.cas-jcard__stripes {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+/* ── Cassette deck (hero music player) ── */
+.cas-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: clamp(240px, 38svh, 400px);
+  max-width: 100%;
+  color: var(--cas-paper);
+}
+
+@media (min-width: 1024px) {
+  .cas-deck {
+    width: clamp(300px, 54svh, 580px);
+  }
+}
+
+/* Hero title above the deck */
+.cas-hero-title.cas-hero-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-display);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--cas-paper);
+}
+
+.cas-hero-title + .cas-stripes {
+  width: 9rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+@media (max-height: 760px), (max-width: 1023px) and (max-height: 860px) {
+  .cas-hero-title.cas-hero-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cas-hero-title + .cas-stripes {
+    display: none;
+  }
+}
+
+/* Photo cassette layers */
+.cas-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 962 / 636;
+}
+
+.cas-photo__window {
+  position: absolute;
+  left: 22.04%;
+  top: 30.97%;
+  width: 56.55%;
+  height: 27.52%;
+  overflow: hidden;
+  background: #0b0912;
+}
+
+.cas-photo__base {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cas-photo__reel {
+  position: absolute;
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.cas-deck__tape {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cas-deck__script {
+  font-family: var(--font-quisas);
+}
+
+.cas-deck__print {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.cas-reel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cas-spin 2.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.cas-deck[data-playing="true"] .cas-reel {
+  animation-play-state: running;
+}
+
+@keyframes cas-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cas-reel {
+    animation: none;
+  }
+}
+
+.cas-deck__readout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--cas-shell);
+  border: 1px solid var(--cas-edge);
+}
+
+.cas-deck__side {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--cas-ink);
+  background: var(--cas-gold);
+}
+
+.cas-deck__title {
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cas-deck__time {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(246, 243, 252, 0.72);
+}
+
+.cas-seek {
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cas-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(to right, var(--cas-gold) var(--cas-pct, 0%), var(--cas-edge) var(--cas-pct, 0%));
+}
+
+.cas-seek::-moz-range-track {
+  height: 4px;
+  background: var(--cas-edge);
+}
+
+.cas-seek::-moz-range-progress {
+  height: 4px;
+  background: var(--cas-gold);
+}
+
+.cas-seek::-webkit-slider-thumb {
+  width: 10px;
+  height: 16px;
+  margin-top: -6px;
+  background: var(--cas-paper);
+  border: 0;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cas-seek::-moz-range-thumb {
+  width: 10px;
+  height: 16px;
+  background: var(--cas-paper);
+  border: 0;
+  border-radius: 0;
+}
+
+.cas-seek:focus-visible {
+  outline: 2px solid var(--cas-paper);
+  outline-offset: 2px;
+}
+
+/* Deck keys */
+.cas-keys {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr 1fr;
+  gap: 4px;
+}
+
+.cas-key {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 52px;
+  padding: 0.375rem 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cas-paper);
+  background: var(--cas-shell);
+  border: 1px solid var(--cas-edge);
+  border-bottom-width: 4px;
+  cursor: pointer;
+  transition: transform 0.08s ease, border-bottom-width 0.08s ease, background-color 0.15s ease;
+}
+
+.cas-key:hover {
+  background: #1e1830;
+}
+
+.cas-key:active,
+.cas-key[aria-pressed="true"] {
+  transform: translateY(3px);
+  border-bottom-width: 1px;
+}
+
+.cas-key:focus-visible {
+  outline: 2px solid var(--cas-paper);
+  outline-offset: 2px;
+}
+
+.cas-key--play {
+  color: var(--cas-ink);
+  background: var(--cas-gold);
+  border-color: #b89f00;
+}
+
+.cas-key--play:hover {
+  background: #ffec6b;
+}
+
+.cas-key svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ── Show listings as a tracklist: ruled lines like a tape insert ── */
+#tour-rows-container .tour-row-item {
+  border-bottom: 1px dashed var(--cas-rule);
+}

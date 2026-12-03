@@ -205,11 +205,11 @@ function PlannerVerifyContent({ sanityContent }: PlannerVerifyClientProps) {
   };
 
   return (
-    <main id="planner-verify-page" className="min-h-screen flex items-center justify-center p-4 bg-[#050508] text-white font-sans">
+    <main id="planner-verify-page" className="min-h-screen flex items-center justify-center p-4 bg-[#0b0912] text-white font-sans">
       {renderBg()}
 
       <section id="planner-verify" aria-labelledby="planner-verify-heading" className="section relative">
-        <div className="w-full max-w-[480px] p-9 rounded-[var(--radius-box)] bg-[#0a0a12]/85 border border-purple-500/30 backdrop-blur-xl text-center shadow-[0_0_35px_rgba(168,85,247,0.25),0_30px_90px_rgba(0,0,0,0.7)] relative overflow-hidden z-10">
+        <div className="w-full max-w-[480px] p-9 rounded-[var(--radius-box)] bg-[#0b0912]/85 border border-purple-500/30 backdrop-blur-xl text-center shadow-[0_0_35px_rgba(116, 72, 242, 0.25),0_30px_90px_rgba(0,0,0,0.7)] relative overflow-hidden z-10">
           {/* Top Header Badge */}
           <div className="mb-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/12 border border-purple-500/30 text-xs tracking-[1.5px] text-purple-400">
@@ -264,7 +264,7 @@ function PlannerVerifyContent({ sanityContent }: PlannerVerifyClientProps) {
                 </div>
               )}
 
-              <button type="submit" disabled={status === "requesting"} className="px-5 py-3.5 rounded-[var(--radius-box)] bg-gradient-to-br from-purple-500 to-purple-700 text-white font-extrabold text-sm border-none cursor-pointer shadow-[0_4px_20px_rgba(168,85,247,0.4)]">
+              <button type="submit" disabled={status === "requesting"} className="px-5 py-3.5 rounded-[var(--radius-box)] bg-gradient-to-br from-purple-500 to-purple-700 text-white font-extrabold text-sm border-none cursor-pointer shadow-[0_4px_20px_rgba(116, 72, 242, 0.4)]">
                 {status === "requesting"
                   ? "Sending Code…"
                   : "Send Verification PIN →"}
@@ -304,16 +304,16 @@ function PlannerVerifyContent({ sanityContent }: PlannerVerifyClientProps) {
                       ...INPUT_STYLE,
                       borderColor:
                         focusedIndex === i
-                          ? "#c084fc"
+                          ? "#b5a0ff"
                           : d
-                            ? "rgba(192, 132, 252, 0.5)"
+                            ? "rgba(181, 160, 255, 0.5)"
                             : "rgba(255, 255, 255, 0.15)",
                       boxShadow:
                         focusedIndex === i
-                          ? "0 0 16px rgba(192, 132, 252, 0.4)"
+                          ? "0 0 16px rgba(181, 160, 255, 0.4)"
                           : "none",
                       background: d
-                        ? "rgba(168, 85, 247, 0.1)"
+                        ? "rgba(116, 72, 242, 0.1)"
                         : "rgba(255, 255, 255, 0.04)",
                     }}
                     aria-label={`Digit ${i + 1}`}
@@ -332,7 +332,7 @@ function PlannerVerifyContent({ sanityContent }: PlannerVerifyClientProps) {
                 onClick={() => handleSubmitPin(pin)}
                 disabled={pin.length !== 6 || status === "submitting"}
                 className={`w-full py-3.5 px-5 rounded-[var(--radius-box)] font-extrabold text-sm border-0 mb-5 transition-[background-color,color,border-color,box-shadow,transform] ${pin.length === 6
-                    ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white cursor-pointer shadow-[0_4px_20px_rgba(168,85,247,0.4)]"
+                    ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white cursor-pointer shadow-[0_4px_20px_rgba(116, 72, 242, 0.4)]"
                     : "bg-white/10 text-white/30 cursor-not-allowed shadow-none"
                   }`}
               >
@@ -386,7 +386,7 @@ const INPUT_STYLE: React.CSSProperties = {
   fontWeight: 800,
   textAlign: "center",
   outline: "none",
-  caretColor: "#a855f7",
+  caretColor: "#7448f2",
   transition: "border-color 0.2s, box-shadow 0.2s",
 };
 
@@ -395,7 +395,7 @@ export default function PlannerVerifyClient({
 }: PlannerVerifyClientProps) {
   return (
     <Suspense
-      fallback={<div className="min-h-screen bg-[#050508]" />}
+      fallback={<div className="min-h-screen bg-[#0b0912]" />}
     >
       <PlannerVerifyContent sanityContent={sanityContent} />
     </Suspense>

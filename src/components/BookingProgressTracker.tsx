@@ -270,7 +270,7 @@ export default function BookingProgressTracker({
       {/* Dynamic Progress Beam */}
       <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-purple-500 via-cyan-400 to-emerald-400 transition-all duration-500 shadow-[0_0_10px_rgba(34,211,238,0.7)] w-[var(--progress-pct)]"
+          className="h-full bg-gradient-to-r from-purple-500 via-cyan-400 to-emerald-400 transition-all duration-500 shadow-[0_0_10px_rgba(91, 46, 230, 0.7)] w-[var(--progress-pct)]"
           style={{ "--progress-pct": `${progressPct}%` } as React.CSSProperties}
         />
       </div>
@@ -299,9 +299,9 @@ export default function BookingProgressTracker({
                   <span
                     className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all ${
                       s.isComplete
-                        ? "bg-emerald-500 text-black font-extrabold shadow-[0_0_10px_rgba(16,185,129,0.5)]"
+                        ? "bg-emerald-500 text-black font-extrabold shadow-[0_0_10px_rgba(69, 32, 184, 0.5)]"
                         : s.isActive
-                          ? "bg-purple-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.6)]"
+                          ? "bg-purple-600 text-white shadow-[0_0_12px_rgba(116, 72, 242, 0.6)]"
                           : "border border-white/20 bg-zinc-900 text-white/50 group-hover:border-white/40"
                     }`}
                   >

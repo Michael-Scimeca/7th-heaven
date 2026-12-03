@@ -125,7 +125,7 @@ export default function TypographyOptionsModal({
 
       {/* Dark Module Container */}
       <div
-        className="relative z-10 w-full max-w-5xl rounded-[28px] bg-[#0c0414]/95 border border-purple-500/35 shadow-[0_30px_90px_rgba(0,0,0,0.95)] backdrop-blur-3xl overflow-hidden flex flex-col gap-5 text-white p-5 sm:p-7 lg:p-8 my-auto max-h-[94vh]"
+        className="relative z-10 w-full max-w-5xl rounded-[28px] bg-[#0b0912]/95 border border-purple-500/35 shadow-[0_30px_90px_rgba(0,0,0,0.95)] backdrop-blur-3xl overflow-hidden flex flex-col gap-5 text-white p-5 sm:p-7 lg:p-8 my-auto max-h-[94vh]"
       >
         {/* Module Top Bar: Title, Stepper, and Actions */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
@@ -200,7 +200,7 @@ export default function TypographyOptionsModal({
                 onClick={() => onSelectPreset(p.id)}
                 className={`px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer flex items-center gap-1.5 ${
                   isCurrent
-                    ? "bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-purple-400"
+                    ? "bg-purple-600 text-white shadow-[0_0_15px_rgba(116, 72, 242, 0.5)] border border-purple-400"
                     : "bg-white/[0.05] hover:bg-white/15 text-zinc-400 hover:text-white border border-white/10"
                 }`}
                 title={`#${p.id}: ${p.name}`}

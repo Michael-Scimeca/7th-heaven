@@ -166,7 +166,7 @@ export default function MediaPagination({
                       onClick={() => go(it)}
                       className={`h-8 min-w-8 cursor-pointer px-2 font-mono text-xs font-bold transition-colors ${focusRing} ${
                         it === page
-                          ? "border border-purple-400 bg-purple-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.5)]"
+                          ? "border border-purple-400 bg-purple-600 text-white shadow-[0_0_12px_rgba(116, 72, 242, 0.5)]"
                           : "border border-white/10 bg-white/5 text-white/70 hover:bg-white/15 hover:text-white"
                       }`}
                     >
@@ -208,7 +208,7 @@ export default function MediaPagination({
                     onClick={() => go(it)}
                     className={`h-10 min-w-10 cursor-pointer rounded-full px-4 text-sm font-semibold transition-all duration-200 ${focusRing} ${
                       it === page
-                        ? "bg-gradient-to-r from-[var(--color-accent-bold)] to-[var(--color-accent)] text-white shadow-[0_0_24px_rgba(168,85,247,0.55)]"
+                        ? "bg-gradient-to-r from-[var(--color-accent-bold)] to-[var(--color-accent)] text-white shadow-[0_0_24px_rgba(116, 72, 242, 0.55)]"
                         : "text-white/60 hover:bg-white/10 hover:text-white"
                     }`}
                   >
@@ -245,7 +245,7 @@ export default function MediaPagination({
                     onClick={() => go(it)}
                     className={`cursor-pointer px-2 py-1 text-sm font-medium transition-colors ${focusRing} ${
                       it === page
-                        ? "font-bold text-white underline decoration-[var(--color-action,#f2efa3)] decoration-2 underline-offset-8"
+                        ? "font-bold text-white underline decoration-[var(--color-action,#e7e0fd)] decoration-2 underline-offset-8"
                         : "text-white/60 hover:text-white"
                     }`}
                   >
@@ -263,7 +263,7 @@ export default function MediaPagination({
               <button
                 type="button"
                 onClick={onBackToTop}
-                className="cursor-pointer text-sm font-semibold text-[#f2efa3] transition-colors hover:text-white py-2 px-2 sm:border-l sm:border-white/20 sm:pl-6 hover:underline"
+                className="cursor-pointer text-sm font-semibold text-[#e7e0fd] transition-colors hover:text-white py-2 px-2 sm:border-l sm:border-white/20 sm:pl-6 hover:underline"
               >
                 {backToTopLabel}
               </button>
@@ -294,7 +294,7 @@ export default function MediaPagination({
                     <span
                       className={`h-2 rounded-full transition-all duration-300 ${
                         n === page
-                          ? "w-8 bg-[#f2efa3] shadow-[0_0_14px_rgba(242,239,163,0.6)]"
+                          ? "w-8 bg-[#e7e0fd] shadow-[0_0_14px_rgba(231, 224, 253, 0.6)]"
                           : "w-2 bg-white/30 group-hover:bg-white/60"
                       }`}
                     />
@@ -421,7 +421,7 @@ export default function MediaPagination({
             {isLast ? (
               <p className="text-sm font-semibold text-white">You&apos;ve reached the end 🎸</p>
             ) : (
-              <SeventhButton type="button" onClick={() => go(page + 1)} icon={false} className="px-8 py-2 text-sm">
+              <SeventhButton type="button" onClick={() => go(page + 1)} icon={false} className="px-8 py-2">
                 Load {Math.min(pageSize, totalItems - last)} more
               </SeventhButton>
             )}
@@ -574,7 +574,7 @@ export default function MediaPagination({
                     <Disc3
                       className={`transition-all duration-300 ${
                         it === page
-                          ? "h-10 w-10 animate-[spin_2.4s_linear_infinite] text-[var(--color-action)] drop-shadow-[0_0_10px_rgba(245,185,66,0.6)] motion-reduce:animate-none"
+                          ? "h-10 w-10 animate-[spin_2.4s_linear_infinite] text-[var(--color-action)] drop-shadow-[0_0_10px_rgba(116, 72, 242, 0.6)] motion-reduce:animate-none"
                           : "h-8 w-8 text-white/40 group-hover:text-white/80"
                       }`}
                     />
@@ -608,7 +608,7 @@ export default function MediaPagination({
                     onClick={() => go(it)}
                     className={`${base} ${
                       it === page
-                        ? "border-fuchsia-300 text-white shadow-[0_0_16px_rgba(232,121,249,0.7),inset_0_0_10px_rgba(232,121,249,0.4)]"
+                        ? "border-fuchsia-300 text-white shadow-[0_0_16px_rgba(181, 160, 255, 0.7),inset_0_0_10px_rgba(181, 160, 255, 0.4)]"
                         : idle
                     }`}
                   >
@@ -679,7 +679,7 @@ export default function MediaPagination({
                     onClick={() => go(n)}
                     className={`flex shrink-0 cursor-pointer flex-col items-start gap-1 rounded-[var(--radius-box)] px-4 py-2 text-left transition-all duration-200 ${focusRing} ${
                       n === page
-                        ? "bg-gradient-to-br from-[var(--color-accent-bold)] to-[var(--color-accent)] text-white shadow-[0_8px_24px_rgba(168,85,247,0.4)]"
+                        ? "bg-gradient-to-br from-[var(--color-accent-bold)] to-[var(--color-accent)] text-white shadow-[0_8px_24px_rgba(116, 72, 242, 0.4)]"
                         : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
                     }`}
                   >
@@ -747,7 +747,7 @@ export default function MediaPagination({
                       onClick={() => go(it)}
                       className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-xs font-bold transition-all duration-300 ${focusRing} ${
                         it === page
-                          ? "scale-110 bg-[var(--color-action)] text-black shadow-[0_0_16px_rgba(245,185,66,0.5)]"
+                          ? "scale-110 bg-[var(--color-action)] text-black shadow-[0_0_16px_rgba(116, 72, 242, 0.5)]"
                           : it < page
                             ? "bg-[var(--color-action-soft)] text-[var(--color-action)]"
                             : "bg-white/5 text-white/50 hover:bg-white/15 hover:text-white"

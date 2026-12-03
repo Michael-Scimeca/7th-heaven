@@ -124,49 +124,49 @@ export const GRADIENT_PRESETS: {
 }[] = [
   {
     label: "Royal Purple & Magenta",
-    colorA: "#8a1cfc",
-    colorB: "#ec4899",
-    colorC: "#3b82f6",
+    colorA: "#5b2ee6",
+    colorB: "#7448f2",
+    colorC: "#7448f2",
     angle: 135,
     desc: "7th Heaven signature royal violet to electric stage magenta",
   },
   {
     label: "Electric Violet & Laser Cyan",
-    colorA: "#8a1cfc",
-    colorB: "#06b6d4",
-    colorC: "#3b82f6",
+    colorA: "#5b2ee6",
+    colorB: "#4520b8",
+    colorC: "#7448f2",
     angle: 45,
     desc: "Laser stage blue blending into electric violet",
   },
   {
     label: "Deep Midnight Velvet",
-    colorA: "#2e1065",
-    colorB: "#9333ea",
-    colorC: "#c084fc",
+    colorA: "#1e0f52",
+    colorB: "#5b2ee6",
+    colorC: "#b5a0ff",
     angle: 90,
     desc: "Rich saturated deep velvet violet to bright lavender",
   },
   {
     label: "Ultraviolet Sunset Blaze",
-    colorA: "#701a75",
-    colorB: "#f43f5e",
-    colorC: "#f59e0b",
+    colorA: "#311787",
+    colorB: "#7448f2",
+    colorC: "#5b2ee6",
     angle: 120,
     desc: "Warm pyro stage explosion from dark magenta to rose red",
   },
   {
     label: "Synthwave Purple & Emerald",
-    colorA: "#a855f7",
-    colorB: "#10b981",
-    colorC: "#06b6d4",
+    colorA: "#7448f2",
+    colorB: "#4520b8",
+    colorC: "#4520b8",
     angle: 60,
     desc: "Futuristic synthwave purple-to-emerald gradient",
   },
   {
     label: "Dark Obsidian & Purple Shadow",
-    colorA: "#09090b",
-    colorB: "#581c87",
-    colorC: "#8a1cfc",
+    colorA: "#0b0912",
+    colorB: "#311787",
+    colorC: "#5b2ee6",
     angle: 180,
     desc: "Moody black obsidian to stage purple glow",
   },
@@ -184,7 +184,7 @@ export const MASK_PRESETS: {
     desc: "Obsidian blackout mask that tears open via procedural noise",
     config: {
       colorMode: "mask",
-      color: "#2c0b41",
+      color: "#16121f",
       maskMode: "standard",
       maskMatteStyle: "black-hole",
       maskBlendMode: "normal",
@@ -204,13 +204,13 @@ export const MASK_PRESETS: {
     desc: "Reveals next page through organic dissolving punch-holes",
     config: {
       colorMode: "mask",
-      color: "#0a0a12",
+      color: "#0b0912",
       maskMode: "inverted",
       maskMatteStyle: "inverted-cutout",
       maskBlendMode: "normal",
       maxAlpha: 1.0,
       edgeGlow: true,
-      edgeGlowColor: "#8a1cfc",
+      edgeGlowColor: "#5b2ee6",
     },
   },
   {
@@ -275,9 +275,9 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
     desc: "100% opaque procedural blackout mask with 8.5 noise scale, 1.25 domain warping, and clean route protection",
     config: {
       targetMode: "full-veil",
-      color: "#2c0b41",
-      colorSecondary: "#06b6d4",
-      colorTertiary: "#3b82f6",
+      color: "#16121f",
+      colorSecondary: "#4520b8",
+      colorTertiary: "#7448f2",
       colorMode: "mask",
       gradientAngle: 45,
       maskMode: "standard",
@@ -301,7 +301,7 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
       direction: "uniform",
       directionStrength: 1.0,
       edgeGlow: false,
-      edgeGlowColor: "#8a1cfc",
+      edgeGlowColor: "#5b2ee6",
       edgeGlowIntensity: 1.6,
       edgeGlowWidth: 0.07,
       noiseSeed: 48,
@@ -314,9 +314,9 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
     tag: "Gradient",
     desc: "Lush 135° diagonal royal purple to electric magenta gradient with burning perimeter",
     config: {
-      color: "#8a1cfc",
-      colorSecondary: "#ec4899",
-      colorTertiary: "#3b82f6",
+      color: "#5b2ee6",
+      colorSecondary: "#7448f2",
+      colorTertiary: "#7448f2",
       colorMode: "linear",
       gradientAngle: 135,
       maskMode: "standard",
@@ -327,7 +327,7 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
       direction: "uniform",
       directionStrength: 1.0,
       edgeGlow: true,
-      edgeGlowColor: "#fbcfe8",
+      edgeGlowColor: "#ffffff",
       edgeGlowIntensity: 1.8,
       edgeGlowWidth: 0.07,
       duration: 1.1,
@@ -345,9 +345,9 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
     tag: "Mask Mode",
     desc: "Inverted stencil mask cutting directly through a rich violet gradient veil",
     config: {
-      color: "#8a1cfc",
-      colorSecondary: "#3b82f6",
-      colorTertiary: "#ec4899",
+      color: "#5b2ee6",
+      colorSecondary: "#7448f2",
+      colorTertiary: "#7448f2",
       colorMode: "linear",
       gradientAngle: 45,
       maskMode: "inverted",
@@ -358,7 +358,7 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
       direction: "radial-out",
       directionStrength: 0.9,
       edgeGlow: true,
-      edgeGlowColor: "#c084fc",
+      edgeGlowColor: "#b5a0ff",
       edgeGlowIntensity: 2.2,
       edgeGlowWidth: 0.06,
       duration: 1.0,
@@ -376,9 +376,9 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
     tag: "Aurora Flow",
     desc: "Tri-color purple, pink, and cyan gradient flowing along the procedural noise turbulence",
     config: {
-      color: "#7c3aed",
-      colorSecondary: "#ec4899",
-      colorTertiary: "#06b6d4",
+      color: "#5b2ee6",
+      colorSecondary: "#7448f2",
+      colorTertiary: "#4520b8",
       colorMode: "aurora",
       gradientAngle: 90,
       maskMode: "standard",
@@ -408,9 +408,9 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
     tag: "Radial",
     desc: "Circular radial gradient expanding from royal violet center to deep velvet perimeter",
     config: {
-      color: "#c084fc",
-      colorSecondary: "#3b0764",
-      colorTertiary: "#8a1cfc",
+      color: "#b5a0ff",
+      colorSecondary: "#1e0f52",
+      colorTertiary: "#5b2ee6",
       colorMode: "radial",
       gradientAngle: 0,
       maskMode: "standard",
@@ -421,7 +421,7 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
       direction: "radial-out",
       directionStrength: 1.0,
       edgeGlow: true,
-      edgeGlowColor: "#f3e8ff",
+      edgeGlowColor: "#ffffff",
       edgeGlowIntensity: 1.9,
       edgeGlowWidth: 0.07,
       duration: 1.0,
@@ -437,10 +437,10 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
     id: "codrops-classic",
     label: "Codrops Classic 2019",
     tag: "Authentic",
-    desc: "The original solid stone gray (#beb9b8) from the Codrops About demo with power1.in ease",
+    desc: "The original solid stone gray (#e7e0fd) from the Codrops About demo with power1.in ease",
     config: {
-      color: "#beb9b8",
-      colorSecondary: "#beb9b8",
+      color: "#e7e0fd",
+      colorSecondary: "#e7e0fd",
       colorMode: "solid",
       maskMode: "standard",
       maxAlpha: 1.0,
@@ -492,9 +492,9 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
     tag: "Fire Burn",
     desc: "Fluid warped amber gradient noise with an intense glowing white-hot burning perimeter",
     config: {
-      color: "#d97706",
-      colorSecondary: "#ef4444",
-      colorTertiary: "#fbbf24",
+      color: "#4520b8",
+      colorSecondary: "#7448f2",
+      colorTertiary: "#5b2ee6",
       colorMode: "linear",
       gradientAngle: 90,
       maskMode: "standard",
@@ -506,7 +506,7 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
       direction: "bottom-to-top",
       directionStrength: 1.1,
       edgeGlow: true,
-      edgeGlowColor: "#ffedd5",
+      edgeGlowColor: "#ffffff",
       edgeGlowIntensity: 2.6,
       edgeGlowWidth: 0.05,
       duration: 0.95,
@@ -524,9 +524,9 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
     tag: "Cellular",
     desc: "Polygonal Voronoi cellular noise dissolving outward like shattered stage glass",
     config: {
-      color: "#3b82f6",
-      colorSecondary: "#8a1cfc",
-      colorTertiary: "#93c5fd",
+      color: "#7448f2",
+      colorSecondary: "#5b2ee6",
+      colorTertiary: "#e7e0fd",
       colorMode: "linear",
       gradientAngle: 45,
       maskMode: "standard",
@@ -537,7 +537,7 @@ export const TRANSITION_PRESETS: TransitionPreset[] = [
       direction: "radial-out",
       directionStrength: 0.9,
       edgeGlow: true,
-      edgeGlowColor: "#93c5fd",
+      edgeGlowColor: "#e7e0fd",
       edgeGlowIntensity: 1.7,
       edgeGlowWidth: 0.06,
       duration: 1.05,
@@ -559,19 +559,19 @@ export const COLOR_PRESETS: {
 }[] = [
   {
     label: "7th Heaven Royal Purple",
-    hex: "#8a1cfc",
+    hex: "#5b2ee6",
     desc: "Electric royal violet matching the band stage lights",
     defaultAlpha: 0.65,
   },
   {
     label: "Electric Stage Magenta",
-    hex: "#ec4899",
+    hex: "#7448f2",
     desc: "Vibrant neon stage magenta",
     defaultAlpha: 0.65,
   },
   {
     label: "Electric Stage Cyan",
-    hex: "#06b6d4",
+    hex: "#4520b8",
     desc: "High-voltage neon stage cyan",
     defaultAlpha: 0.6,
   },
@@ -583,25 +583,25 @@ export const COLOR_PRESETS: {
   },
   {
     label: "Codrops Classic Stone",
-    hex: "#beb9b8",
+    hex: "#e7e0fd",
     desc: "Original 2019 stone tone from the Codrops About transition demo",
     defaultAlpha: 1.0,
   },
   {
     label: "Molten Amber Sun",
-    hex: "#d97706",
+    hex: "#4520b8",
     desc: "Golden stage par-can tungsten",
     defaultAlpha: 0.75,
   },
   {
     label: "Deep Obsidian Mist",
-    hex: "#111115",
+    hex: "#0b0912",
     desc: "Translucent dark stage smoke",
     defaultAlpha: 0.85,
   },
   {
     label: "Emerald Laser Beam",
-    hex: "#10b981",
+    hex: "#4520b8",
     desc: "Laser scan matrix green",
     defaultAlpha: 0.6,
   },
@@ -629,9 +629,9 @@ export const ENTER_EASE_PRESETS = [
 
 export const DEFAULT_CONFIG: WebGLTransitionConfig = {
   targetMode: "full-veil",
-  color: "#2c0b41", // Obsidian deep violet matte
-  colorSecondary: "#06b6d4",
-  colorTertiary: "#3b82f6",
+  color: "#16121f", // Obsidian deep violet matte
+  colorSecondary: "#4520b8",
+  colorTertiary: "#7448f2",
   colorMode: "mask", // Pure shader mask (no gradient)
   gradientAngle: 45,
   maskMode: "standard", // Standard full-veil procedural noise transition
@@ -655,7 +655,7 @@ export const DEFAULT_CONFIG: WebGLTransitionConfig = {
   direction: "uniform",
   directionStrength: 1.0,
   edgeGlow: false,
-  edgeGlowColor: "#8a1cfc",
+  edgeGlowColor: "#5b2ee6",
   edgeGlowIntensity: 1.6,
   edgeGlowWidth: 0.07,
   noiseSeed: 48,
@@ -1907,8 +1907,8 @@ export function WebGLTransitionProvider({ children }: { children: ReactNode }) {
   const resetToCodropsOriginal = useCallback(() => {
     setConfig({
       targetMode: "full-veil",
-      color: "#beb9b8",
-      colorSecondary: "#beb9b8",
+      color: "#e7e0fd",
+      colorSecondary: "#e7e0fd",
       colorTertiary: "#ffffff",
       colorMode: "solid",
       gradientAngle: 0,
@@ -1931,7 +1931,7 @@ export function WebGLTransitionProvider({ children }: { children: ReactNode }) {
       direction: "uniform",
       directionStrength: 1.0,
       edgeGlow: false,
-      edgeGlowColor: "#c084fc",
+      edgeGlowColor: "#b5a0ff",
       edgeGlowIntensity: 1.5,
       edgeGlowWidth: 0.08,
       noiseSeed: 0,
@@ -2328,7 +2328,7 @@ export function WebGLControlDeck({ className = "" }: { className?: string }) {
           <button
             type="button"
             onClick={resetToCodropsOriginal}
-            title="Reset to 2019 Codrops Stone Gray (#beb9b8)"
+            title="Reset to 2019 Codrops Stone Gray (#e7e0fd)"
             className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-purple-500/40 bg-purple-950/40 px-3 py-2 text-xs font-semibold text-purple-200 hover:border-purple-400 hover:text-white transition active:scale-95"
           >
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
@@ -2396,7 +2396,7 @@ export function WebGLControlDeck({ className = "" }: { className?: string }) {
             rows={4}
             value={jsonInput}
             onChange={(e) => setJsonInput(e.target.value)}
-            placeholder='{"color": "#8a1cfc", "colorSecondary": "#ec4899", "colorMode": "linear", "maskMode": "standard" ...}'
+            placeholder='{"color": "#5b2ee6", "colorSecondary": "#7448f2", "colorMode": "linear", "maskMode": "standard" ...}'
             className="w-full rounded-xl border border-white/20 bg-zinc-950 p-3 font-mono text-xs text-white placeholder-zinc-600 focus:border-purple-500 focus:outline-none"
           />
           {jsonError && (
@@ -2759,7 +2759,7 @@ export function WebGLControlDeck({ className = "" }: { className?: string }) {
                       ...c,
                       colorMode: m.id as ColorStyleMode,
                       // If switching to pure mask, default to black matte if color was bright purple
-                      ...(m.id === "mask" && c.color === "#8a1cfc" ? { color: "#000000" } : {}),
+                      ...(m.id === "mask" && c.color === "#5b2ee6" ? { color: "#000000" } : {}),
                     }))
                   }
                   className={`flex flex-col items-start p-2.5 rounded-lg border text-left transition ${
@@ -3862,7 +3862,7 @@ export function WebGLTransitionTuner() {
                         setConfig((c) => ({
                           ...c,
                           colorMode: m as ColorStyleMode,
-                          ...(m === "mask" && c.color === "#8a1cfc" ? { color: "#000000" } : {}),
+                          ...(m === "mask" && c.color === "#5b2ee6" ? { color: "#000000" } : {}),
                         }))
                       }
                       className={`py-1.5 rounded-lg border capitalize transition ${

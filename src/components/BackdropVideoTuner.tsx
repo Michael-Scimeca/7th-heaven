@@ -34,13 +34,13 @@ import {
 } from "./GlobalVideoBackdrop";
 
 const COLOR_PRESETS = [
-  { id: "jjettas", name: "JJettas Obsidian (#0b0a0f)", hex: "#0b0a0f", desc: "Authentic JJettas.com stage tone with #4f2bab purple" },
-  { id: "obsidian", name: "Obsidian Violet", hex: "#0b0414", desc: "7th Heaven signature haze" },
+  { id: "jjettas", name: "JJettas Obsidian (#0b0912)", hex: "#0b0912", desc: "Authentic JJettas.com stage tone with #4520b8 purple" },
+  { id: "obsidian", name: "Obsidian Violet", hex: "#0b0912", desc: "7th Heaven signature haze" },
   { id: "media", name: "Media Scrim (Black)", hex: "#000000", desc: "Media page 60%-35%-75% contrast scrim" },
-  { id: "elva", name: "Elva Labs #131313", hex: "#131313", desc: "Elva Labs carbon black with cyan/purple aura" },
-  { id: "navy", name: "Midnight Navy", hex: "#030712", desc: "Deep arena twilight" },
-  { id: "plum", name: "Deep Plum", hex: "#18041c", desc: "Velvet stage glow" },
-  { id: "charcoal", name: "Charcoal Dark", hex: "#121214", desc: "Neutral carbon tint" },
+  { id: "elva", name: "Elva Labs #000000", hex: "#000000", desc: "Elva Labs carbon black with cyan/purple aura" },
+  { id: "navy", name: "Midnight Navy", hex: "#0b0912", desc: "Deep arena twilight" },
+  { id: "plum", name: "Deep Plum", hex: "#0b0912", desc: "Velvet stage glow" },
+  { id: "charcoal", name: "Charcoal Dark", hex: "#000000", desc: "Neutral carbon tint" },
 ];
 
 export default function BackdropVideoTuner() {
@@ -218,8 +218,8 @@ export default function BackdropVideoTuner() {
           >
             <defs>
               <linearGradient id="elva-tuner-grad" x1="0%" y1="30%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#0989d8" />
-                <stop offset="100%" stopColor="#850dee" />
+                <stop offset="0%" stopColor="#4520b8" />
+                <stop offset="100%" stopColor="#5b2ee6" />
               </linearGradient>
             </defs>
             <rect
@@ -239,7 +239,7 @@ export default function BackdropVideoTuner() {
             style={
               {
                 "--swatch-color": settings.overlayColor,
-                "--swatch-glow": `0 0 6px ${settings.overlayColor === "#000000" ? "rgba(168,85,247,0.5)" : settings.overlayColor}`,
+                "--swatch-glow": `0 0 6px ${settings.overlayColor === "#000000" ? "rgba(116, 72, 242, 0.5)" : settings.overlayColor}`,
               } as React.CSSProperties
             }
           >
@@ -289,7 +289,7 @@ export default function BackdropVideoTuner() {
           <div
             role="dialog"
             aria-label="Background Video & Dark Overlay Studio"
-            className="pointer-events-auto relative w-full max-w-md rounded-[var(--radius-box)] bg-[#0d0a14]/95 border border-white/20 p-5 sm:p-6 shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex flex-col gap-4 sm:gap-5 text-white max-h-[94vh] overflow-y-auto custom-scrollbar mr-0 sm:mr-2 animate-[fadeIn_0.15s_ease-out]"
+            className="pointer-events-auto relative w-full max-w-md rounded-[var(--radius-box)] bg-[#0b0912]/95 border border-white/20 p-5 sm:p-6 shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex flex-col gap-4 sm:gap-5 text-white max-h-[94vh] overflow-y-auto custom-scrollbar mr-0 sm:mr-2 animate-[fadeIn_0.15s_ease-out]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -542,7 +542,7 @@ export default function BackdropVideoTuner() {
                       onClick={() => handleUpdateColor(preset.hex)}
                       className={`flex items-center gap-2 p-2.5 rounded-[14px] border text-left transition-all ${
                         active
-                          ? "bg-purple-900/40 border-purple-400/80 shadow-[0_0_14px_rgba(168,85,247,0.35)]"
+                          ? "bg-purple-900/40 border-purple-400/80 shadow-[0_0_14px_rgba(116, 72, 242, 0.35)]"
                           : "bg-white/[0.04] border-white/10 hover:border-white/20 hover:bg-white/[0.08]"
                       }`}
                     >
@@ -877,7 +877,7 @@ export default function BackdropVideoTuner() {
                       onClick={() => handleUpdateNoiseBlend(m.id as any)}
                       className={`p-2 rounded-xl border text-left transition-all cursor-pointer flex flex-col gap-0.5 ${
                         isCur
-                          ? "bg-emerald-500/15 border-emerald-400/80 shadow-[0_0_12px_rgba(16,185,129,0.2)] text-white"
+                          ? "bg-emerald-500/15 border-emerald-400/80 shadow-[0_0_12px_rgba(69, 32, 184, 0.2)] text-white"
                           : "bg-white/[0.02] border-white/10 text-zinc-400 hover:text-zinc-200 hover:border-white/25"
                       }`}
                     >

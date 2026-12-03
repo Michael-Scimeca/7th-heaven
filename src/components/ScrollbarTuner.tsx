@@ -54,66 +54,66 @@ export const SCROLLBAR_PRESETS: Record<
 > = {
   "neon-violet": {
     name: "Neon Violet",
-    description: "Official 7th Heaven signature stage purple & orchid glow",
-    thumbBg: "linear-gradient(180deg, #e9d5ff 0%, #a855f7 50%, #7e22ce 100%)",
-    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #c084fc 50%, #9333ea 100%)",
-    glowColor: "rgba(192, 132, 252, 0.65)",
-    firefoxColor: "#c084fc",
-    trackColor: "rgba(15, 7, 32, 0.5)",
+    description: "Official 7th Heaven solid brand violet scrollbar",
+    thumbBg: "#5b2ee6",
+    thumbHoverBg: "#9b7dff",
+    glowColor: "rgba(91, 46, 230, 0.55)",
+    firefoxColor: "#5b2ee6",
+    trackColor: "rgba(11, 9, 18, 0.5)",
   },
   "laser-cyan": {
     name: "Laser Cyan",
     description: "Electric concert laser cyan & aqua radiance",
-    thumbBg: "linear-gradient(180deg, #cffafe 0%, #06b6d4 50%, #0369a1 100%)",
-    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #22d3ee 50%, #0891b2 100%)",
-    glowColor: "rgba(6, 182, 212, 0.65)",
-    firefoxColor: "#22d3ee",
-    trackColor: "rgba(8, 20, 32, 0.5)",
+    thumbBg: "linear-gradient(180deg, #ffffff 0%, #4520b8 50%, #311787 100%)",
+    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #5b2ee6 50%, #311787 100%)",
+    glowColor: "rgba(69, 32, 184, 0.65)",
+    firefoxColor: "#5b2ee6",
+    trackColor: "rgba(11, 9, 18, 0.5)",
   },
   "sunset-amber": {
     name: "Sunset Amber",
     description: "Warm arena floodlight gold & sunset amber",
-    thumbBg: "linear-gradient(180deg, #fef08a 0%, #f59e0b 50%, #b45309 100%)",
-    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #fbbf24 50%, #d97706 100%)",
-    glowColor: "rgba(245, 158, 11, 0.65)",
-    firefoxColor: "#fbbf24",
-    trackColor: "rgba(32, 18, 8, 0.5)",
+    thumbBg: "linear-gradient(180deg, #b5a0ff 0%, #5b2ee6 50%, #311787 100%)",
+    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #5b2ee6 50%, #4520b8 100%)",
+    glowColor: "rgba(91, 46, 230, 0.65)",
+    firefoxColor: "#5b2ee6",
+    trackColor: "rgba(11, 9, 18, 0.5)",
   },
   "minimal-white": {
     name: "Minimalist Pure White",
     description: "High-contrast clean silver & pure white shine",
-    thumbBg: "linear-gradient(180deg, #ffffff 0%, #e4e4e7 50%, #a1a1aa 100%)",
-    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #f4f4f5 50%, #d4d4d8 100%)",
+    thumbBg: "linear-gradient(180deg, #ffffff 0%, #ffffff 50%, #b5a0ff 100%)",
+    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #ffffff 50%, #e7e0fd 100%)",
     glowColor: "rgba(255, 255, 255, 0.55)",
     firefoxColor: "#ffffff",
-    trackColor: "rgba(20, 20, 25, 0.6)",
+    trackColor: "rgba(11, 9, 18, 0.6)",
   },
   "emerald-matrix": {
     name: "Emerald Laser",
     description: "Vibrant neon stage emerald & green beam",
-    thumbBg: "linear-gradient(180deg, #a7f3d0 0%, #10b981 50%, #047857 100%)",
-    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #34d399 50%, #059669 100%)",
-    glowColor: "rgba(16, 185, 129, 0.65)",
-    firefoxColor: "#34d399",
-    trackColor: "rgba(6, 30, 20, 0.5)",
+    thumbBg: "linear-gradient(180deg, #e7e0fd 0%, #4520b8 50%, #1e0f52 100%)",
+    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #5b2ee6 50%, #311787 100%)",
+    glowColor: "rgba(69, 32, 184, 0.65)",
+    firefoxColor: "#5b2ee6",
+    trackColor: "rgba(11, 9, 18, 0.5)",
   },
   "cyber-pink": {
     name: "Cyber Pink",
     description: "Rock club hot magenta & fluorescent pink",
-    thumbBg: "linear-gradient(180deg, #fbcfe8 0%, #ec4899 50%, #be185d 100%)",
-    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #f472b6 50%, #db2777 100%)",
-    glowColor: "rgba(236, 72, 153, 0.65)",
-    firefoxColor: "#f472b6",
-    trackColor: "rgba(32, 8, 24, 0.5)",
+    thumbBg: "linear-gradient(180deg, #ffffff 0%, #7448f2 50%, #4520b8 100%)",
+    thumbHoverBg: "linear-gradient(180deg, #ffffff 0%, #b5a0ff 50%, #5b2ee6 100%)",
+    glowColor: "rgba(116, 72, 242, 0.65)",
+    firefoxColor: "#b5a0ff",
+    trackColor: "rgba(11, 9, 18, 0.5)",
   },
   "stealth-obsidian": {
     name: "Stealth Obsidian",
     description: "Subtle dark mode carbon with zero distraction",
-    thumbBg: "linear-gradient(180deg, #52525b 0%, #27272a 50%, #18181b 100%)",
-    thumbHoverBg: "linear-gradient(180deg, #71717a 0%, #3f3f46 50%, #27272a 100%)",
+    thumbBg: "linear-gradient(180deg, #16121f 0%, #0b0912 50%, #0b0912 100%)",
+    thumbHoverBg: "linear-gradient(180deg, #b5a0ff 0%, #16121f 50%, #0b0912 100%)",
     glowColor: "rgba(0, 0, 0, 0.7)",
-    firefoxColor: "#71717a",
-    trackColor: "rgba(10, 10, 12, 0.8)",
+    firefoxColor: "#b5a0ff",
+    trackColor: "rgba(11, 9, 18, 0.8)",
   },
 };
 
@@ -137,12 +137,12 @@ export const DEFAULT_SCROLLBAR_SETTINGS: ScrollbarSettings = {
   innerTrackOpacity: 0.5,
   innerThumbColor: SCROLLBAR_PRESETS["neon-violet"].firefoxColor,
 
-  customColorStart: "#38bdf8",
-  customColorEnd: "#1d4ed8",
-  customHoverColor: "#60a5fa",
+  customColorStart: "#7448f2",
+  customColorEnd: "#5b2ee6",
+  customHoverColor: "#7448f2",
 };
 
-const STORAGE_KEY = "7h-scrollbar-settings-v2";
+const STORAGE_KEY = "7h-scrollbar-settings-v3";
 
 function getPresetTrackRgb(presetId: ScrollbarPresetId): string {
   switch (presetId) {
@@ -185,7 +185,7 @@ function applyScrollbarSettingsToDOM(settings: ScrollbarSettings) {
       ? `0 0 ${settings.pageGlow}px ${
           settings.presetId === "custom"
             ? settings.customHoverColor
-            : SCROLLBAR_PRESETS[settings.presetId]?.glowColor || "rgba(192, 132, 252, 0.6)"
+            : SCROLLBAR_PRESETS[settings.presetId]?.glowColor || "rgba(181, 160, 255, 0.6)"
         }`
       : "none"
   );
@@ -195,7 +195,7 @@ function applyScrollbarSettingsToDOM(settings: ScrollbarSettings) {
       ? `0 0 ${settings.pageGlow + 4}px ${
           settings.presetId === "custom"
             ? settings.customHoverColor
-            : SCROLLBAR_PRESETS[settings.presetId]?.glowColor || "rgba(192, 132, 252, 0.9)"
+            : SCROLLBAR_PRESETS[settings.presetId]?.glowColor || "rgba(181, 160, 255, 0.9)"
         }`
       : "none"
   );
@@ -223,7 +223,7 @@ function applyScrollbarSettingsToDOM(settings: ScrollbarSettings) {
       ? `0 0 ${settings.innerGlow}px ${
           settings.presetId === "custom"
             ? settings.customHoverColor
-            : SCROLLBAR_PRESETS[settings.presetId]?.glowColor || "rgba(192, 132, 252, 0.6)"
+            : SCROLLBAR_PRESETS[settings.presetId]?.glowColor || "rgba(181, 160, 255, 0.6)"
         }`
       : "none"
   );
@@ -233,7 +233,7 @@ function applyScrollbarSettingsToDOM(settings: ScrollbarSettings) {
       ? `0 0 ${settings.innerGlow + 4}px ${
           settings.presetId === "custom"
             ? settings.customHoverColor
-            : SCROLLBAR_PRESETS[settings.presetId]?.glowColor || "rgba(192, 132, 252, 0.9)"
+            : SCROLLBAR_PRESETS[settings.presetId]?.glowColor || "rgba(181, 160, 255, 0.9)"
         }`
       : "none"
   );

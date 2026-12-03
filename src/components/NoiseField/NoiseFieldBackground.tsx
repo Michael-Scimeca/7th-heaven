@@ -195,7 +195,7 @@ export default function NoiseFieldBackground() {
       {mode === "classic" ? (
         <HomeShaderGradient />
       ) : (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0a0618]">
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b0912]">
           <canvas id="noise-field-canvas" ref={canvasRef} className="pointer-events-none fixed inset-0 block h-full w-full" />
           <div
             id="noise-field-ambient"

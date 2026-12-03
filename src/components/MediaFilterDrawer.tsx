@@ -284,7 +284,7 @@ export default function MediaFilterDrawer(props: MediaFilterDrawerProps) {
               role="dialog"
               aria-modal="true"
               aria-labelledby="mfd-title"
-              className="mfd-panel relative z-10 flex h-[100dvh] w-full flex-col text-white shadow-[-12px_0_36px_rgba(0,0,0,0.8),0_0_45px_rgba(168,85,247,0.15)] sm:w-[400px]"
+              className="mfd-panel relative z-10 flex h-[100dvh] w-full flex-col text-white shadow-[-12px_0_36px_rgba(0,0,0,0.8),0_0_45px_rgba(116, 72, 242, 0.15)] sm:w-[400px]"
               variants={PANEL}
               initial={reduceMotion ? false : "hidden"}
               animate="show"
@@ -315,7 +315,7 @@ export default function MediaFilterDrawer(props: MediaFilterDrawerProps) {
                     </m.label>
                     <m.div
                       variants={ITEM}
-                      className="relative flex h-11 w-full items-center rounded-none border border-white/15 bg-black/40 backdrop-blur-md shadow-[inset_0_0_10px_rgba(0,0,0,0.25)] transition-colors hover:border-white/30 focus-within:border-purple-400 focus-within:bg-black/60 focus-within:shadow-[0_0_12px_rgba(168,85,247,0.35)]"
+                      className="relative flex h-11 w-full items-center rounded-none border border-white/15 bg-black/40 backdrop-blur-md shadow-[inset_0_0_10px_rgba(0,0,0,0.25)] transition-colors hover:border-white/30 focus-within:border-purple-400 focus-within:bg-black/60 focus-within:shadow-[0_0_12px_rgba(116, 72, 242, 0.35)]"
                     >
                       <div className="pointer-events-none absolute left-3.5 flex items-center justify-center text-white/50">
                         <Search className="h-4 w-4" aria-hidden="true" />
@@ -768,9 +768,9 @@ function YearRange({
 const DRAWER_CSS = `
 .mfd-panel {
   font-family: var(--font-body);
-  background: rgba(15, 8, 28, 0.68) !important;
-  background-image: radial-gradient(120% 45% at 50% 0%, rgba(140, 25, 170, 0.35) 0%, transparent 70%),
-    linear-gradient(180deg, rgba(50, 15, 65, 0.35) 0%, rgba(12, 7, 22, 0.72) 100%) !important;
+  background: rgba(11, 9, 18, 0.68) !important;
+  background-image: radial-gradient(120% 45% at 50% 0%, rgba(69, 32, 184, 0.35) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(22, 18, 31, 0.35) 0%, rgba(11, 9, 18, 0.72) 100%) !important;
   -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
   backdrop-filter: blur(32px) saturate(180%) !important;
   isolation: auto !important;
@@ -789,22 +789,22 @@ const DRAWER_CSS = `
 .mfd-panel .mfd-decades { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
 .mfd-panel .mfd-decade { font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; padding: 6px 12px; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.72); cursor: pointer; }
 .mfd-panel .mfd-decade:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
-.mfd-panel .mfd-decade.is-active { background: #9333ea; border-color: #a855f7; color: #ffffff; box-shadow: 0 0 10px rgba(147, 51, 234, 0.5); }
+.mfd-panel .mfd-decade.is-active { background: #5b2ee6; border-color: #7448f2; color: #ffffff; box-shadow: 0 0 10px rgba(91, 46, 230, 0.5); }
 .mfd-panel .mfd-range-value { display: block; font-size: 15px; font-weight: 600; color: #ffffff; margin: 0 0 14px; font-variant-numeric: tabular-nums; }
 .mfd-panel .mfd-range-wrap { padding: 0 10px; margin: 0 -10px; }
 .mfd-panel .mfd-range { position: relative; height: 36px; display: flex; align-items: center; touch-action: none; cursor: pointer; user-select: none; }
 .mfd-panel .mfd-range-track { position: absolute; left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%); border-radius: 9999px; background: rgba(255, 255, 255, 0.16); pointer-events: none; }
-.mfd-panel .mfd-range-fill { position: absolute; top: 50%; transform: translateY(-50%); left: var(--lo-pct); width: calc(var(--hi-pct) - var(--lo-pct)); height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #9333ea, #c084fc, #9333ea); box-shadow: 0 0 10px rgba(147, 51, 234, 0.6); cursor: grab; z-index: 3; touch-action: none; transition: height 0.15s ease, box-shadow 0.15s ease; }
-.mfd-panel .mfd-range-fill:hover { height: 6px; box-shadow: 0 0 14px rgba(168, 85, 247, 0.85); }
-.mfd-panel .mfd-range-fill.is-dragging { cursor: grabbing; height: 6px; box-shadow: 0 0 18px rgba(168, 85, 247, 1); }
+.mfd-panel .mfd-range-fill { position: absolute; top: 50%; transform: translateY(-50%); left: var(--lo-pct); width: calc(var(--hi-pct) - var(--lo-pct)); height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #5b2ee6, #b5a0ff, #5b2ee6); box-shadow: 0 0 10px rgba(91, 46, 230, 0.6); cursor: grab; z-index: 3; touch-action: none; transition: height 0.15s ease, box-shadow 0.15s ease; }
+.mfd-panel .mfd-range-fill:hover { height: 6px; box-shadow: 0 0 14px rgba(116, 72, 242, 0.85); }
+.mfd-panel .mfd-range-fill.is-dragging { cursor: grabbing; height: 6px; box-shadow: 0 0 18px rgba(116, 72, 242, 1); }
 .mfd-panel .mfd-thumb { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
 .mfd-panel .mfd-thumb-lo { left: var(--lo-pct); z-index: var(--lo-z, 5); }
 .mfd-panel .mfd-thumb-hi { left: var(--hi-pct); z-index: var(--hi-z, 5); }
 .mfd-panel .mfd-thumb:active, .mfd-panel .mfd-thumb.is-dragging { cursor: grabbing; }
-.mfd-panel .mfd-thumb-visual { width: 20px; height: 20px; border-radius: 50%; background: #9333ea; border: 2.5px solid #ffffff; box-shadow: 0 0 12px rgba(147, 51, 234, 0.7); transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; pointer-events: none; }
-.mfd-panel .mfd-thumb:hover .mfd-thumb-visual { transform: scale(1.15); box-shadow: 0 0 16px rgba(168, 85, 247, 0.95); }
-.mfd-panel .mfd-thumb:focus-visible .mfd-thumb-visual { outline: 2px solid #c084fc; outline-offset: 3px; }
-.mfd-panel .mfd-thumb.is-dragging .mfd-thumb-visual { transform: scale(1.25); background: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 1); }
+.mfd-panel .mfd-thumb-visual { width: 20px; height: 20px; border-radius: 50%; background: #5b2ee6; border: 2.5px solid #ffffff; box-shadow: 0 0 12px rgba(91, 46, 230, 0.7); transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; pointer-events: none; }
+.mfd-panel .mfd-thumb:hover .mfd-thumb-visual { transform: scale(1.15); box-shadow: 0 0 16px rgba(116, 72, 242, 0.95); }
+.mfd-panel .mfd-thumb:focus-visible .mfd-thumb-visual { outline: 2px solid #b5a0ff; outline-offset: 3px; }
+.mfd-panel .mfd-thumb.is-dragging .mfd-thumb-visual { transform: scale(1.25); background: #7448f2; box-shadow: 0 0 20px rgba(116, 72, 242, 1); }
 .mfd-panel .mfd-range-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: rgba(255, 255, 255, 0.4); font-variant-numeric: tabular-nums; }
 .mfd-panel .mfd-footer { padding: 16px 24px; padding-bottom: max(16px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.1); }
 `;

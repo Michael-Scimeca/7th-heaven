@@ -17,10 +17,10 @@ export interface GlassPlayButtonProps extends React.HTMLAttributes<HTMLElement> 
 }
 
 const DEFAULT_VARIANT_STYLE = {
-  bg: "bg-[#3b154c]/70 hover:bg-[#521c6b]/90",
+  bg: "bg-[#1e0f52]/70 hover:bg-[#1e0f52]/90",
   border: "border-white/25 hover:border-purple-300/70",
   shadow:
-    "shadow-[0_4px_20px_rgba(59,21,76,0.5)] hover:shadow-[0_0_24px_rgba(192,132,252,0.45)]",
+    "shadow-[0_4px_20px_rgba(30, 15, 82, 0.5)] hover:shadow-[0_0_24px_rgba(181, 160, 255, 0.45)]",
 };
 
 const VARIANT_CLASSES: Record<

@@ -261,7 +261,7 @@ export default function MediaWeGoAgainClient() {
         aria-label="7th Heaven Media"
         className={`relative isolate min-h-screen w-full text-white overflow-x-clip transition-colors duration-500 ${
           isDeltaMode
-            ? "bg-transparent pt-0 pb-20"
+            ? "bg-transparent py-0"
             : isFullBleed
               ? "bg-transparent pt-0 pb-0"
               : "bg-transparent pt-24 sm:pt-28 pb-20"
@@ -306,17 +306,17 @@ export default function MediaWeGoAgainClient() {
                     {/* Vertical mask gradient from bottom (0 opacity) to top (high opacity) */}
                     <linearGradient id="textFadeGradient" x1="0%" y1="100%" x2="0%" y2="0%">
                       <stop offset="0%" stopColor="#000000" stopOpacity="0" />
-                      <stop offset="25%" stopColor="#2b2b2b" stopOpacity="0.2" />
-                      <stop offset="65%" stopColor="#777777" stopOpacity="0.65" />
-                      <stop offset="100%" stopColor="#bbbbbb" stopOpacity="0.8" />
+                      <stop offset="25%" stopColor="#0b0912" stopOpacity="0.2" />
+                      <stop offset="65%" stopColor="#b5a0ff" stopOpacity="0.65" />
+                      <stop offset="100%" stopColor="#e7e0fd" stopOpacity="0.8" />
                     </linearGradient>
 
                     {/* Deep, dark rich purple gradient from bottom to top */}
                     <linearGradient id="textPurpleGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                      <stop offset="0%" stopColor="#0d031c" stopOpacity="0" />
-                      <stop offset="25%" stopColor="#1a0738" stopOpacity="0.4" />
-                      <stop offset="65%" stopColor="#2c0e5e" stopOpacity="0.8" />
-                      <stop offset="100%" stopColor="#3c1480" stopOpacity="0.9" />
+                      <stop offset="0%" stopColor="#0b0912" stopOpacity="0" />
+                      <stop offset="25%" stopColor="#16121f" stopOpacity="0.4" />
+                      <stop offset="65%" stopColor="#1e0f52" stopOpacity="0.8" />
+                      <stop offset="100%" stopColor="#311787" stopOpacity="0.9" />
                     </linearGradient>
 
                     {/* Master text mask shaped as GREAT MOMENTS and faded by textFadeGradient */}
@@ -469,7 +469,7 @@ export default function MediaWeGoAgainClient() {
                   className={`pointer-events-auto relative mx-auto flex w-full max-w-[1600px] flex-col overflow-hidden rounded-[var(--radius-box)] border backdrop-blur-2xl ${
                     isDeltaMode
                       ? "border-amber-200/15 bg-zinc-950/75 shadow-2xl"
-                      : "border-purple-500/30 bg-[#090314]/82 shadow-[0_-25px_60px_rgba(0,0,0,0.9)]"
+                      : "border-purple-500/30 bg-[#0b0912]/82 shadow-[0_-25px_60px_rgba(0,0,0,0.9)]"
                   }`}
                 >
                   {/* Top gold accent stripe */}

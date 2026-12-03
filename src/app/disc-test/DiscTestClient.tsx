@@ -573,7 +573,7 @@ function DiscStage({
         <div
           ref={bgRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 backdrop-blur-2xl backdrop-saturate-150 bg-[radial-gradient(ellipse_at_30%_15%,rgba(83,17,97,0.72)_0%,rgba(35,10,45,0.84)_45%,rgba(5,3,10,0.92)_100%)]"
+          className="pointer-events-none absolute inset-0 opacity-0 backdrop-blur-2xl backdrop-saturate-150 bg-[radial-gradient(ellipse_at_30%_15%,rgba(30, 15, 82, 0.72)_0%,rgba(11, 9, 18, 0.84)_45%,rgba(11, 9, 18, 0.92)_100%)]"
         />
       )}
 
@@ -714,9 +714,9 @@ function DiscStage({
           transform: none !important;
         }
         .disc-panel-glass {
-          background: rgba(15, 8, 28, 0.68) !important;
-          background-image: radial-gradient(120% 45% at 50% 0%, rgba(140, 25, 170, 0.35) 0%, transparent 70%),
-                            linear-gradient(180deg, rgba(50, 15, 65, 0.35) 0%, rgba(12, 7, 22, 0.72) 100%) !important;
+          background: rgba(11, 9, 18, 0.68) !important;
+          background-image: radial-gradient(120% 45% at 50% 0%, rgba(69, 32, 184, 0.35) 0%, transparent 70%),
+                            linear-gradient(180deg, rgba(22, 18, 31, 0.35) 0%, rgba(11, 9, 18, 0.72) 100%) !important;
           -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
           backdrop-filter: blur(32px) saturate(180%) !important;
           isolation: auto !important;

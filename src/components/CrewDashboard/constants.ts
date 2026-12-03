@@ -74,14 +74,14 @@ export const MEMBER_SEEDS: Record<
 
 export function getAvatarColor(name: string) {
   const colors = [
-    "#f472b6",
-    "#a78bfa",
-    "#60a5fa",
-    "#34d399",
-    "#c084fc",
-    "#f87171",
-    "#8b5cf6",
-    "#ec4899",
+    "#b5a0ff",
+    "#b5a0ff",
+    "#7448f2",
+    "#5b2ee6",
+    "#b5a0ff",
+    "#b5a0ff",
+    "#7448f2",
+    "#7448f2",
   ];
   let hash = 0;
   for (let i = 0; i < name.length; i++)

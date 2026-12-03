@@ -115,7 +115,7 @@ function CruiseVerifyContent({ sanityContent }: CruiseVerifyClientProps) {
   return (
     <main
       id="cruise-verify-page"
-      className={`${outfit.className} page-container relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#020818] px-4`}
+      className={`${outfit.className} page-container relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0b0912] px-4`}
     >
       {/* Background Glow */}
       <div className="pointer-events-none absolute top-1/3 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/10 blur-3xl" />
@@ -254,7 +254,7 @@ export default function CruiseVerifyClient({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#020818]">
+        <div className="flex min-h-screen items-center justify-center bg-[#0b0912]">
           <div className="font-outfit text-sm text-white/30">
             Loading…
           </div>

@@ -25,6 +25,16 @@ In this project, **never write static values** in `style={{...}}` or `element.st
 Use only the type-scale and color tokens. No text-[Npx], no inline fontSize, no hex text colors. One h1 per page, no skipped heading levels.
 **No Pill Badges / Eyebrows Above Headlines**: Never put eyebrow pills, category tags, or pill badges above headlines/h1 titles (e.g., `rounded-full border px-3.5 py-1 text-xs ... Animated Series & Graphic Novels`). Keep headlines clean without preceding decorative badge pills.
 
+### Base Color System & Semantic Usage Roles (MANDATORY)
+| Color | Hex | Token | Use For |
+| :--- | :--- | :--- | :--- |
+| **Ground** | `#0B0912` | `--color-ground` / `--color-bg-base` | Page ground / dark canvas |
+| **Card** | `#16121F` | `--color-card` / `--color-bg-surface` | Elevated cards, panels, and inputs |
+| **Off-white** | `#F6F3FC` | `--color-white-ink` / `--color-text-primary` | Main headlines and body text |
+| **Violet** | `#5B2EE6` | `--color-violet-brand` / `--color-btn-secondary-bg` | Secondary buttons and big blocks; **always with `#F6F3FC` white text** |
+| **Light violet** | `#9B7DFF` | `--color-light-violet` / `--color-link` / `--color-outline` | Purple headlines, links, and outlines/focus rings |
+| **Gold** | `#FFE11A` | `--color-gold` / `--color-btn-primary-bg` / `--color-action` | The one main action per page (e.g. tickets) and small highlights; **always with `#0B0912` black text** |
+
 ## 📐 Section Heading & Spacing Rule (MANDATORY)
 
 Every section heading uses `<SectionHeader>`. Sections are spaced by the parent's gap, never by margins on the heading.
@@ -55,8 +65,8 @@ Page sections = `<section id aria-labelledby className="section|section-sm|secti
 
 Boxes use rounded-[var(--radius-box)] (20px) via the shared components; pills use rounded-full; media gets radius on an overflow-hidden wrapper. Never redefine radius tokens.
 
-## 🚫 No Content-Boxing / Enclosing Cards in Hero Sections (MANDATORY)
+## 🚫 No Content-Boxing / Enclosing Section Cards (MANDATORY)
 
-Never wrap hero text, headlines, narrative descriptions, or feature lists in heavy card containers with visible borders, background fills (`bg-*`), and internal card padding. Content must sit directly and openly on the hero backdrop/canvas using typography hierarchy, spatial breathing room, and subtle legibility gradients. Avoid heavy bento card containers or boxed-in card wrappers around text content.
+Never wrap sections, hero text, headlines, form groups, narrative descriptions, or feature lists in enclosing box containers with visible outer borders, background fills (`bg-*`), and internal card padding. Content and controls must sit directly and openly on the dark analog film-grain canvas using typography hierarchy, spatial breathing room, and clean layout grids. Avoid enclosing section wrappers and heavy boxed-in card containers across ALL sections.
 
 

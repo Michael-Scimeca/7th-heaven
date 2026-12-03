@@ -870,7 +870,7 @@ export default function LoginModal() {
 
       {/* Modal */}
       <div
-        className="animate-fadeIn relative w-full max-w-lg overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[#120a22] shadow-[0_30px_90px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
+        className="animate-fadeIn relative w-full max-w-lg overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[#0b0912] shadow-[0_30px_90px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
       >
         {/* Close */}
         <button
@@ -1036,7 +1036,7 @@ function LoginModalBodyContent(props: any) {
         {modalMode !== "forgot" && (
           <div className="relative mx-auto mb-6 grid max-w-sm grid-cols-2 rounded-[var(--radius-box)] border border-white/10 bg-white/10 p-1 shadow-inner backdrop-blur-2xl select-none">
             <div
-              className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-[calc(var(--radius-box)-2px)] bg-gradient-to-r from-[#7c00ff] to-[#a855f7] shadow-[0_0_15px_rgba(124,0,255,0.6)]"
+              className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-[calc(var(--radius-box)-2px)] bg-gradient-to-r from-[#5b2ee6] to-[#7448f2] shadow-[0_0_15px_rgba(91, 46, 230, 0.6)]"
               style={{
                 transform:
                   modalMode === "signup"
@@ -1098,7 +1098,7 @@ function LoginModalBodyContent(props: any) {
                       setAdminMode(false);
                     }
                   }}
-                  className={`cursor-pointer rounded-[calc(var(--radius-box)-2px)] px-1.5 py-1.5 text-center text-[10px] ${loginRole === role.id || (role.id === "admin" && adminMode) ? "border border-purple-400/40 bg-gradient-to-r from-[#7c00ff] to-[#a855f7] shadow-[0_0_15px_rgba(124,0,255,0.6)]" : "bg-[#00000029] text-white/50 hover:text-white"}`}
+                  className={`cursor-pointer rounded-[calc(var(--radius-box)-2px)] px-1.5 py-1.5 text-center text-[10px] ${loginRole === role.id || (role.id === "admin" && adminMode) ? "border border-purple-400/40 bg-gradient-to-r from-[#5b2ee6] to-[#7448f2] shadow-[0_0_15px_rgba(91, 46, 230, 0.6)]" : "bg-[#00000029] text-white/50 hover:text-white"}`}
                 >
                   {role.label}
                 </button>
@@ -1158,7 +1158,7 @@ function LoginModalBodyContent(props: any) {
               type="button"
               onClick={handleVerifyPin}
               disabled={loading || pinCode.length !== 6}
-              className="transition-[filter] mx-auto block w-full max-w-sm cursor-pointer rounded-[var(--radius-box)] bg-[var(--color-accent)] px-6 py-2.5 shadow-[0_0_20px_rgba(124,0,255,0.4)] hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
+              className="transition-[filter] mx-auto block w-full max-w-sm cursor-pointer rounded-[var(--radius-box)] bg-[var(--color-accent)] px-6 py-2.5 shadow-[0_0_20px_rgba(91, 46, 230, 0.4)] hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
             >
               {loading ? "Verifying..." : "Verify & Complete Registration"}
             </button>
@@ -1382,7 +1382,7 @@ function LoginModalBodyContent(props: any) {
                   label={
                     <span>
                       I confirm that I am{" "}
-                      <span className="text-[#c27aff]">
+                      <span className="text-[#b5a0ff]">
                         18 years of age or older
                       </span>
                     </span>
@@ -1449,7 +1449,7 @@ function LoginModalBodyContent(props: any) {
                 <div className="w-full border-t border-white/10"></div>
               </div>
               <div className="relative flex justify-center">
-                <span className="bg-[#0f0b18] px-3">Or continue with</span>
+                <span className="bg-[#0b0912] px-3">Or continue with</span>
               </div>
             </div>
 
@@ -1458,7 +1458,7 @@ function LoginModalBodyContent(props: any) {
                 type="button"
                 onClick={() => handleOAuthLogin("google")}
                 disabled={loading}
-                className="transition-colors flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-box)] border border-red-500/30 bg-[#EA4335] px-3 py-2.5 hover:bg-[#d9382a] disabled:opacity-50"
+                className="transition-colors flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-box)] border border-red-500/30 bg-[#5b2ee6] px-3 py-2.5 hover:bg-[#5b2ee6] disabled:opacity-50"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF">
                   <path d="M12.545 10.239v3.821h5.445c-0.712 2.315-2.647 3.972-5.445 3.972-3.332 0-6.033-2.701-6.033-6.032s2.701-6.032 6.033-6.032c1.498 0 2.866 0.549 3.921 1.453l2.814-2.814C17.503 2.988 15.139 2 12.545 2C7.021 2 2.543 6.477 2.543 12s4.478 10 10.002 10c8.396 0 10.249-7.85 9.426-11.761H12.545z" />
@@ -1469,7 +1469,7 @@ function LoginModalBodyContent(props: any) {
                 type="button"
                 onClick={() => handleOAuthLogin("facebook")}
                 disabled={loading}
-                className="transition-colors flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-box)] border border-blue-400/30 bg-[#1877F2] px-3 py-2.5 hover:bg-[#166fe5] disabled:opacity-50"
+                className="transition-colors flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-box)] border border-blue-400/30 bg-[#5b2ee6] px-3 py-2.5 hover:bg-[#5b2ee6] disabled:opacity-50"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF">
                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -1618,7 +1618,7 @@ function OAuthSocialButtons({
         <button
           type="button"
           onClick={() => onOAuthLogin("google")}
-          className="transition-colors flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-box)] border border-red-500/30 bg-[#EA4335] px-3 py-2.5 hover:bg-[#d9382a]"
+          className="transition-colors flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-box)] border border-red-500/30 bg-[#5b2ee6] px-3 py-2.5 hover:bg-[#5b2ee6]"
           title="Sign in with Google"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF">
@@ -1629,7 +1629,7 @@ function OAuthSocialButtons({
         <button
           type="button"
           onClick={() => onOAuthLogin("facebook")}
-          className="transition-colors flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-box)] border border-blue-400/30 bg-[#1877F2] px-3 py-2.5 hover:bg-[#166fe5]"
+          className="transition-colors flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-box)] border border-blue-400/30 bg-[#5b2ee6] px-3 py-2.5 hover:bg-[#5b2ee6]"
           title="Sign in with Facebook"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF">
@@ -1919,7 +1919,7 @@ function SignUpExtraFields({
                   <div className="relative z-30 shrink-0">
                     <GooeyDropdown
                       label={`${alertRadius || "50"} MI`}
-                      accentColor="#242630"
+                      accentColor="#16121f"
                       glassOpacity={1.0}
                       backdropBlur={0}
                       items={[

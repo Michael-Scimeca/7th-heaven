@@ -101,7 +101,7 @@ export default function CruiseCabinShowcase({
   return (
     <article
       aria-labelledby="cabin-showcase-heading"
-      className="relative overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[var(--color-bg-glass,rgba(18,18,24,0.55))] p-5 shadow-2xl backdrop-blur-md md:p-8"
+      className="relative overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[var(--color-bg-glass,rgba(11, 9, 18, 0.55))] p-5 shadow-2xl backdrop-blur-md md:p-8"
     >
       {/* Subtle Ambient Background Glow */}
       <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
@@ -497,7 +497,7 @@ export default function CruiseCabinShowcase({
                   key={room.id}
                   className={`flex flex-col overflow-hidden rounded-xl border transition-all ${
                     isSelected
-                      ? "border-cyan-500/50 bg-cyan-950/20 ring-1 ring-cyan-500/30 shadow-[0_0_25px_rgba(6,182,212,0.15)]"
+                      ? "border-cyan-500/50 bg-cyan-950/20 ring-1 ring-cyan-500/30 shadow-[0_0_25px_rgba(69, 32, 184, 0.15)]"
                       : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
                   }`}
                 >
@@ -641,7 +641,7 @@ export default function CruiseCabinShowcase({
           onClick={() => setIsUpgradeModalOpen(false)}
         >
           <div
-            className="relative w-full max-w-lg rounded-[var(--radius-box)] border border-white/20 bg-[var(--color-bg-surface,#18181b)] p-6 shadow-2xl"
+            className="relative w-full max-w-lg rounded-[var(--radius-box)] border border-white/20 bg-[var(--color-bg-surface,#0b0912)] p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">

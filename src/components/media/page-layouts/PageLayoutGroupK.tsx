@@ -308,7 +308,7 @@ export function Layout53JukeboxSingleColumn({
             <MediaFormatBadge item={activeItem} />
           </div>
 
-          <div className="relative aspect-video w-full rounded-3xl overflow-hidden border-4 border-amber-400/40 bg-black shadow-[0_0_50px_rgba(251,191,36,0.15)]">
+          <div className="relative aspect-video w-full rounded-3xl overflow-hidden border-4 border-amber-400/40 bg-black shadow-[0_0_50px_rgba(91, 46, 230, 0.15)]">
             <MediaCinemaPlayer
               item={activeItem}
               videoRef={videoPlayerRef}

@@ -83,10 +83,10 @@ export default function CrmClient() {
   };
 
   return (
-    <main id="main-content" className="min-h-screen bg-[#210e2a] text-white selection:bg-action selection:text-black">
+    <main id="main-content" className="min-h-screen bg-[#0b0912] text-white selection:bg-action selection:text-black">
       {/* ── Open Hero Canvas ── */}
       <header className="relative pt-20 pb-12 border-b border-white/10 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(168,85,247,0.22),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(116, 72, 242, 0.22),transparent)]" />
         
         <div className="site-container relative z-10 flex flex-col items-start gap-4">
           <div className="flex flex-wrap items-center justify-between w-full gap-4">

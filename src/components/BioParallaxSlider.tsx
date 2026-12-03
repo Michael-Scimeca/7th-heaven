@@ -372,10 +372,10 @@ export default function BioParallaxSlider({
   const [canvasOpacity, setCanvasOpacity] = useState<number>(85);
   const [glowOpacity, setGlowOpacity] = useState<number>(75);
   const [useCustomColors, setUseCustomColors] = useState<boolean>(true);
-  const [colorBaseHex, setColorBaseHex] = useState<string>("#330000");
-  const [colorMidHex, setColorMidHex] = useState<string>("#CC1100");
-  const [colorCoreHex, setColorCoreHex] = useState<string>("#FFAA00");
-  const [colorSparkHex, setColorSparkHex] = useState<string>("#fdf7d8");
+  const [colorBaseHex, setColorBaseHex] = useState<string>("#0b0912");
+  const [colorMidHex, setColorMidHex] = useState<string>("#4520b8");
+  const [colorCoreHex, setColorCoreHex] = useState<string>("#5b2ee6");
+  const [colorSparkHex, setColorSparkHex] = useState<string>("#ffffff");
   const [isCanvasCustomizerOpen, setIsCanvasCustomizerOpen] =
     useState<boolean>(false);
   const [activeCustomizerTab, setActiveCustomizerTab] = useState<
@@ -395,16 +395,16 @@ export default function BioParallaxSlider({
     }
     switch (paletteTheme) {
       case 1:
-        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(255, 122, 41, 0.85) 0%, rgba(217, 43, 0, 0.55) 45%, rgba(100, 10, 0, 0) 80%)";
+        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(116, 72, 242, 0.85) 0%, rgba(69, 32, 184, 0.55) 45%, rgba(30, 15, 82, 0) 80%)";
       case 2:
-        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(0, 217, 255, 0.85) 0%, rgba(0, 90, 220, 0.55) 45%, rgba(0, 20, 70, 0) 80%)";
+        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(91, 46, 230, 0.85) 0%, rgba(69, 32, 184, 0.55) 45%, rgba(22, 18, 31, 0) 80%)";
       case 3:
-        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(50, 255, 90, 0.85) 0%, rgba(10, 180, 50, 0.55) 45%, rgba(0, 50, 10, 0) 80%)";
+        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(116, 72, 242, 0.85) 0%, rgba(49, 23, 135, 0.55) 45%, rgba(11, 9, 18, 0) 80%)";
       case 4:
-        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(240, 240, 255, 0.75) 0%, rgba(140, 150, 180, 0.45) 45%, rgba(20, 25, 40, 0) 80%)";
+        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(255, 255, 255, 0.75) 0%, rgba(116, 72, 242, 0.45) 45%, rgba(22, 18, 31, 0) 80%)";
       default:
         // Theme 0: Deep Violet / Burnt Orange / Neon Glow
-        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(168, 85, 247, 0.85) 0%, rgba(126, 34, 206, 0.55) 45%, rgba(21, 17, 80, 0) 80%)";
+        return "radial-gradient(ellipse 85% 80% at 50% 50%, rgba(116, 72, 242, 0.85) 0%, rgba(69, 32, 184, 0.55) 45%, rgba(30, 15, 82, 0) 80%)";
     }
   }, [useCustomColors, colorCoreHex, colorMidHex, colorBaseHex, paletteTheme]);
 
@@ -528,10 +528,10 @@ export default function BioParallaxSlider({
     setCanvasOpacity(60);
     setGlowOpacity(75);
     setUseCustomColors(true);
-    setColorBaseHex("#330000");
-    setColorMidHex("#CC1100");
-    setColorCoreHex("#FFAA00");
-    setColorSparkHex("#FFD700");
+    setColorBaseHex("#0b0912");
+    setColorMidHex("#4520b8");
+    setColorCoreHex("#5b2ee6");
+    setColorSparkHex("#5b2ee6");
     setCardWidth(303);
     setImageHeight(404);
     setImageScale(1.42);
@@ -1315,38 +1315,38 @@ lerpSpeed: ${lerpSpeed}`;
                           {[
                             {
                               label: "💜 Violet",
-                              base: "#151150",
-                              mid: "#611EBD",
-                              core: "#FF7A29",
-                              spark: "#FF6124",
+                              base: "#1e0f52",
+                              mid: "#4520b8",
+                              core: "#7448f2",
+                              spark: "#5b2ee6",
                             },
                             {
                               label: "🔥 Magma",
-                              base: "#330000",
-                              mid: "#CC1100",
-                              core: "#FFAA00",
-                              spark: "#FFD700",
+                              base: "#0b0912",
+                              mid: "#4520b8",
+                              core: "#5b2ee6",
+                              spark: "#5b2ee6",
                             },
                             {
                               label: "🩵 Cyber",
-                              base: "#001533",
-                              mid: "#0088CC",
-                              core: "#00FFFF",
-                              spark: "#80FFFF",
+                              base: "#0b0912",
+                              mid: "#4520b8",
+                              core: "#5b2ee6",
+                              spark: "#b5a0ff",
                             },
                             {
                               label: "💖 Pink",
-                              base: "#220015",
-                              mid: "#CC0066",
-                              core: "#FF3399",
-                              spark: "#FF99DD",
+                              base: "#0b0912",
+                              mid: "#4520b8",
+                              core: "#7448f2",
+                              spark: "#e7e0fd",
                             },
                             {
                               label: "💚 Lime",
-                              base: "#002200",
-                              mid: "#00AA33",
-                              core: "#88FF00",
-                              spark: "#D4FF80",
+                              base: "#0b0912",
+                              mid: "#311787",
+                              core: "#5b2ee6",
+                              spark: "#b5a0ff",
                             },
                           ].map((s) => (
                             <button
@@ -2082,7 +2082,7 @@ lerpSpeed: ${lerpSpeed}`;
                             {m?.name}
                           </h3>
                           <span
-                            className="block bg-black/40 pt-1 pr-2 pb-1 pl-2 text-[#c084fc] sm:bg-black/60 md:pb-1"
+                            className="block bg-black/40 pt-1 pr-2 pb-1 pl-2 text-[#b5a0ff] sm:bg-black/60 md:pb-1"
                             style={{ fontSize: computedRoleFontSize }}
                           >
                             {m?.role}
@@ -2152,7 +2152,7 @@ lerpSpeed: ${lerpSpeed}`;
                             {m?.name}
                           </h3>
                           <span
-                            className="mt-0.5 block text-[#c084fc] drop-shadow-[0_2px_8px_rgba(0,0,0,1)]"
+                            className="mt-0.5 block text-[#b5a0ff] drop-shadow-[0_2px_8px_rgba(0,0,0,1)]"
                             style={{ fontSize: computedRoleFontSize }}
                           >
                             {m?.role}
@@ -2173,7 +2173,7 @@ lerpSpeed: ${lerpSpeed}`;
                             {m?.name}
                           </h3>
                           <span
-                            className="mt-0.5 block text-[#c084fc]"
+                            className="mt-0.5 block text-[#b5a0ff]"
                             style={{ fontSize: computedRoleFontSize }}
                           >
                             {m?.role}

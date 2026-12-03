@@ -67,16 +67,16 @@ export const DEFAULT_INPUT_SETTINGS: InputStyleSettings = {
   bgOpacity: 0.03,
   blurAmount: 24,
   borderWidth: 0,
-  borderColor: "rgba(192, 132, 252, 0.4)",
+  borderColor: "rgba(181, 160, 255, 0.4)",
   borderRadius: 0,
   textColor: "#ffffff",
   placeholderOpacity: 0.4,
-  focusBorderColor: "#c084fc",
+  focusBorderColor: "#b5a0ff",
   focusGlowOpacity: 0,
   paddingY: 12,
   paddingX: 18,
 
-  searchIconColor: "#9ca3af",
+  searchIconColor: "#7448f2",
   searchIconOpacity: 0.5,
   searchIconLeft: 16,
   searchIconTopOffset: 1.5,
@@ -92,8 +92,8 @@ export const DEFAULT_INPUT_SETTINGS: InputStyleSettings = {
 
   headingColor: "#ffffff",
   pTextColor: "rgba(255, 255, 255, 0.85)",
-  linkColor: "#c084fc",
-  linkHoverColor: "#e879f9",
+  linkColor: "#b5a0ff",
+  linkHoverColor: "#b5a0ff",
 };
 
 export const PRESETS: {
@@ -115,16 +115,16 @@ export const PRESETS: {
         borderRadius: 12,
         textColor: "#ffffff",
         placeholderOpacity: 0.45,
-        focusBorderColor: "#00f0ff",
+        focusBorderColor: "#5b2ee6",
         focusGlowOpacity: 0.4,
         paddingY: 12,
         paddingX: 16,
-        checkboxAccentColor: "#00f0ff",
+        checkboxAccentColor: "#5b2ee6",
         checkboxSize: 18,
         checkboxRadius: 4,
         headingColor: "#ffffff",
-        linkColor: "#00f0ff",
-        linkHoverColor: "#38bdf8",
+        linkColor: "#5b2ee6",
+        linkHoverColor: "#7448f2",
       },
     },
     {
@@ -137,20 +137,20 @@ export const PRESETS: {
         bgOpacity: 0.1,
         blurAmount: 20,
         borderWidth: 2,
-        borderColor: "#00f0ff",
+        borderColor: "#5b2ee6",
         borderRadius: 14,
         textColor: "#ffffff",
         placeholderOpacity: 0.6,
-        focusBorderColor: "#00f0ff",
+        focusBorderColor: "#5b2ee6",
         focusGlowOpacity: 0.8,
         paddingY: 12,
         paddingX: 16,
-        checkboxAccentColor: "#ec4899",
+        checkboxAccentColor: "#7448f2",
         checkboxSize: 20,
         checkboxRadius: 6,
-        headingColor: "#00f0ff",
-        linkColor: "#ec4899",
-        linkHoverColor: "#f472b6",
+        headingColor: "#5b2ee6",
+        linkColor: "#7448f2",
+        linkHoverColor: "#b5a0ff",
       },
     },
     {
@@ -163,20 +163,20 @@ export const PRESETS: {
         bgOpacity: 0.12,
         blurAmount: 24,
         borderWidth: 1,
-        borderColor: "rgba(192, 132, 252, 0.4)",
+        borderColor: "rgba(181, 160, 255, 0.4)",
         borderRadius: 16,
         textColor: "#ffffff",
         placeholderOpacity: 0.4,
-        focusBorderColor: "#c084fc",
+        focusBorderColor: "#b5a0ff",
         focusGlowOpacity: 0.6,
         paddingY: 14,
         paddingX: 18,
-        checkboxAccentColor: "#c084fc",
+        checkboxAccentColor: "#b5a0ff",
         checkboxSize: 18,
         checkboxRadius: 4,
         headingColor: "#ffffff",
-        linkColor: "#c084fc",
-        linkHoverColor: "#e879f9",
+        linkColor: "#b5a0ff",
+        linkHoverColor: "#b5a0ff",
       },
     },
     {
@@ -202,7 +202,7 @@ export const PRESETS: {
         checkboxRadius: 2,
         headingColor: "#ffffff",
         linkColor: "#ffffff",
-        linkHoverColor: "#38bdf8",
+        linkHoverColor: "#7448f2",
       },
     },
     {
@@ -219,16 +219,16 @@ export const PRESETS: {
         borderRadius: 12,
         textColor: "#ffffff",
         placeholderOpacity: 0.35,
-        focusBorderColor: "#38bdf8",
+        focusBorderColor: "#7448f2",
         focusGlowOpacity: 0.3,
         paddingY: 12,
         paddingX: 16,
-        checkboxAccentColor: "#38bdf8",
+        checkboxAccentColor: "#7448f2",
         checkboxSize: 18,
         checkboxRadius: 4,
         headingColor: "#ffffff",
-        linkColor: "#38bdf8",
-        linkHoverColor: "#7dd3fc",
+        linkColor: "#7448f2",
+        linkHoverColor: "#b5a0ff",
       },
     },
   ];
@@ -274,7 +274,7 @@ export default function InputStyleEditor() {
     root.style.setProperty("--input-focus-border", s.focusBorderColor);
     root.style.setProperty(
       "--input-focus-glow",
-      `rgba(0, 240, 255, ${s.focusGlowOpacity})`,
+      `rgba(91, 46, 230, ${s.focusGlowOpacity})`,
     );
     root.style.setProperty("--input-padding-y", `${s.paddingY}px`);
     root.style.setProperty("--input-padding-x", `${s.paddingX}px`);
@@ -321,10 +321,10 @@ export default function InputStyleEditor() {
       "--text-p-color",
       s.pTextColor || "rgba(255, 255, 255, 0.85)",
     );
-    root.style.setProperty("--link-color", s.linkColor || "#c084fc");
+    root.style.setProperty("--link-color", s.linkColor || "#b5a0ff");
     root.style.setProperty(
       "--link-hover:text-whitecolor",
-      s.linkHoverColor || "#e879f9",
+      s.linkHoverColor || "#b5a0ff",
     );
 
     try {
@@ -376,7 +376,7 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: ${settings.focusBorderColor};
-  box-shadow: 0 0 18px rgba(0, 240, 255, ${settings.focusGlowOpacity});
+  box-shadow: 0 0 18px rgba(91, 46, 230, ${settings.focusGlowOpacity});
 }
 
 /* Checkboxes */
@@ -418,7 +418,7 @@ a:hover {
       {/* Editor Drawer Modal — Pinned to Far Right, No Background Blur/Tint Overlay */}
       {isOpen && (
         <div className="pointer-events-none fixed inset-0 z-[10000] flex items-center justify-end p-4 md:p-6">
-          <div className="bg-[#0c0817]/95 backdrop-blur-xl pointer-events-auto flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden border border-purple-500/30 shadow-2xl shadow-[0_0_50px_rgba(0,240,255,0.2)]">
+          <div className="bg-[#0b0912]/95 backdrop-blur-xl pointer-events-auto flex max-h-[88vh] w-full max-w-xl flex-col overflow-hidden border border-purple-500/30 shadow-2xl shadow-[0_0_50px_rgba(91, 46, 230, 0.2)]">
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.02] p-5">
               <div className="flex items-center gap-3">
@@ -679,7 +679,7 @@ a:hover {
                         value={
                           settings.focusBorderColor.startsWith("#")
                             ? settings.focusBorderColor
-                            : "#00f0ff"
+                            : "#5b2ee6"
                         }
                         onChange={(e) =>
                           update("focusBorderColor", e.target.value)
@@ -977,7 +977,7 @@ a:hover {
                           value={
                             settings.checkboxAccentColor.startsWith("#")
                               ? settings.checkboxAccentColor
-                              : "#c084fc"
+                              : "#b5a0ff"
                           }
                           onChange={(e) =>
                             update("checkboxAccentColor", e.target.value)
@@ -1120,7 +1120,7 @@ a:hover {
                           value={
                             settings.linkColor.startsWith("#")
                               ? settings.linkColor
-                              : "#c084fc"
+                              : "#b5a0ff"
                           }
                           onChange={(e) => update("linkColor", e.target.value)}
                           className="h-11 w-11 shrink-0 cursor-pointer rounded border border-white/10"
@@ -1144,7 +1144,7 @@ a:hover {
                           value={
                             settings.linkHoverColor.startsWith("#")
                               ? settings.linkHoverColor
-                              : "#e879f9"
+                              : "#b5a0ff"
                           }
                           onChange={(e) =>
                             update("linkHoverColor", e.target.value)
@@ -1199,10 +1199,10 @@ a:hover {
                         aria-label="Select Event Type"
                         className="form-input w-full cursor-pointer"
                       >
-                        <option value="1" className="bg-[#0c0817]">
+                        <option value="1" className="bg-[#0b0912]">
                           Full Band Concert
                         </option>
-                        <option value="2" className="bg-[#0c0817]">
+                        <option value="2" className="bg-[#0b0912]">
                           Unplugged Acoustic
                         </option>
                       </select>
@@ -1262,7 +1262,7 @@ a:hover {
               </span>
               <button
                 onClick={() => setIsOpen(false)}
-                className="transition-[filter] cursor-pointer bg-gradient-to-r from-cyan-500 to-purple-600 px-5 py-2 shadow-[0_0_15px_rgba(0,240,255,0.3)] hover:brightness-110"
+                className="transition-[filter] cursor-pointer bg-gradient-to-r from-cyan-500 to-purple-600 px-5 py-2 shadow-[0_0_15px_rgba(91, 46, 230, 0.3)] hover:brightness-110"
               >
                 Done
               </button>

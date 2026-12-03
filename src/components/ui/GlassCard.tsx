@@ -9,9 +9,9 @@ export interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const variantStyles: Record<NonNullable<GlassCardProps["variant"]>, string> = {
   default: "border border-white/10 bg-black/40 backdrop-blur-xl shadow-xl",
-  solid: "border border-white/10 bg-[#0f0f13] backdrop-blur-md shadow-2xl",
+  solid: "border border-white/10 bg-[#0b0912] backdrop-blur-md shadow-2xl",
   interactive:
-    "border border-white/10 bg-black/40 backdrop-blur-xl shadow-xl transition-all duration-300 hover:border-purple-500/40 hover:bg-black/60 hover:shadow-[0_0_25px_rgba(168,85,247,0.15)]",
+    "border border-white/10 bg-black/40 backdrop-blur-xl shadow-xl transition-all duration-300 hover:border-purple-500/40 hover:bg-black/60 hover:shadow-[0_0_25px_rgba(116, 72, 242, 0.15)]",
   gradient:
     "border border-white/10 bg-gradient-to-b from-purple-900/20 via-black/40 to-black/60 backdrop-blur-xl shadow-2xl",
 };

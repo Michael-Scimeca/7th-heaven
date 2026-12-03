@@ -313,7 +313,7 @@ export default function NotificationsPage() {
                     <QRCode
                       value={appDeepLink}
                       size={148}
-                      fgColor="#0c0817"
+                      fgColor="#0b0912"
                       bgColor="#ffffff"
                     />
                   </div>

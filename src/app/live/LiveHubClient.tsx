@@ -65,7 +65,7 @@ const FAKE_FANS = [
     id: "fan-jess",
     name: "Jess_M",
     avatar: "JM",
-    color: "#a78bfa",
+    color: "#b5a0ff",
     tier: "💎 Platinum",
     msgs: 8,
   },
@@ -73,7 +73,7 @@ const FAKE_FANS = [
     id: "fan-jake",
     name: "Jake7H",
     avatar: "J7",
-    color: "#60a5fa",
+    color: "#7448f2",
     tier: "🥇 Gold",
     msgs: 5,
   },
@@ -81,7 +81,7 @@ const FAKE_FANS = [
     id: "fan-chicago",
     name: "ChicagoLou",
     avatar: "CL",
-    color: "#34d399",
+    color: "#5b2ee6",
     tier: "🥈 Silver",
     msgs: 3,
   },
@@ -89,7 +89,7 @@ const FAKE_FANS = [
     id: "fan-rock",
     name: "rockerdan92",
     avatar: "RD",
-    color: "#f87171",
+    color: "#b5a0ff",
     tier: "Fan",
     msgs: 12,
   },
@@ -97,7 +97,7 @@ const FAKE_FANS = [
     id: "fan-mel",
     name: "MelM",
     avatar: "MM",
-    color: "#fb923c",
+    color: "#7448f2",
     tier: "💎 Platinum",
     msgs: 6,
   },
@@ -105,7 +105,7 @@ const FAKE_FANS = [
     id: "fan-lena",
     name: "Lena_Music",
     avatar: "LM",
-    color: "#e879f9",
+    color: "#b5a0ff",
     tier: "🥇 Gold",
     msgs: 4,
   },
@@ -127,8 +127,8 @@ const getDemoRooms = (): LiveRoom[] => {
       title: "Mike S — Backstage Cam",
       numParticipants: 1247,
       creationTime: now - 2340,
-      color: "#a855f7",
-      gradient: "linear-gradient(135deg,#8a1cfc,#ec4899)",
+      color: "#7448f2",
+      gradient: "linear-gradient(135deg,#5b2ee6,#7448f2)",
       Icon: Guitar,
       member: "MS",
       image: "https://img.youtube.com/vi/wDEXG3kHjqk/hq720.jpg",
@@ -138,8 +138,8 @@ const getDemoRooms = (): LiveRoom[] => {
       title: "Ryan K — Keys & Soundcheck",
       numParticipants: 412,
       creationTime: now - 900,
-      color: "#06b6d4",
-      gradient: "linear-gradient(135deg,#06b6d4,#8a1cfc)",
+      color: "#4520b8",
+      gradient: "linear-gradient(135deg,#4520b8,#5b2ee6)",
       Icon: Piano,
       member: "RK",
       image: "https://img.youtube.com/vi/C0PQYmyaTFk/hq720.jpg",
@@ -149,8 +149,8 @@ const getDemoRooms = (): LiveRoom[] => {
       title: "Sammy D — Drum Warm-Up",
       numParticipants: 84,
       creationTime: now - 420,
-      color: "#ec4899",
-      gradient: "linear-gradient(135deg,#ec4899,#f97316)",
+      color: "#7448f2",
+      gradient: "linear-gradient(135deg,#7448f2,#5b2ee6)",
       Icon: Drum,
       member: "SD",
       image: "https://img.youtube.com/vi/UQBvl_wZ0ak/hq720.jpg",
@@ -160,8 +160,8 @@ const getDemoRooms = (): LiveRoom[] => {
       title: "Tony M — Vocal Check",
       numParticipants: 18,
       creationTime: now - 180,
-      color: "#f97316",
-      gradient: "linear-gradient(135deg,#f97316,#ef4444)",
+      color: "#5b2ee6",
+      gradient: "linear-gradient(135deg,#5b2ee6,#7448f2)",
       Icon: Mic,
       member: "TM",
       image: "https://img.youtube.com/vi/BzHUNTZ66zY/hq720.jpg",
@@ -278,7 +278,7 @@ export default function LiveHubClient({
           className="section"
         >
           <SectionHeader id="moderation-dashboard-heading" title="Moderation Dashboard" visuallyHidden />
-          <div className="mx-auto mb-12 max-w-[1440px] overflow-hidden bg-[#08080c] border border-red-500/20">
+          <div className="mx-auto mb-12 max-w-[1440px] overflow-hidden bg-[#0b0912] border border-red-500/20">
             {/* Admin header */}
             <div className="flex items-center justify-between px-6 py-4 bg-red-500/[0.06] border-b border-red-500/15">
               <div className="flex items-center gap-3">
@@ -287,7 +287,7 @@ export default function LiveHubClient({
                   height="16"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#f87171"
+                  stroke="#b5a0ff"
                   strokeWidth="2.5"
                 >
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -601,7 +601,7 @@ export default function LiveHubClient({
                         </p>
                       </div>
                     ))}
-                    <div className="mt-2 p-3 bg-[#ff0a3d]/[0.08] border border-[#ff0a3d]/20">
+                    <div className="mt-2 p-3 bg-[#5b2ee6]/[0.08] border border-[#5b2ee6]/20">
                       <p className="mb-1">✅ Keep It Positive</p>
                       <p className="text-white/35">
                         This is a fan space for music lovers — keep the energy

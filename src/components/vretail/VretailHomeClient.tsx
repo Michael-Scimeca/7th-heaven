@@ -50,8 +50,8 @@ export default function VretailHomeClient({ defaultTheme = "lilac", initialShows
     <div
       className={`relative min-h-screen w-full overflow-hidden transition-colors duration-500 ${
         isLilac
-          ? "text-black selection:bg-[#5500ff] selection:text-white"
-          : "bg-[#0a0618] text-white selection:bg-purple-500 selection:text-white"
+          ? "text-black selection:bg-[#5b2ee6] selection:text-white"
+          : "bg-[#0b0912] text-white selection:bg-purple-500 selection:text-white"
       }`}
     >
       {/* Background Gradient Canvas */}
@@ -66,13 +66,13 @@ export default function VretailHomeClient({ defaultTheme = "lilac", initialShows
           aria-label="Theme mode switcher and concept banner"
           className={`relative z-30 w-full border-b px-4 py-2.5 text-xs backdrop-blur-md transition-colors ${
             isLilac
-              ? "bg-white/40 border-[#4a2e8c]/10 text-[#2b2456]"
-              : "bg-gradient-to-r from-purple-950/90 via-[#1e1346] to-indigo-950/90 border-purple-500/30 text-purple-200"
+              ? "bg-white/40 border-[#311787]/10 text-[#1e0f52]"
+              : "bg-gradient-to-r from-purple-950/90 via-[#16121f] to-indigo-950/90 border-purple-500/30 text-purple-200"
           }`}
         >
           <div className="site-container max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div className="flex items-center gap-2">
-              <span className={`flex h-2 w-2 rounded-full animate-pulse ${isLilac ? "bg-[#5500ff]" : "bg-emerald-400"}`} />
+              <span className={`flex h-2 w-2 rounded-full animate-pulse ${isLilac ? "bg-[#5b2ee6]" : "bg-emerald-400"}`} />
               <div className="font-extrabold uppercase tracking-wide">
                 {isLilac ? "🌸 Electric Lilac Theme Active" : "🌙 Twilight Indigo Theme Active"}
               </div>
@@ -100,8 +100,8 @@ export default function VretailHomeClient({ defaultTheme = "lilac", initialShows
                   onClick={() => setTheme("indigo")}
                   className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
                     !isLilac
-                      ? "bg-[#5500ff] text-white shadow-sm"
-                      : "text-[#4a2e8c] hover:text-black"
+                      ? "bg-[#5b2ee6] text-white shadow-sm"
+                      : "text-[#311787] hover:text-black"
                   }`}
                 >
                   🌙 Indigo
@@ -150,8 +150,8 @@ export default function VretailHomeClient({ defaultTheme = "lilac", initialShows
       <div
         className={`fixed bottom-6 right-6 z-40 hidden sm:flex items-center gap-2 p-1.5 rounded-full shadow-2xl backdrop-blur-xl border ${
           isLilac
-            ? "bg-white/90 border-[#4a2e8c]/20 shadow-[0_10px_35px_rgba(85,0,255,0.18)]"
-            : "bg-[#120b2e]/90 border-purple-400/40"
+            ? "bg-white/90 border-[#311787]/20 shadow-[0_10px_35px_rgba(91, 46, 230, 0.18)]"
+            : "bg-[#16121f]/90 border-purple-400/40"
         }`}
       >
         <button
@@ -159,7 +159,7 @@ export default function VretailHomeClient({ defaultTheme = "lilac", initialShows
           onClick={() => setTheme(isLilac ? "indigo" : "lilac")}
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
             isLilac
-              ? "bg-[#5500ff]/10 text-[#5500ff] hover:bg-[#5500ff]/20"
+              ? "bg-[#5b2ee6]/10 text-[#5b2ee6] hover:bg-[#5b2ee6]/20"
               : "bg-purple-600/30 text-purple-200 hover:text-white"
           }`}
         >
@@ -169,7 +169,7 @@ export default function VretailHomeClient({ defaultTheme = "lilac", initialShows
           href="/shows"
           className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white shadow-md transition-all ${
             isLilac
-              ? "bg-[#5500ff] hover:bg-[#4800e0]"
+              ? "bg-[#5b2ee6] hover:bg-[#4520b8]"
               : "bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500"
           }`}
         >

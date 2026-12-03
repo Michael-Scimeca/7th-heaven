@@ -16,8 +16,8 @@ const panels: SlidePanel[] = [
     copy: "See where the band is playing next and grab tickets before they go.",
     cta: "See tour dates",
     href: "/#tour",
-    bg: "#fffbb5",
-    fg: "#1a0a2e",
+    bg: "#e7e0fd",
+    fg: "#0b0912",
   },
   {
     eyebrow: "Sailing",
@@ -26,8 +26,8 @@ const panels: SlidePanel[] = [
     copy: "Take the party out on the water. Check cabins, the itinerary and pricing.",
     cta: "Explore the cruise",
     href: "/cruise",
-    bg: "#f5b942",
-    fg: "#1a0a2e",
+    bg: "#7448f2",
+    fg: "#0b0912",
   },
   {
     eyebrow: "Teaching",
@@ -36,7 +36,7 @@ const panels: SlidePanel[] = [
     copy: "See how the band helps the next generation of musicians find their sound.",
     cta: "Meet the kids",
     href: "/rock-and-roll-kids",
-    bg: "#1a0a2e",
+    bg: "#0b0912",
     fg: "#ffffff",
   },
   {
@@ -46,7 +46,7 @@ const panels: SlidePanel[] = [
     copy: "Bringing live music to your stage? Tell us about your event.",
     cta: "Book us",
     href: "/book",
-    bg: "#6d28d9",
+    bg: "#5b2ee6",
     fg: "#ffffff",
   },
 ];

@@ -120,7 +120,7 @@ export default function FormDropdownShowcase({
               Shares the exact semi-translucent purple-indigo gradient body as the calendar capsule with an opaque popover menu.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#120726]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b0912]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
               <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-white/70">
                 Travel Insurance? (Yes / No)
               </label>
@@ -154,7 +154,7 @@ export default function FormDropdownShowcase({
                     data-lenis-prevent-touch="true"
                     onWheel={(e) => e.stopPropagation()}
                     onTouchMove={(e) => e.stopPropagation()}
-                    className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-72 rounded-2xl border border-white/20 bg-[#0f0724] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
+                    className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-72 rounded-2xl border border-white/20 bg-[#0b0912] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
                   >
                     <div className="flex flex-col">
                       {options.map((opt) => {
@@ -214,7 +214,7 @@ export default function FormDropdownShowcase({
               Eliminates the dropdown popover entirely. Both options are visible side-by-side inside a single connected pill for instant 1-click selection.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#120726]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b0912]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
               <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-white/70">
                 Travel Insurance? (Yes / No)
               </label>
@@ -274,7 +274,7 @@ export default function FormDropdownShowcase({
               Features an icon on the left, primary text in center, a hairline divider, and an explicit status badge on the right.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#120726]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b0912]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
               <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-white/70">
                 Travel Insurance? (Yes / No)
               </label>
@@ -323,7 +323,7 @@ export default function FormDropdownShowcase({
                     data-lenis-prevent-touch="true"
                     onWheel={(e) => e.stopPropagation()}
                     onTouchMove={(e) => e.stopPropagation()}
-                    className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-80 rounded-2xl border border-white/20 bg-[#0f0724] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
+                    className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-80 rounded-2xl border border-white/20 bg-[#0b0912] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
                   >
                     <div className="flex flex-col">
                       {options.map((opt) => {
@@ -392,7 +392,7 @@ export default function FormDropdownShowcase({
               Expands the choice into two interactive card tiles with full policy context, bullet points, and instant visual confirmation.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#120726]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b0912]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
               <label className="mb-3 block text-xs font-bold uppercase tracking-widest text-white/70">
                 Travel Insurance? (Yes / No)
               </label>
@@ -466,7 +466,7 @@ export default function FormDropdownShowcase({
               Ultra-light border, subtle hover lift, and clean minimalist flush menu with zero gradients.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#120726]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b0912]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
               <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-white/70">
                 Travel Insurance? (Yes / No)
               </label>
@@ -495,7 +495,7 @@ export default function FormDropdownShowcase({
                     data-lenis-prevent-touch="true"
                     onWheel={(e) => e.stopPropagation()}
                     onTouchMove={(e) => e.stopPropagation()}
-                    className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-72 rounded-2xl border border-white/20 bg-[#0f0724] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
+                    className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-72 rounded-2xl border border-white/20 bg-[#0b0912] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
                   >
                     <div className="flex flex-col">
                       {options.map((opt) => {
@@ -551,7 +551,7 @@ export default function FormDropdownShowcase({
               Framed with a cyan-purple neon border glow, paired with dynamic hover glow highlights.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#120726]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b0912]/60 p-6 backdrop-blur-md relative min-h-[160px] flex flex-col justify-center">
               <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-white/70">
                 Travel Insurance? (Yes / No)
               </label>
@@ -562,7 +562,7 @@ export default function FormDropdownShowcase({
                   aria-haspopup="listbox"
                   aria-expanded={open6}
                   onClick={() => setOpen6(!open6)}
-                  className="flex items-center gap-3 rounded-full border border-cyan-400/40 bg-gradient-to-r from-purple-950/70 via-indigo-950/60 to-purple-900/70 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white shadow-[0_0_20px_rgba(6,182,212,0.2)] backdrop-blur-2xl transition-all hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(6,182,212,0.35)] active:scale-[0.98]"
+                  className="flex items-center gap-3 rounded-full border border-cyan-400/40 bg-gradient-to-r from-purple-950/70 via-indigo-950/60 to-purple-900/70 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white shadow-[0_0_20px_rgba(69, 32, 184, 0.2)] backdrop-blur-2xl transition-all hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(69, 32, 184, 0.35)] active:scale-[0.98]"
                 >
                   <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
                   <span>{options.find((o) => o.value === val6)?.label}</span>
@@ -581,7 +581,7 @@ export default function FormDropdownShowcase({
                     data-lenis-prevent-touch="true"
                     onWheel={(e) => e.stopPropagation()}
                     onTouchMove={(e) => e.stopPropagation()}
-                    className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-72 rounded-2xl border border-cyan-400/30 bg-[#0f0724] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_25px_rgba(6,182,212,0.2)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
+                    className="absolute top-[calc(100%+8px)] left-0 z-[99999] w-72 rounded-2xl border border-cyan-400/30 bg-[#0b0912] py-1.5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_25px_rgba(69, 32, 184, 0.2)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
                   >
                     <div className="flex flex-col">
                       {options.map((opt) => {

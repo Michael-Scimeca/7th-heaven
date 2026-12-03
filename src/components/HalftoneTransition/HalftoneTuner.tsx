@@ -107,7 +107,7 @@ export default function HalftoneTuner() {
       <button
         type="button"
         onClick={() => setCollapsed(false)}
-        className="fixed right-4 bottom-4 rounded-full border border-white/15 bg-[#0f0717]/92 px-4 py-2 text-[12px] font-semibold text-white shadow-2xl backdrop-blur-md transition-colors duration-200 hover:bg-[#1b1121]"
+        className="fixed right-4 bottom-4 rounded-full border border-white/15 bg-[#0b0912]/92 px-4 py-2 text-[12px] font-semibold text-white shadow-2xl backdrop-blur-md transition-colors duration-200 hover:bg-[#0b0912]"
         style={{ zIndex: 2147483000, fontFamily: "var(--font-body)" }}
       >
         Halftone controls
@@ -120,7 +120,7 @@ export default function HalftoneTuner() {
       role="dialog"
       aria-label="Halftone transition controls"
       data-no-text-anim
-      className="fixed right-4 bottom-4 flex max-h-[82vh] w-[320px] flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0f0717]/92 text-white shadow-2xl backdrop-blur-md"
+      className="fixed right-4 bottom-4 flex max-h-[82vh] w-[320px] flex-col overflow-hidden rounded-xl border border-white/15 bg-[#0b0912]/92 text-white shadow-2xl backdrop-blur-md"
       style={{ zIndex: 2147483000, fontFamily: "var(--font-body)" }}
     >
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
@@ -149,7 +149,7 @@ export default function HalftoneTuner() {
       </div>
 
       <div className="flex flex-col gap-2 border-b border-white/10 px-4 py-3">
-        <span className="text-[10px] font-semibold tracking-[0.14em] text-[#ffb627] uppercase">Presets</span>
+        <span className="text-[10px] font-semibold tracking-[0.14em] text-[#5b2ee6] uppercase">Presets</span>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
@@ -166,15 +166,15 @@ export default function HalftoneTuner() {
             className="min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-3 py-1.5 text-[12px] text-white"
           >
             {current < 0 && (
-              <option value={-1} className="bg-[#0f0717]">
+              <option value={-1} className="bg-[#0b0912]">
                 Custom
               </option>
             )}
             {Array.from(new Set(HALFTONE_PRESETS.map((p) => p.group ?? "Looks"))).map((group) => (
-              <optgroup key={group} label={group === "Looks" ? "Looks" : group === "Arrival" ? "Better arrivals" : `${group} variations`} className="bg-[#0f0717]">
+              <optgroup key={group} label={group === "Looks" ? "Looks" : group === "Arrival" ? "Better arrivals" : `${group} variations`} className="bg-[#0b0912]">
                 {HALFTONE_PRESETS.map((p, i) =>
                   (p.group ?? "Looks") === group ? (
-                    <option key={p.name} value={i} className="bg-[#0f0717]">
+                    <option key={p.name} value={i} className="bg-[#0b0912]">
                       {i + 1}. {p.name} — {p.note}
                     </option>
                   ) : null,
@@ -195,7 +195,7 @@ export default function HalftoneTuner() {
           <button
             type="button"
             onClick={() => preview({ x: ORIGINS[origin].x, y: ORIGINS[origin].y })}
-            className="flex-1 rounded-full bg-[#8a1cfc] px-3 py-2 text-[12px] font-semibold tracking-wide uppercase transition-colors duration-200 hover:bg-[#9d3dfd]"
+            className="flex-1 rounded-full bg-[#5b2ee6] px-3 py-2 text-[12px] font-semibold tracking-wide uppercase transition-colors duration-200 hover:bg-[#7448f2]"
           >
             Preview
           </button>
@@ -206,7 +206,7 @@ export default function HalftoneTuner() {
             className="rounded-full border border-white/15 bg-transparent px-3 text-[12px] text-white"
           >
             {ORIGINS.map((o, i) => (
-              <option key={o.label} value={i} className="bg-[#0f0717]">
+              <option key={o.label} value={i} className="bg-[#0b0912]">
                 From {o.label.toLowerCase()}
               </option>
             ))}
@@ -220,7 +220,7 @@ export default function HalftoneTuner() {
             className="rounded-md border border-white/15 bg-transparent px-2 py-1.5 text-[12px] text-white"
           >
             {(Object.keys(HALFTONE_EASES) as HalftoneEase[]).map((k) => (
-              <option key={k} value={k} className="bg-[#0f0717]">
+              <option key={k} value={k} className="bg-[#0b0912]">
                 {HALFTONE_EASES[k].label}
               </option>
             ))}
@@ -231,17 +231,17 @@ export default function HalftoneTuner() {
       <div className="flex flex-col gap-4 overflow-y-auto px-4 py-3">
         {GROUPS.map((g) => (
           <fieldset key={g.title} className="flex flex-col gap-2.5">
-            <legend className="mb-1 text-[10px] font-semibold tracking-[0.14em] text-[#ffb627] uppercase">{g.title}</legend>
+            <legend className="mb-1 text-[10px] font-semibold tracking-[0.14em] text-[#5b2ee6] uppercase">{g.title}</legend>
             {g.title.startsWith("New page") && (
               <label className="flex flex-col gap-1 text-[11px] text-white/80">
                 Arrival curve
                 <select
                   value={settings.arrival}
                   onChange={(e) => setSettings({ arrival: e.target.value as HalftoneArrival })}
-                  className={`rounded-md border border-white/15 bg-transparent px-2 py-1.5 text-[12px] ${settings.arrival !== HALFTONE_DEFAULTS.arrival ? "text-[#ffb627]" : "text-white"}`}
+                  className={`rounded-md border border-white/15 bg-transparent px-2 py-1.5 text-[12px] ${settings.arrival !== HALFTONE_DEFAULTS.arrival ? "text-[#5b2ee6]" : "text-white"}`}
                 >
                   {ARRIVALS.map((a) => (
-                    <option key={a.value} value={a.value} className="bg-[#0f0717]">
+                    <option key={a.value} value={a.value} className="bg-[#0b0912]">
                       {a.label}
                     </option>
                   ))}
@@ -255,7 +255,7 @@ export default function HalftoneTuner() {
                 <label key={r.key} className="flex flex-col gap-1" title={r.hint}>
                   <span className="flex justify-between text-[11px]">
                     <span className="text-white/80">{r.label}</span>
-                    <span className={`font-mono tabular-nums ${changed ? "text-[#ffb627]" : "text-white/50"}`}>{fmt(v, r.step)}</span>
+                    <span className={`font-mono tabular-nums ${changed ? "text-[#5b2ee6]" : "text-white/50"}`}>{fmt(v, r.step)}</span>
                   </span>
                   <input
                     type="range"
@@ -264,7 +264,7 @@ export default function HalftoneTuner() {
                     step={r.step}
                     value={v}
                     onChange={(e) => setSettings({ [r.key]: Number(e.target.value) } as Partial<HalftoneSettings>)}
-                    className="w-full accent-[#ffb627]"
+                    className="w-full accent-[#5b2ee6]"
                   />
                 </label>
               );

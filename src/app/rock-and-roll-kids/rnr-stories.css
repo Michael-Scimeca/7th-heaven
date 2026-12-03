@@ -3,12 +3,12 @@
    and no background colors — the site's noise background shows through every section. */
 
 .rnrs {
-  --ink: #f3eef8;
-  --soft: rgba(243, 238, 248, 0.68);
-  --hair: rgba(243, 238, 248, 0.2);
-  --line: rgba(243, 238, 248, 0.55);
-  --sun: #fffbb5;
-  --gold: #e3bb3c;
+  --ink: #ffffff;
+  --soft: rgba(255, 255, 255, 0.68);
+  --hair: rgba(255, 255, 255, 0.2);
+  --line: rgba(255, 255, 255, 0.55);
+  --sun: #e7e0fd;
+  --gold: #5b2ee6;
   --display: var(--font-family-display, "Anton", var(--font-anton), sans-serif);
   --lemon: var(--font-family-lemon, "LTLemon", var(--font-ltlemon), cursive, sans-serif);
   --body: var(--font-family-sans, "Inter", var(--font-inter), sans-serif);
@@ -57,7 +57,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5, 3, 8, 0.5) 0%, rgba(5, 3, 8, 0) 22%, rgba(5, 3, 8, 0) 45%, rgba(5, 3, 8, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(11, 9, 18, 0.5) 0%, rgba(11, 9, 18, 0) 22%, rgba(11, 9, 18, 0) 45%, rgba(11, 9, 18, 0.72) 100%);
 }
 
 @keyframes rnrsHeroIn {
@@ -325,7 +325,7 @@
 .rnrs-claws {
   position: absolute;
   pointer-events: none;
-  fill: rgba(243, 238, 248, 0.05);
+  fill: rgba(255, 255, 255, 0.05);
   z-index: 0;
 }
 .rnrs-claws--intro { right: 2vw; top: 40px; width: min(520px, 46vw); }
@@ -502,7 +502,7 @@
 .rnrs-ink--top { top: 0; }
 .rnrs-ink--bottom { bottom: 0; }
 .rnrs-ink polyline { fill: none; stroke-linejoin: miter; stroke-miterlimit: 10; }
-.rnrs-ink-line { stroke: #0a0710; stroke-width: 9px; }
+.rnrs-ink-line { stroke: #0b0912; stroke-width: 9px; }
 .rnrs-ink-print { stroke: var(--sun); stroke-width: 9px; transform: translateY(5px); opacity: 0.9; }
 .rnrs-ink--bottom .rnrs-ink-print { transform: translateY(-5px); }
 
@@ -513,7 +513,7 @@
   right: 0;
   z-index: 1;
   pointer-events: none;
-  background-image: radial-gradient(circle, rgba(10, 7, 16, 0.85) 34%, transparent 36%);
+  background-image: radial-gradient(circle, rgba(11, 9, 18, 0.85) 34%, transparent 36%);
   background-size: 9px 9px;
   mix-blend-mode: multiply;
 }

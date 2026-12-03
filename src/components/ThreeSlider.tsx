@@ -235,7 +235,7 @@ async function buildAtlas(sources: string[]) {
     const x = col * CELL_WIDTH;
     const y = row * CELL_HEIGHT;
     if (ctx) {
-      ctx.fillStyle = "#0f0f13";
+      ctx.fillStyle = "#0b0912";
       ctx.fillRect(x, y, CELL_WIDTH, CELL_HEIGHT);
       if (img) {
         const scale = Math.max(CELL_WIDTH / img.naturalWidth, CELL_HEIGHT / img.naturalHeight);

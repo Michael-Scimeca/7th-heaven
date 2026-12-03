@@ -209,7 +209,7 @@ export default function MemberFactSheetDrawer({
       <div
         ref={drawerRef}
         data-lenis-prevent="true"
-        className={`custom-scrollbar fact-sheet-scrollbar mfs relative z-10 flex h-full w-full transform flex-col overflow-y-auto bg-[#0c0a14]/45 shadow-[-12px_0_36px_rgba(0,0,0,0.8),0_0_45px_rgba(168,85,247,0.15)] backdrop-blur-2xl sm:w-[480px] md:w-[520px] lg:w-[560px] ${panelClassName}`}
+        className={`custom-scrollbar fact-sheet-scrollbar mfs relative z-10 flex h-full w-full transform flex-col overflow-y-auto bg-[#0b0912]/45 shadow-[-12px_0_36px_rgba(0,0,0,0.8),0_0_45px_rgba(116, 72, 242, 0.15)] backdrop-blur-2xl sm:w-[480px] md:w-[520px] lg:w-[560px] ${panelClassName}`}
       >
         {/* Top Control Bar */}
         <div className="mfs-bar">

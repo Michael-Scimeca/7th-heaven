@@ -2,12 +2,12 @@ import { HalftoneLink } from "@/components/HalftoneTransition/HalftoneTransition
 import { TestNav } from "../_components/TestNav";
 
 const TILES = [
-  { title: "Live at Arcada", tag: "Video", tone: "from-[#850fb7] to-[#2b0f3a]", href: "/halftone-test" },
-  { title: "30 in 30 medley", tag: "Video", tone: "from-[#ffb627] to-[#a43e17]", href: "/halftone-test/contact" },
-  { title: "Summer fest", tag: "Photos", tone: "from-[#611ebd] to-[#151150]", href: "/halftone-test" },
-  { title: "Studio sessions", tag: "Audio", tone: "from-[#a43e17] to-[#4a1b6f]", href: "/halftone-test/contact" },
-  { title: "Fan wall", tag: "Photos", tone: "from-[#4a1b6f] to-[#850fb7]", href: "/halftone-test" },
-  { title: "Behind the scenes", tag: "Video", tone: "from-[#151150] to-[#611ebd]", href: "/halftone-test/contact" },
+  { title: "Live at Arcada", tag: "Video", tone: "from-[#4520b8] to-[#16121f]", href: "/halftone-test" },
+  { title: "30 in 30 medley", tag: "Video", tone: "from-[#5b2ee6] to-[#311787]", href: "/halftone-test/contact" },
+  { title: "Summer fest", tag: "Photos", tone: "from-[#4520b8] to-[#1e0f52]", href: "/halftone-test" },
+  { title: "Studio sessions", tag: "Audio", tone: "from-[#311787] to-[#1e0f52]", href: "/halftone-test/contact" },
+  { title: "Fan wall", tag: "Photos", tone: "from-[#1e0f52] to-[#4520b8]", href: "/halftone-test" },
+  { title: "Behind the scenes", tag: "Video", tone: "from-[#1e0f52] to-[#4520b8]", href: "/halftone-test/contact" },
 ];
 
 export default function HalftoneMediaPage() {

@@ -1,6 +1,6 @@
 .page {
   min-height: 100vh;
-  background: #46096a; /* the shot's deep violet */
+  background: #1e0f52; /* the shot's deep violet */
   color: #fff;
   font-family: var(--font-body);
   padding: 120px 16px 80px;
@@ -33,8 +33,8 @@
   font-size: 14px;
   padding: 10px 20px;
   border-radius: 999px;
-  background: #fffbb5;
-  color: #210e2a;
+  background: #e7e0fd;
+  color: #0b0912;
 }
 
 .grid {
@@ -74,5 +74,5 @@
   margin: 0 0 6px;
   color: rgba(255, 255, 255, 0.75);
 }
-.page .pro { color: #bbf7d0; }
-.page .con { color: #fecaca; }
+.page .pro { color: #e7e0fd; }
+.page .con { color: #ffffff; }

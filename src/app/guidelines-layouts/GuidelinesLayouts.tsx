@@ -301,7 +301,7 @@ function Option8() {
       <ol className="relative ml-6 border-l border-purple-500/30">
         {GUIDES.map((g) => (
           <li key={g.title} className="relative pb-10 pl-10 last:pb-0">
-            <div className={`${iconBox} absolute -left-6 top-0 h-12 w-12 bg-[#2a0f3d] ring-4 ring-[#1a0826]`}>
+            <div className={`${iconBox} absolute -left-6 top-0 h-12 w-12 bg-[#16121f] ring-4 ring-[#0b0912]`}>
               <g.icon className="h-6 w-6" />
             </div>
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -831,7 +831,7 @@ function Option28() {
       <Header />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {GUIDES.map((g) => (
-          <a key={g.title} href={CONTACT_HREF} className="group flex flex-col rounded-[var(--radius-box)] border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-400/50 hover:shadow-[0_24px_50px_-16px_rgba(147,51,234,0.45)]">
+          <a key={g.title} href={CONTACT_HREF} className="group flex flex-col rounded-[var(--radius-box)] border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-6 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-400/50 hover:shadow-[0_24px_50px_-16px_rgba(91, 46, 230, 0.45)]">
             <div className={`${iconBox} mb-5 h-14 w-14 transition-transform duration-300 group-hover:scale-110`}><g.icon className="h-7 w-7" /></div>
             <h5 className="mb-2 font-bold text-white">{g.title}</h5>
             <p className="text-sm text-white/60">{g.short}</p>

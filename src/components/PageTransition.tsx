@@ -125,10 +125,10 @@ export const ORIGIN_OPTIONS: OriginOption[] = [
 ];
 
 export const CURTAIN_COLORS = [
-  { label: "Obsidian", value: "#0d0e13" },
-  { label: "Crimson", value: "#1a0810" },
-  { label: "Royal Purple", value: "#120822" },
-  { label: "Midnight Navy", value: "#070e1c" },
+  { label: "Obsidian", value: "#0b0912" },
+  { label: "Crimson", value: "#0b0912" },
+  { label: "Royal Purple", value: "#0b0912" },
+  { label: "Midnight Navy", value: "#0b0912" },
 ];
 
 export interface TransitionSettings {
@@ -197,7 +197,7 @@ export const DEFAULT_SETTINGS: TransitionSettings = {
   exitEase: "power3.out",
   exitSlantRatio: 0.035,
   exitFlipSlant: true,
-  curtainColor: "#0d0e13",
+  curtainColor: "#0b0912",
   preloaderEnabled: true,
   preloaderShowParticles: true,
   preloaderDuration: 0.63,
@@ -791,13 +791,13 @@ export default function PageTransition({ children }: { children: ReactNode }) {
           height: 100vh;
           z-index: 99990;
           pointer-events: none;
-          background-color: ${s.curtainColor || "#0d0e13"};
+          background-color: ${s.curtainColor || "#0b0912"};
           will-change: clip-path;
         `;
         document.body.appendChild(curtain);
         curtainRef.current = curtain;
       } else {
-        curtain.style.backgroundColor = s.curtainColor || "#0d0e13";
+        curtain.style.backgroundColor = s.curtainColor || "#0b0912";
       }
 
       if (progress < 0.5) {
@@ -1163,7 +1163,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       height: 100vh;
       z-index: 99990;
       pointer-events: none;
-      background-color: ${s.curtainColor || "#0d0e13"};
+      background-color: ${s.curtainColor || "#0b0912"};
       will-change: clip-path;
     `;
     document.body.appendChild(curtain);
@@ -1499,7 +1499,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
                       } as React.CSSProperties)
                     : undefined
                 }
-                className="pointer-events-auto fixed right-4 bottom-6 z-[100000] flex cursor-grab active:cursor-grabbing items-center gap-2 rounded-full border border-purple-500/40 bg-black/85 px-3.5 py-2 text-xs font-semibold text-purple-300 shadow-[0_4px_24px_rgba(147,51,234,0.35)] backdrop-blur-xl transition-[color,border-color,background-color] hover:border-purple-400 hover:text-white select-none touch-none"
+                className="pointer-events-auto fixed right-4 bottom-6 z-[100000] flex cursor-grab active:cursor-grabbing items-center gap-2 rounded-full border border-purple-500/40 bg-black/85 px-3.5 py-2 text-xs font-semibold text-purple-300 shadow-[0_4px_24px_rgba(91, 46, 230, 0.35)] backdrop-blur-xl transition-[color,border-color,background-color] hover:border-purple-400 hover:text-white select-none touch-none"
                 title="Drag to move • Click to open Page Transition Controls (Shift+T) • Double-click to reset"
                 aria-label="Open Page Transition Controls"
               >
@@ -3784,7 +3784,7 @@ function PreloaderTabSection({
       <div className="flex flex-col gap-1.5 rounded-lg border border-amber-500/20 bg-black/40 p-2">
         <span className="text-[10px] text-white/60">Brand Color Fill Cycle:</span>
         <div className="flex items-center gap-1.5">
-          {["#5f3fb1", "#850FB7", "#A43E17", "#a73373", "#611EBD"].map((color, idx) => (
+          {["#4520b8", "#4520b8", "#311787", "#4520b8", "#4520b8"].map((color, idx) => (
             <div
               key={idx}
               className="flex items-center gap-1"

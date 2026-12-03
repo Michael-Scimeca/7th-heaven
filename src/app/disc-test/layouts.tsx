@@ -61,7 +61,7 @@ function TimelineDots({ items, active, onGo }: Pick<LayoutProps, "items" | "acti
           {/* line runs dot-center to dot-center (buttons are h-8 w-8, so inset by 1rem) */}
           <span className="absolute left-4 right-4 top-1/2 h-px bg-white/20" />
           <span
-            className="absolute left-4 top-1/2 h-px bg-[#5f5167] transition-[width] duration-500"
+            className="absolute left-4 top-1/2 h-px bg-[#311787] transition-[width] duration-500"
             style={{ width: `calc((100% - 2rem) * ${active / Math.max(1, items.length - 1)})` }}
           />
           {items.map((it, i) => (
@@ -76,7 +76,7 @@ function TimelineDots({ items, active, onGo }: Pick<LayoutProps, "items" | "acti
                   ? "h-3 w-3 bg-[var(--color-action)]"
                   : i < active
                     ? "h-2 w-2 bg-white"
-                    : "h-2 w-2 bg-[#5f5167] "
+                    : "h-2 w-2 bg-[#311787] "
                   }`}
               />
             </button>
@@ -179,7 +179,7 @@ function NavDisc({ item, active }: { item: DiscItem; active: boolean }) {
             }`}
           style={{ backgroundImage: `url("${item.thumb}")` }}
         />
-        <span className="pointer-events-none absolute left-1/2 top-1/2 h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#140a1c] ring-1 ring-white/25" />
+        <span className="pointer-events-none absolute left-1/2 top-1/2 h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0b0912] ring-1 ring-white/25" />
       </span>
     </span>
   );

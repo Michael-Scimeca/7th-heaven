@@ -69,7 +69,7 @@ function Stopwatch() {
       s.setTransform(dpr, 0, 0, dpr, 0, 0);
       s.translate(c, c);
       s.filter = `blur(${10 * k}px)`;
-      s.fillStyle = "#f97a2a";
+      s.fillStyle = "#5b2ee6";
       for (const [x, y, r] of [
         [-62, 40, 62],
         [-20, 78, 50],
@@ -80,7 +80,7 @@ function Stopwatch() {
         s.fill();
       }
       s.filter = `blur(${6 * k}px)`;
-      s.fillStyle = "#efd3ae";
+      s.fillStyle = "#e7e0fd";
       s.beginPath();
       s.arc(6 * k, -6 * k, 34 * k, 0, Math.PI * 2);
       s.fill();
@@ -94,10 +94,10 @@ function Stopwatch() {
 
     const base = () => {
       const g = ctx.createLinearGradient(0, 0, SIZE, SIZE);
-      g.addColorStop(0, "#f2a98a");
-      g.addColorStop(0.35, "#f2604a");
-      g.addColorStop(0.7, "#f6772e");
-      g.addColorStop(1, "#f9913a");
+      g.addColorStop(0, "#b5a0ff");
+      g.addColorStop(0.35, "#7448f2");
+      g.addColorStop(0.7, "#5b2ee6");
+      g.addColorStop(1, "#7448f2");
       return g;
     };
 
@@ -113,7 +113,7 @@ function Stopwatch() {
 
       // dial body with red glow
       ctx.save();
-      ctx.shadowColor = "rgba(240, 60, 40, 0.6)";
+      ctx.shadowColor = "rgba(91, 46, 230, 0.6)";
       ctx.shadowBlur = 22;
       ctx.beginPath();
       ctx.arc(c, c, R, 0, Math.PI * 2);

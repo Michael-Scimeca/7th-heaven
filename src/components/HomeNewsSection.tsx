@@ -58,10 +58,14 @@ const FALLBACK_NEWS: NewsItem[] = [
 export default function HomeNewsSection({
   items,
   sanityContent,
+  headingLevel = "h2",
 }: {
   items?: NewsItem[];
   sanityContent?: any;
+  /** Use "h1" when this section is the page's primary heading (e.g. /news). */
+  headingLevel?: "h1" | "h2";
 }) {
+  const Heading = headingLevel;
   const { member, isLoggedIn } = useMember();
   const isAdmin = Boolean(
     isLoggedIn &&
@@ -198,9 +202,9 @@ export default function HomeNewsSection({
         {/* Section Header */}
         <div className="mb-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="title-group title-group--section max-w-2xl text-left">
-            <h2 id="news-heading" className="text-amber-50">
+            <Heading id="news-heading" className="text-amber-50">
               {sanityContent?.newsTitle || "Latest Band News"}
-            </h2>
+            </Heading>
             <p className="text-secondary max-w-[65ch]">
               {sanityContent?.newsSubtitle ||
                 "Stay updated with official announcements, tour updates, new music releases, and exclusive band stories."}
@@ -239,7 +243,7 @@ export default function HomeNewsSection({
                   </p>
                   <Link
                     href={href}
-                    className="a-btn self-start text-xs font-semibold"
+                    className="a-btn self-start text-small font-semibold"
                   >
                     Read
                   </Link>
@@ -392,7 +396,7 @@ export default function HomeNewsSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="transition-colors cursor-pointer bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 shadow-[0_0_20px_rgba(217,70,239,0.4)] hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
+                    className="transition-colors cursor-pointer bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 shadow-[0_0_20px_rgba(116, 72, 242, 0.4)] hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
                   >
                     {submitting ? "Publishing..." : "+ PUBLISH NEWS TO SANITY"}
                   </button>

@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   padding: 120px 16px 80px;
-  background: #05030a;
+  background: #0b0912;
   color: #fff;
 }
 
@@ -61,12 +61,12 @@
 }
 
 .primary {
-  background: var(--color-action, #f5b942);
-  color: #05030a;
+  background: var(--color-action, #7448f2);
+  color: #0b0912;
 }
 
 .primary:hover {
-  background: var(--color-action-hover, #ffd27a);
+  background: var(--color-action-hover, #b5a0ff);
 }
 
 .secondary {

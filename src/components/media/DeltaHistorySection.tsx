@@ -102,7 +102,7 @@ export default function DeltaHistorySection({
         const rect = sectionEl.getBoundingClientRect();
         const viewportH = window.innerHeight;
         const isActive =
-          rect.top <= viewportH * 0.5 && rect.bottom >= viewportH * 0.42;
+          rect.top <= viewportH * 0.5 && rect.bottom >= 0;
         lastEmittedRef.current = {
           isActive,
           activeIdx: clampedNext,
@@ -133,7 +133,7 @@ export default function DeltaHistorySection({
 
     const rect = sectionEl.getBoundingClientRect();
     const viewportH = window.innerHeight;
-    const isActive = rect.top <= viewportH * 0.5 && rect.bottom >= viewportH * 0.42;
+    const isActive = rect.top <= viewportH * 0.5 && rect.bottom >= 0;
 
     if (
       lastEmittedRef.current.isActive !== isActive ||
@@ -163,14 +163,12 @@ export default function DeltaHistorySection({
 
       const rect = sectionEl.getBoundingClientRect();
       const viewportH = window.innerHeight;
-      const isTopPinned = rect.top <= 120 && rect.bottom >= viewportH * 0.5;
-      document.body.dataset.storiaPinned = isTopPinned ? "true" : "false";
 
       const cb = backdropCallbackRef.current;
       if (!cb) return;
 
       const isActive =
-        rect.top <= viewportH * 0.5 && rect.bottom >= viewportH * 0.42;
+        rect.top <= viewportH * 0.5 && rect.bottom >= 0;
       const { activeIdx: idx, prevIdx } = eraIdxPairRef.current;
 
       if (
@@ -203,7 +201,6 @@ export default function DeltaHistorySection({
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
-      delete document.body.dataset.storiaPinned;
       backdropCallbackRef.current?.({
         isActive: false,
         activeIdx: 0,
@@ -238,10 +235,10 @@ export default function DeltaHistorySection({
       ref={sectionRef}
       id="delta-history"
       aria-labelledby="delta-history-heading"
-      className="delta-history-section relative flex w-full flex-col overflow-x-clip select-none"
+      className="delta-history-section relative flex h-dvh max-h-dvh w-full flex-col overflow-hidden select-none"
     >
-      {/* ── SCROLL-DRIVEN 42-YEAR LEFT MERIDIAN TIMELINE & MEDIA MOSAIC ── */}
-      <div data-no-text-anim className="relative z-10 w-full">
+      {/* ── 42-YEAR LEFT MERIDIAN TIMELINE & MEDIA MOSAIC ── */}
+      <div data-no-text-anim className="relative z-10 h-full w-full overflow-hidden">
         <StoriaLeftMeridianLayout {...stageProps} />
       </div>
     </section>

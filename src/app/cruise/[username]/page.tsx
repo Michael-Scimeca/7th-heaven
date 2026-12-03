@@ -80,7 +80,7 @@ const DEFAULT_CARIBBEAN_ITINERARY: ItineraryDay[] = [
     dayLabel: "Day 1 · Sun Jan 10",
     location: "Port Canaveral, Florida (Orlando)",
     theme: "Welcome Aboard & Sail Away",
-    colorTheme: "#06b6d4",
+    colorTheme: "#4520b8",
     events: [
       {
         id: "e1-1",
@@ -107,7 +107,7 @@ const DEFAULT_CARIBBEAN_ITINERARY: ItineraryDay[] = [
     dayLabel: "Day 2 · Mon Jan 11",
     location: "Day At Sea",
     theme: "Rock the Ocean",
-    colorTheme: "#3b82f6",
+    colorTheme: "#7448f2",
     events: [
       {
         id: "e2-1",
@@ -134,7 +134,7 @@ const DEFAULT_CARIBBEAN_ITINERARY: ItineraryDay[] = [
     dayLabel: "Day 3 · Tue Jan 12",
     location: "Celebrity Reflection / CocoCay",
     theme: "Island Party",
-    colorTheme: "#10b981",
+    colorTheme: "#4520b8",
     events: [
       {
         id: "e3-1",
@@ -161,7 +161,7 @@ const DEFAULT_CARIBBEAN_ITINERARY: ItineraryDay[] = [
     dayLabel: "Day 4 · Wed Jan 13",
     location: "Charlotte Amalie, St. Thomas",
     theme: "Tropical Excursions",
-    colorTheme: "#f59e0b",
+    colorTheme: "#5b2ee6",
     events: [
       {
         id: "e4-1",
@@ -188,7 +188,7 @@ const DEFAULT_CARIBBEAN_ITINERARY: ItineraryDay[] = [
     dayLabel: "Day 5 · Thu Jan 14",
     location: "Philipsburg, St. Maarten",
     theme: "Island Vibes & Acoustic Sunset",
-    colorTheme: "#9333ea",
+    colorTheme: "#5b2ee6",
     events: [
       {
         id: "e5-1",
@@ -215,7 +215,7 @@ const DEFAULT_CARIBBEAN_ITINERARY: ItineraryDay[] = [
     dayLabel: "Day 6 · Fri Jan 15",
     location: "Day At Sea",
     theme: "Caribbean Cruising",
-    colorTheme: "#ec4899",
+    colorTheme: "#7448f2",
     events: [
       {
         id: "e6-1",
@@ -242,7 +242,7 @@ const DEFAULT_CARIBBEAN_ITINERARY: ItineraryDay[] = [
     dayLabel: "Day 7 · Sat Jan 16",
     location: "Day At Sea",
     theme: "Grand Finale Celebration",
-    colorTheme: "#8b5cf6",
+    colorTheme: "#7448f2",
     events: [
       {
         id: "e7-1",
@@ -269,7 +269,7 @@ const DEFAULT_CARIBBEAN_ITINERARY: ItineraryDay[] = [
     dayLabel: "Day 8 · Sun Jan 17",
     location: "Port Canaveral, Florida (Orlando)",
     theme: "Disembarkation & Farewell",
-    colorTheme: "#64748b",
+    colorTheme: "#4520b8",
     events: [
       {
         id: "e8-1",

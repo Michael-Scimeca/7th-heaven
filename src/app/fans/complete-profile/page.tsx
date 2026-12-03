@@ -144,7 +144,7 @@ export default function CompleteProfilePage() {
         {/* Card */}
         <div className="animate-[fadeIn_0.3s_ease] overflow-hidden border border-white/10 bg-[var(--color-bg-surface)]">
           {/* Accent bar */}
-          <div className="h-1 bg-gradient-to-r from-[var(--color-accent)] via-[#c026d3] to-[var(--color-accent)]" />
+          <div className="h-1 bg-gradient-to-r from-[var(--color-accent)] via-[#5b2ee6] to-[var(--color-accent)]" />
 
           <div className="p-8">
             {/* Header */}

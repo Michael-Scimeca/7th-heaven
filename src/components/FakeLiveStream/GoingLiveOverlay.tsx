@@ -57,7 +57,7 @@ export function GoingLiveOverlay({
             />
           ))}
           <div
-            className="absolute inset-0 flex items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(255,10,61,0.3)_0%,transparent_70%)]"
+            className="absolute inset-0 flex items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(91, 46, 230, 0.3)_0%,transparent_70%)]"
           >
             <span className="text-4xl">{crew.badge}</span>
           </div>
@@ -95,7 +95,7 @@ export function GoingLiveOverlay({
         )}
         {phase === "live" && (
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-2 text-lg font-black tracking-widest text-white shadow-[0_0_30px_rgba(220,38,38,0.5)]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-2 text-lg font-black tracking-widest text-white shadow-[0_0_30px_rgba(91, 46, 230, 0.5)]">
               <span className="h-2 w-2 rounded-full bg-white animate-[blink-dot_0.8s_ease-in-out_infinite]" />
               YOU&apos;RE LIVE
             </div>

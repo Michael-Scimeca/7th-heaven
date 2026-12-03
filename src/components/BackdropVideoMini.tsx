@@ -80,14 +80,14 @@ export default function BackdropVideoMini() {
         aria-valuemax={100}
         className="h-1 w-full bg-white/20"
       >
-        <div ref={barRef} className="h-full w-full origin-left bg-[#f5b942]" style={{ transform: "scaleX(0)" }} />
+        <div ref={barRef} className="h-full w-full origin-left bg-[#7448f2]" style={{ transform: "scaleX(0)" }} />
       </div>
       <div className="flex items-center justify-between px-2 py-1">
         <p className="m-0 text-[11px] leading-4 text-white tabular-nums">{time}</p>
         <button
           type="button"
           onClick={() => setPickerOpen(true)}
-          className="cursor-pointer rounded border border-white/30 bg-transparent px-1.5 text-[11px] leading-4 text-white hover:border-[#f5b942] hover:text-[#fffbb5]"
+          className="cursor-pointer rounded border border-white/30 bg-transparent px-1.5 text-[11px] leading-4 text-white hover:border-[#7448f2] hover:text-[#e7e0fd]"
         >
           Change
         </button>

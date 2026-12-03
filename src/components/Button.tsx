@@ -21,17 +21,17 @@ export interface ButtonProps
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-action text-black font-bold hover:bg-action-hover active:scale-[0.98] shadow-[0_0_20px_var(--color-action-ring)] border border-transparent",
+    "bg-action text-black font-bold hover:bg-action-hover active:scale-[0.98] shadow-[0_0_20px_var(--color-action-ring)] border border-transparent text-small",
   secondary:
-    "seventh--btn !border-none !p-0 font-semibold active:scale-[0.98]",
+    "seventh--btn !border-none !p-0 font-semibold active:scale-[0.98] text-small",
   tertiary:
-    "text-action hover:text-action-hover underline-offset-4 hover:underline font-semibold bg-transparent border-transparent px-0 py-1 min-h-0",
+    "text-action hover:text-action-hover underline-offset-4 hover:underline font-semibold bg-transparent border-transparent px-0 py-1 min-h-0 text-small",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "text-xs px-3 py-1.5 min-h-[36px] rounded-full",
-  md: "text-sm px-5 py-2.5 min-h-[44px] rounded-full",
-  lg: "text-base px-7 py-3.5 min-h-[48px] rounded-full",
+  sm: "text-small px-4 py-2 min-h-[38px] rounded-none",
+  md: "text-small px-5 py-2.5 min-h-[44px] rounded-none",
+  lg: "text-small px-7 py-3.5 min-h-[48px] rounded-none",
 };
 
 export const Button = React.forwardRef<

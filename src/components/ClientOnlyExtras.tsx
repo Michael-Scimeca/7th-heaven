@@ -27,7 +27,7 @@ export default function ClientOnlyExtras() {
   const [LiveCursors, setLiveCursors] = useState<ComponentType | null>(null);
   const [AtmosphereTuner, setAtmosphereTuner] = useState<ComponentType | null>(null);
   const [ScrollbarTuner, setScrollbarTuner] = useState<ComponentType | null>(null);
-  const [BackdropTuner, setBackdropTuner] = useState<ComponentType | null>(null);
+  const [FilmOverlayTuner, setFilmOverlayTuner] = useState<ComponentType | null>(null);
 
   useEffect(() => {
     let loaded = false;
@@ -79,8 +79,8 @@ export default function ClientOnlyExtras() {
         .then((m) => setScrollbarTuner(() => m.default))
         .catch(() => {});
 
-      import("@/components/BackdropVideoTuner")
-        .then((m) => setBackdropTuner(() => m.default))
+      import("@/components/background/FilmOverlayTuner")
+        .then((m) => setFilmOverlayTuner(() => m.default))
         .catch(() => {});
 
       // Defer internal annotation overlay to browser idle time
@@ -148,7 +148,7 @@ export default function ClientOnlyExtras() {
       {LiveCursors && onChatPage && <LiveCursors />}
       {AtmosphereTuner && <AtmosphereTuner />}
       {ScrollbarTuner && <ScrollbarTuner />}
-      {BackdropTuner && <BackdropTuner />}
+      {FilmOverlayTuner && <FilmOverlayTuner />}
     </>
   );
 }

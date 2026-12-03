@@ -139,9 +139,9 @@ export function PlannerActiveBookingHero({
             type="button"
             onClick={handleEditSave}
             icon={false}
-            background="linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(4, 120, 87, 0.5))"
-            glowStart="rgba(16, 185, 129, 0.6)"
-            glowEnd="rgba(5, 150, 105, 0.5)"
+            background="linear-gradient(135deg, rgba(69, 32, 184, 0.25), rgba(30, 15, 82, 0.5))"
+            glowStart="rgba(69, 32, 184, 0.6)"
+            glowEnd="rgba(49, 23, 135, 0.5)"
             className={`${buttonClassName} text-emerald-200`}
           >
             Save Changes
@@ -230,9 +230,9 @@ export function PlannerActiveBookingHero({
             setShowCancelConfirm(true);
           }}
           icon={false}
-          background="linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(159, 18, 57, 0.4))"
-          glowStart="rgba(244, 63, 94, 0.5)"
-          glowEnd="rgba(225, 29, 72, 0.4)"
+          background="linear-gradient(135deg, rgba(116, 72, 242, 0.2), rgba(49, 23, 135, 0.4))"
+          glowStart="rgba(116, 72, 242, 0.5)"
+          glowEnd="rgba(91, 46, 230, 0.4)"
           className={`${buttonClassName} text-rose-200`}
         >
           Cancel Request
@@ -576,9 +576,9 @@ export function PlannerActiveBookingHero({
           type="button"
           onClick={handleEditSave}
           icon={false}
-          background="linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(4, 120, 87, 0.5))"
-          glowStart="rgba(16, 185, 129, 0.6)"
-          glowEnd="rgba(5, 150, 105, 0.5)"
+          background="linear-gradient(135deg, rgba(69, 32, 184, 0.25), rgba(30, 15, 82, 0.5))"
+          glowStart="rgba(69, 32, 184, 0.6)"
+          glowEnd="rgba(49, 23, 135, 0.5)"
           className="px-6 py-2.5 cursor-pointer text-emerald-200"
         >
           Save Changes

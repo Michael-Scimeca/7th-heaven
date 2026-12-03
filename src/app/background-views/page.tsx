@@ -15,7 +15,7 @@ import { Sparkles, Check, ArrowRight, ShieldCheck, Eye, Layers } from "lucide-re
 import TransitionLink from "@/components/TransitionLink";
 
 export default function BackgroundViewsPage() {
-  const [activeView, setActiveView] = useState("arena-concert");
+  const [activeView, setActiveView] = useState("neuroform-purple");
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,

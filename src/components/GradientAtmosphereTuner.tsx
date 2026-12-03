@@ -42,18 +42,18 @@ export const ATMOSPHERE_PRESETS: Record<
   }
 > = {
   elva: {
-    name: "Elva Labs (#131313 Dark)",
-    description: "Deep #131313 carbon canvas with cyan (#0989d8) and purple (#850dee) chromatic dispersion.",
+    name: "Elva Labs (#000000 Dark)",
+    description: "Deep #000000 carbon canvas with cyan (#4520b8) and purple (#5b2ee6) chromatic dispersion.",
     tag: "Elva Labs AI",
     settings: {
       presetId: "elva",
-      bgColor: "#131313",
-      ambientGrad1: "radial-gradient(ellipse at 50% 25%, rgba(9, 137, 216, 0.22) 0%, rgba(133, 13, 238, 0.18) 40%, rgba(19, 19, 19, 0) 70%)",
-      ambientGrad2: "radial-gradient(circle at 18% 70%, rgba(133, 13, 238, 0.20) 0%, rgba(19, 19, 19, 0) 50%)",
-      ambientGrad3: "radial-gradient(circle at 82% 60%, rgba(9, 137, 216, 0.15) 0%, rgba(19, 19, 19, 0) 50%)",
-      bodyGrad1: "rgba(9, 137, 216, 0.16)",
-      bodyGrad2: "rgba(133, 13, 238, 0.18)",
-      bodyGrad3: "rgba(19, 19, 19, 0.40)",
+      bgColor: "#000000",
+      ambientGrad1: "radial-gradient(ellipse at 50% 25%, rgba(69, 32, 184, 0.22) 0%, rgba(91, 46, 230, 0.18) 40%, rgba(0, 0, 0, 0) 70%)",
+      ambientGrad2: "radial-gradient(circle at 18% 70%, rgba(91, 46, 230, 0.20) 0%, rgba(0, 0, 0, 0) 50%)",
+      ambientGrad3: "radial-gradient(circle at 82% 60%, rgba(69, 32, 184, 0.15) 0%, rgba(0, 0, 0, 0) 50%)",
+      bodyGrad1: "rgba(69, 32, 184, 0.16)",
+      bodyGrad2: "rgba(91, 46, 230, 0.18)",
+      bodyGrad3: "rgba(0, 0, 0, 0.40)",
       blendMode: "screen",
       ambientOpacity: 0.85,
       grainOpacity: 0.075,
@@ -65,13 +65,13 @@ export const ATMOSPHERE_PRESETS: Record<
     tag: "Recommended Dark",
     settings: {
       presetId: "noir",
-      bgColor: "#07040b",
-      ambientGrad1: "rgba(55, 12, 80, 0.22)",
-      ambientGrad2: "rgba(40, 10, 70, 0.18)",
-      ambientGrad3: "rgba(70, 22, 10, 0.08)",
-      bodyGrad1: "rgba(45, 10, 65, 0.18)",
-      bodyGrad2: "rgba(35, 8, 55, 0.14)",
-      bodyGrad3: "rgba(60, 18, 10, 0.06)",
+      bgColor: "#0b0912",
+      ambientGrad1: "rgba(22, 18, 31, 0.22)",
+      ambientGrad2: "rgba(22, 18, 31, 0.18)",
+      ambientGrad3: "rgba(22, 18, 31, 0.08)",
+      bodyGrad1: "rgba(22, 18, 31, 0.18)",
+      bodyGrad2: "rgba(22, 18, 31, 0.14)",
+      bodyGrad3: "rgba(22, 18, 31, 0.06)",
       blendMode: "screen",
       ambientOpacity: 0.60,
       grainOpacity: 0.055,
@@ -83,13 +83,13 @@ export const ATMOSPHERE_PRESETS: Record<
     tag: "Stage Lights",
     settings: {
       presetId: "twilight",
-      bgColor: "#0c0614",
-      ambientGrad1: "rgba(85, 18, 125, 0.28)",
-      ambientGrad2: "rgba(60, 14, 105, 0.22)",
-      ambientGrad3: "rgba(110, 35, 18, 0.12)",
-      bodyGrad1: "rgba(70, 15, 100, 0.22)",
-      bodyGrad2: "rgba(50, 12, 85, 0.18)",
-      bodyGrad3: "rgba(90, 28, 14, 0.09)",
+      bgColor: "#0b0912",
+      ambientGrad1: "rgba(49, 23, 135, 0.28)",
+      ambientGrad2: "rgba(30, 15, 82, 0.22)",
+      ambientGrad3: "rgba(30, 15, 82, 0.12)",
+      bodyGrad1: "rgba(30, 15, 82, 0.22)",
+      bodyGrad2: "rgba(30, 15, 82, 0.18)",
+      bodyGrad3: "rgba(30, 15, 82, 0.09)",
       blendMode: "screen",
       ambientOpacity: 0.75,
       grainOpacity: 0.06,
@@ -101,13 +101,13 @@ export const ATMOSPHERE_PRESETS: Record<
     tag: "High Contrast",
     settings: {
       presetId: "cyber",
-      bgColor: "#040508",
-      ambientGrad1: "rgba(0, 180, 210, 0.18)",
-      ambientGrad2: "rgba(18, 32, 70, 0.22)",
-      ambientGrad3: "rgba(220, 0, 75, 0.10)",
-      bodyGrad1: "rgba(0, 140, 180, 0.14)",
-      bodyGrad2: "rgba(14, 25, 55, 0.18)",
-      bodyGrad3: "rgba(180, 0, 60, 0.08)",
+      bgColor: "#0b0912",
+      ambientGrad1: "rgba(69, 32, 184, 0.18)",
+      ambientGrad2: "rgba(22, 18, 31, 0.22)",
+      ambientGrad3: "rgba(69, 32, 184, 0.10)",
+      bodyGrad1: "rgba(49, 23, 135, 0.14)",
+      bodyGrad2: "rgba(22, 18, 31, 0.18)",
+      bodyGrad3: "rgba(49, 23, 135, 0.08)",
       blendMode: "screen",
       ambientOpacity: 0.65,
       grainOpacity: 0.05,
@@ -119,13 +119,13 @@ export const ATMOSPHERE_PRESETS: Record<
     tag: "Warm Vintage",
     settings: {
       presetId: "ember",
-      bgColor: "#0a0706",
-      ambientGrad1: "rgba(120, 42, 12, 0.22)",
-      ambientGrad2: "rgba(85, 55, 14, 0.18)",
-      ambientGrad3: "rgba(45, 15, 55, 0.10)",
-      bodyGrad1: "rgba(95, 34, 10, 0.18)",
-      bodyGrad2: "rgba(70, 44, 12, 0.14)",
-      bodyGrad3: "rgba(35, 12, 45, 0.08)",
+      bgColor: "#0b0912",
+      ambientGrad1: "rgba(30, 15, 82, 0.22)",
+      ambientGrad2: "rgba(30, 15, 82, 0.18)",
+      ambientGrad3: "rgba(22, 18, 31, 0.10)",
+      bodyGrad1: "rgba(30, 15, 82, 0.18)",
+      bodyGrad2: "rgba(22, 18, 31, 0.14)",
+      bodyGrad3: "rgba(22, 18, 31, 0.08)",
       blendMode: "screen",
       ambientOpacity: 0.65,
       grainOpacity: 0.06,
@@ -137,12 +137,12 @@ export const ATMOSPHERE_PRESETS: Record<
     tag: "Ultra Dark",
     settings: {
       presetId: "abyss",
-      bgColor: "#020104",
-      ambientGrad1: "rgba(25, 6, 38, 0.10)",
-      ambientGrad2: "rgba(18, 5, 30, 0.08)",
+      bgColor: "#0b0912",
+      ambientGrad1: "rgba(11, 9, 18, 0.10)",
+      ambientGrad2: "rgba(11, 9, 18, 0.08)",
       ambientGrad3: "rgba(0, 0, 0, 0)",
-      bodyGrad1: "rgba(20, 5, 30, 0.08)",
-      bodyGrad2: "rgba(15, 4, 25, 0.06)",
+      bodyGrad1: "rgba(11, 9, 18, 0.08)",
+      bodyGrad2: "rgba(11, 9, 18, 0.06)",
       bodyGrad3: "rgba(0, 0, 0, 0)",
       blendMode: "normal",
       ambientOpacity: 0.35,
@@ -252,7 +252,7 @@ export default function GradientAtmosphereTuner() {
           className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/20 bg-black/85 hover:bg-black backdrop-blur-md shadow-2xl text-xs font-semibold text-zinc-200 hover:text-white transition-all transform active:scale-95 group"
         >
           <div
-            className="w-3.5 h-3.5 rounded-full border border-white/20 transition-transform group-hover:scale-110 bg-[var(--swatch-bg)] shadow-[0_0_8px_rgba(133,15,183,0.6)]"
+            className="w-3.5 h-3.5 rounded-full border border-white/20 transition-transform group-hover:scale-110 bg-[var(--swatch-bg)] shadow-[0_0_8px_rgba(69, 32, 184, 0.6)]"
             style={{ "--swatch-bg": settings.bgColor } as React.CSSProperties}
           />
           <span>Dark Atmosphere</span>
@@ -267,7 +267,7 @@ export default function GradientAtmosphereTuner() {
           <div
             role="dialog"
             aria-label="Atmosphere & Gradient Tuner"
-            className="w-full max-w-lg rounded-[var(--radius-box)] bg-[#0d0a14] border border-white/15 p-6 shadow-2xl flex flex-col gap-5 text-white max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg rounded-[var(--radius-box)] bg-[#0b0912] border border-white/15 p-6 shadow-2xl flex flex-col gap-5 text-white max-h-[90vh] overflow-y-auto"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 pb-4">

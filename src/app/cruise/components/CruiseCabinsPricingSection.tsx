@@ -115,7 +115,7 @@ function RoomModalFooterButtons({
       <button
         type="submit"
         disabled={isSaving}
-        className="flex cursor-pointer items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 shadow-[0_0_20px_rgba(217,70,239,0.4)] transition-[background-color,box-shadow] hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
+        className="flex cursor-pointer items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 shadow-[0_0_20px_rgba(116, 72, 242, 0.4)] transition-[background-color,box-shadow] hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
       >
         {isSaving ? (
           <>
@@ -1162,7 +1162,7 @@ function CruiseCabinsPricingSectionComponent({
                           { value: "2XL", label: "2X-Large (2XL)" },
                           { value: "3XL", label: "3X-Large (3XL)" },
                         ]}
-                        chevronColor="#f43f5e"
+                        chevronColor="#7448f2"
                       />
                     </div>
                   </div>
@@ -1258,7 +1258,7 @@ function CruiseCabinsPricingSectionComponent({
                               { value: "2XL", label: "2X-Large (2XL)" },
                               { value: "3XL", label: "3X-Large (3XL)" },
                             ]}
-                            chevronColor="#f43f5e"
+                            chevronColor="#7448f2"
                           />
                         </div>
                       </div>
@@ -1580,7 +1580,7 @@ function CruiseCabinsPricingSectionComponent({
           <div className="fixed inset-0 z-[9999] flex animate-[fade-in_0.2s_ease-out] items-center justify-center bg-black/80 p-4 backdrop-blur-md">
             <div
               data-lenis-prevent
-              className="custom-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-purple-500/30 bg-[#12071f] p-6 text-left sm:p-8"
+              className="custom-scrollbar relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-purple-500/30 bg-[#0b0912] p-6 text-left sm:p-8"
             >
               <button
                 type="button"

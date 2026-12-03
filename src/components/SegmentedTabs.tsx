@@ -72,14 +72,14 @@ export const SEGMENTED_TABS_VARIANTS: Record<
   },
   neon: {
     container:
-      "bg-black/40 border border-purple-500/40 shadow-[0_0_24px_rgba(168,85,247,0.25)]",
-    pill: "top-1 bottom-1 border border-fuchsia-400 bg-fuchsia-500/15 shadow-[0_0_16px_rgba(232,121,249,0.6)]",
+      "bg-black/40 border border-purple-500/40 shadow-[0_0_24px_rgba(116, 72, 242, 0.25)]",
+    pill: "top-1 bottom-1 border border-fuchsia-400 bg-fuchsia-500/15 shadow-[0_0_16px_rgba(181, 160, 255, 0.6)]",
     active: "text-fuchsia-100 font-semibold",
     idle: "text-white/50 hover:text-fuchsia-200",
   },
   underline: {
     container: "bg-transparent border-b border-white/10 !rounded-none",
-    pill: "bottom-0 h-[3px] !rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-400 shadow-[0_0_12px_rgba(192,132,252,0.8)]",
+    pill: "bottom-0 h-[3px] !rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-400 shadow-[0_0_12px_rgba(181, 160, 255, 0.8)]",
     active: "text-white font-semibold",
     idle: "text-white/50 hover:text-white",
   },
@@ -110,7 +110,7 @@ export const SEGMENTED_TABS_VARIANTS: Record<
   isolation: {
     container:
       "bg-[rgba(0,0,0,0.16)] shadow-[inset_0_0_10px_rgba(0,0,0,0.2)]",
-    pill: "top-1 bottom-1 bg-lime-300 shadow-[0_0_20px_rgba(190,242,100,0.45)]",
+    pill: "top-1 bottom-1 bg-lime-300 shadow-[0_0_20px_rgba(116, 72, 242, 0.45)]",
     active: "text-black font-bold",
     idle: "text-white/55 hover:text-white",
   },
@@ -133,14 +133,14 @@ export const SEGMENTED_TABS_VARIANTS: Record<
   spotlight: {
     container:
       "bg-black/40 shadow-[inset_0_0_10px_rgba(0,0,0,0.3)]",
-    pill: "top-1 bottom-1 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.45),rgba(192,132,252,0.55)_40%,rgba(88,28,135,0.7)_100%)] shadow-[0_0_28px_rgba(192,132,252,0.55)]",
+    pill: "top-1 bottom-1 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.45),rgba(181, 160, 255, 0.55)_40%,rgba(49, 23, 135, 0.7)_100%)] shadow-[0_0_28px_rgba(181, 160, 255, 0.55)]",
     active: "text-white font-semibold",
     idle: "text-white/55 hover:text-white",
   },
   /** Gestalt figure-ground: the pill floats above the bar using depth (shadow + lift). */
   elevated: {
     container: "bg-black/50 border border-white/5",
-    pill: "top-1 bottom-1 bg-purple-950 border border-purple-400/30 shadow-[0_10px_24px_-6px_rgba(0,0,0,0.8),0_0_0_1px_rgba(168,85,247,0.15)]",
+    pill: "top-1 bottom-1 bg-purple-950 border border-purple-400/30 shadow-[0_10px_24px_-6px_rgba(0,0,0,0.8),0_0_0_1px_rgba(116, 72, 242, 0.15)]",
     active: "text-purple-100 font-semibold",
     idle: "text-white/55 hover:text-white",
   },
@@ -163,7 +163,7 @@ export const SEGMENTED_TABS_VARIANTS: Record<
   aurora: {
     container:
       "bg-[rgba(0,0,0,0.16)] shadow-[inset_0_0_10px_rgba(0,0,0,0.2)]",
-    pill: "top-1 bottom-1 segmented-aurora shadow-[0_0_20px_rgba(236,72,153,0.35)]",
+    pill: "top-1 bottom-1 segmented-aurora shadow-[0_0_20px_rgba(116, 72, 242, 0.35)]",
     active: "text-white font-semibold",
     idle: "text-white/60 hover:text-white",
   },

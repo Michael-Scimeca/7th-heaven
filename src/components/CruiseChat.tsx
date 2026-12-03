@@ -134,12 +134,12 @@ const getAvatarGradient = (name: string) => {
 
 function getUserBubbleBg(senderName: string, opacity: number = 0.12) {
   const palette = [
-    `rgba(168, 85, 247, ${opacity})`, // Translucent Violet
-    `rgba(14, 165, 233, ${opacity})`, // Translucent Sky
-    `rgba(236, 72, 153, ${opacity})`, // Translucent Pink
-    `rgba(16, 185, 129, ${opacity})`, // Translucent Emerald
-    `rgba(245, 158, 11, ${opacity})`, // Translucent Amber
-    `rgba(99, 102, 241, ${opacity})`, // Translucent Indigo
+    `rgba(116, 72, 242, ${opacity})`, // Translucent Violet
+    `rgba(91, 46, 230, ${opacity})`, // Translucent Sky
+    `rgba(116, 72, 242, ${opacity})`, // Translucent Pink
+    `rgba(69, 32, 184, ${opacity})`, // Translucent Emerald
+    `rgba(91, 46, 230, ${opacity})`, // Translucent Amber
+    `rgba(116, 72, 242, ${opacity})`, // Translucent Indigo
   ];
   let hash = 0;
   const str = senderName || "user";
@@ -654,7 +654,7 @@ export default function CruiseChat({
 
   if (isLoading) {
     return (
-      <div className="flex h-[calc(100vh-12rem)] h-[calc(100dvh-12rem)] min-h-[500px] flex-col items-center justify-center border border-white/10 bg-[var(--color-bg-glass,rgba(18,18,24,0.45))]">
+      <div className="flex h-[calc(100vh-12rem)] h-[calc(100dvh-12rem)] min-h-[500px] flex-col items-center justify-center border border-white/10 bg-[var(--color-bg-glass,rgba(11, 9, 18, 0.45))]">
         <div className="h-6 w-6 animate-spin border-2 border-white/10 border-t-cyan-400" />
         <p className="mt-3">Loading chat...</p>
       </div>
@@ -737,8 +737,8 @@ export default function CruiseChat({
 
       {!isSignedIn ? (
         /* ── GUEST LOCKED CHAT PANEL ── */
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-[#07040d]/90 p-6 text-center">
-          <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-full border border-purple-500/40 bg-gradient-to-tr from-purple-600/30 to-pink-600/30 shadow-[0_0_30px_rgba(168,85,247,0.3)]">
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-[#0b0912]/90 p-6 text-center">
+          <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-full border border-purple-500/40 bg-gradient-to-tr from-purple-600/30 to-pink-600/30 shadow-[0_0_30px_rgba(116, 72, 242, 0.3)]">
             <MessageSquare className="h-8 w-8" />
           </div>
 
@@ -909,19 +909,19 @@ export default function CruiseChat({
                             paddingLeft: "var(--chat-bubble-padding-x, 12px)",
                             paddingRight: "var(--chat-bubble-padding-x, 12px)",
                             borderColor: isSelf
-                              ? "var(--chat-bubble-self-border, rgba(192, 132, 252, 0.35))"
+                              ? "var(--chat-bubble-self-border, rgba(181, 160, 255, 0.35))"
                               : hasAdminTag
-                                ? "var(--chat-bubble-admin-border, rgba(251, 191, 36, 0.4))"
+                                ? "var(--chat-bubble-admin-border, rgba(91, 46, 230, 0.4))"
                                 : "var(--chat-bubble-member-border, rgba(255, 255, 255, 0.12))",
                             backgroundColor: isSelf
-                              ? "var(--chat-bubble-self-bg, rgba(147, 51, 234, 0.22))"
+                              ? "var(--chat-bubble-self-bg, rgba(91, 46, 230, 0.22))"
                               : hasAdminTag
-                                ? "var(--chat-bubble-admin-bg, rgba(245, 158, 11, 0.18))"
+                                ? "var(--chat-bubble-admin-bg, rgba(91, 46, 230, 0.18))"
                                 : `var(--chat-bubble-override-bg, ${getUserBubbleBg(msg.sender_name, 0.12)})`,
                             color: isSelf
-                              ? "rgba(243, 232, 255, 0.98)"
+                              ? "rgba(255, 255, 255, 0.98)"
                               : hasAdminTag
-                                ? "rgba(254, 243, 199, 0.98)"
+                                ? "rgba(255, 255, 255, 0.98)"
                                 : "rgba(255, 255, 255, 0.95)",
                             fontSize: "var(--chat-bubble-font-size, 11px)",
                             backdropFilter: "blur(8px)",
@@ -980,7 +980,7 @@ export default function CruiseChat({
 
           <div className="relative shrink-0">
             {showTagMenu && (
-              <div className="absolute right-0 bottom-full left-0 z-30 mb-2 animate-[slideUp_0.15s_ease-out] border border-purple-500/40 bg-[#0f0e1d] p-2">
+              <div className="absolute right-0 bottom-full left-0 z-30 mb-2 animate-[slideUp_0.15s_ease-out] border border-purple-500/40 bg-[#0b0912] p-2">
                 <div className="text-purple-400 px-2 flex items-center justify-between py-1">
                   <span>Tag Admin / Crew Member</span>
                   <button

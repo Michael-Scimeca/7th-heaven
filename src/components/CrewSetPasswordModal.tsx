@@ -68,7 +68,7 @@ export function CrewSetPasswordModal({
       {/* Glass Card */}
       <div className="relative z-10 w-full max-w-[420px] overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-black/60 p-8 shadow-[0_30px_90px_rgba(0,0,0,0.6)] backdrop-blur-2xl">
         {/* Icon */}
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 to-purple-800 text-2xl shadow-[0_0_24px_rgba(168,85,247,0.5)]">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 to-purple-800 text-2xl shadow-[0_0_24px_rgba(116, 72, 242, 0.5)]">
           🔐
         </div>
 
@@ -149,7 +149,7 @@ export function CrewSetPasswordModal({
               className={`w-full cursor-pointer rounded-[var(--radius-box)] py-3.5 text-sm font-extrabold uppercase tracking-wider text-white transition-[background-color,box-shadow] ${
                 loading
                   ? "cursor-not-allowed bg-purple-500/30 shadow-none"
-                  : "bg-gradient-to-r from-purple-600 to-purple-700 shadow-[0_0_20px_rgba(147,51,234,0.4)] hover:from-purple-500 hover:to-purple-600"
+                  : "bg-gradient-to-r from-purple-600 to-purple-700 shadow-[0_0_20px_rgba(91, 46, 230, 0.4)] hover:from-purple-500 hover:to-purple-600"
               }`}
             >
               {loading ? "Setting Password…" : "Set My Password →"}

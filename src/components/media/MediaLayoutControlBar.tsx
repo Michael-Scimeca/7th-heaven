@@ -167,7 +167,7 @@ export default function MediaLayoutControlBar({
                 <button
                   type="button"
                   onClick={onOpenTypographyModal}
-                  className="px-2.5 py-1 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 border border-purple-400/40 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 hover:shadow-[0_0_12px_rgba(168,85,247,0.4)]"
+                  className="px-2.5 py-1 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 border border-purple-400/40 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 hover:shadow-[0_0_12px_rgba(116, 72, 242, 0.4)]"
                   title="Open 21 Typography & Color Options Gallery"
                 >
                   <Sparkles className="w-3 h-3 text-purple-300" />
@@ -181,7 +181,7 @@ export default function MediaLayoutControlBar({
                 onClick={() => setActiveLayoutId(61)}
                 className={`px-3 py-1 rounded-xl text-[11px] font-mono font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
                   activeLayoutId === 61
-                    ? "bg-gradient-to-r from-amber-400 to-yellow-500 text-black shadow-[0_0_16px_rgba(245,158,11,0.6)] ring-2 ring-amber-300"
+                    ? "bg-gradient-to-r from-amber-400 to-yellow-500 text-black shadow-[0_0_16px_rgba(91, 46, 230, 0.6)] ring-2 ring-amber-300"
                     : "bg-purple-900/60 hover:bg-purple-800/80 text-amber-300 border border-amber-400/40"
                 }`}
                 title="Switch to #61 JJettas Signature Moments (Large Video Grid + Transparent Blur)"
@@ -208,7 +208,7 @@ export default function MediaLayoutControlBar({
               type="button"
               onClick={() => setActiveTab("band")}
               className={`px-2.5 py-1 rounded-lg transition-all text-[11px] flex items-center gap-1 cursor-pointer ${
-                activeTab === "band" ? "bg-[#5500ff] text-white font-extrabold shadow" : "text-zinc-400 hover:text-white"
+                activeTab === "band" ? "bg-[#5b2ee6] text-white font-extrabold shadow" : "text-zinc-400 hover:text-white"
               }`}
             >
               <Film className="w-3 h-3" />
@@ -218,7 +218,7 @@ export default function MediaLayoutControlBar({
               type="button"
               onClick={() => setActiveTab("fan")}
               className={`px-2.5 py-1 rounded-lg transition-all text-[11px] flex items-center gap-1 cursor-pointer ${
-                activeTab === "fan" ? "bg-[#a855f7] text-white font-extrabold shadow" : "text-zinc-400 hover:text-white"
+                activeTab === "fan" ? "bg-[#7448f2] text-white font-extrabold shadow" : "text-zinc-400 hover:text-white"
               }`}
             >
               <Users className="w-3 h-3" />
@@ -230,7 +230,7 @@ export default function MediaLayoutControlBar({
             <button
               type="button"
               onClick={onOpenGlassComparison}
-              className="px-2.5 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 hover:shadow-[0_0_12px_rgba(6,182,212,0.3)]"
+              className="px-2.5 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 hover:shadow-[0_0_12px_rgba(69, 32, 184, 0.3)]"
               title="Compare Standard CSS Blur vs. QuickLiquid Refractive Glass side by side"
               aria-label="Compare Glass Engines"
             >
@@ -243,7 +243,7 @@ export default function MediaLayoutControlBar({
             <button
               type="button"
               onClick={onOpenLoopsShowcase}
-              className="px-2.5 py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-200 border border-purple-400/30 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 hover:shadow-[0_0_12px_rgba(168,85,247,0.3)]"
+              className="px-2.5 py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-200 border border-purple-400/30 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 hover:shadow-[0_0_12px_rgba(116, 72, 242, 0.3)]"
               title="Show 3 Bandwidth-Saver Video Loops (30s In)"
               aria-label="Show 6s Video Loops"
             >
@@ -256,7 +256,7 @@ export default function MediaLayoutControlBar({
             <button
               type="button"
               onClick={onOpenSubmitModal}
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-white font-extrabold text-[11px] flex items-center gap-1.5 shadow-[0_0_15px_rgba(245,158,11,0.35)] border border-white/20 transition-all transform hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-white font-extrabold text-[11px] flex items-center gap-1.5 shadow-[0_0_15px_rgba(91, 46, 230, 0.35)] border border-white/20 transition-all transform hover:scale-105 active:scale-95 cursor-pointer shrink-0"
               title="Submit your concert photo or video"
               aria-label="Submit Fan Media"
             >

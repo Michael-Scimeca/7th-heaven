@@ -50,16 +50,6 @@ export default function DesignSystemClient() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-purple-900/20 blur-3xl pointer-events-none" />
 
         <div className="site-container relative z-10 flex flex-col items-start gap-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3 py-1 rounded-full bg-action/15 border border-action/30 text-action text-xs font-bold uppercase tracking-wider">
-              Version 2.0 • Tailwind v4 + Utopia
-            </span>
-            <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-zinc-300 text-xs font-semibold flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-              WCAG 2.1 AAA Contrast
-            </span>
-          </div>
-
           <h1 className="font-heading text-display leading-tight text-white tracking-normal uppercase">
             7th Heaven Design System
           </h1>
@@ -70,7 +60,10 @@ export default function DesignSystemClient() {
           </p>
 
           {/* Quick Jump Navigation */}
-          <nav aria-label="Design system sections" className="flex flex-wrap gap-2 pt-4">
+          <nav aria-label="Design system sections" className="flex flex-wrap items-center gap-2 pt-4">
+            <Button variant="primary" size="sm" href="/site-identity">
+              Open Site Identity Page →
+            </Button>
             {[
               { id: "colors", label: "🎨 Color Palette" },
               { id: "typography", label: "🔤 Typography" },
@@ -81,7 +74,7 @@ export default function DesignSystemClient() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="px-4 py-2 rounded-full border border-white/15 bg-black/40 hover:border-action/50 hover:bg-black/60 text-xs font-semibold text-zinc-200 hover:text-white transition-all"
+                className="px-4 py-2 rounded-full border border-white/15 bg-black/40 hover:border-action/50 hover:bg-black/60 text-small font-semibold text-zinc-200 hover:text-white transition-all"
               >
                 {s.label}
               </a>

@@ -1130,7 +1130,7 @@ export default function MediaClient({
             <div className="mt-3.5 flex items-start justify-between gap-3 px-0.5">
               {/* Left: Bold All-Caps Title & Subtext in Quisas */}
               <div className="min-w-0 flex-1">
-                <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl uppercase text-white group-hover:text-[#f2efa3] transition-colors duration-150 line-clamp-1 leading-tight tracking-normal">
+                <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl uppercase text-white group-hover:text-[#e7e0fd] transition-colors duration-150 line-clamp-1 leading-tight tracking-normal">
                   {video.title}
                 </h2>
                 <div className="text-sm sm:text-base text-white/80 font-medium tracking-wide line-clamp-1 leading-normal mt-0.5">
@@ -1177,7 +1177,7 @@ export default function MediaClient({
 
   return (
     <main
-      className="page-container relative min-h-screen overflow-x-hidden selection:bg-[#f2efa3] selection:text-[#1d1d1b]"
+      className="page-container relative min-h-screen overflow-x-hidden selection:bg-[#e7e0fd] selection:text-[#0b0912]"
       id="media-page"
     >
       <div className="site-container page-stack-sm relative z-10">
@@ -1307,7 +1307,7 @@ export default function MediaClient({
                       <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Filters</span>
                       {activeFilterCount > 0 && (
-                        <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-action,#f5b942)] px-1 text-[11px] font-bold text-black">
+                        <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--color-action,#7448f2)] px-1 text-[11px] font-bold text-black">
                           {activeFilterCount}
                         </span>
                       )}
@@ -1319,7 +1319,7 @@ export default function MediaClient({
                         id="media-reset-all-filters"
                         type="button"
                         onClick={clearDrawerFilters}
-                        className="flex h-10 items-center cursor-pointer text-xs font-semibold text-white/80 transition-colors duration-150 hover:text-white underline underline-offset-4 whitespace-nowrap hover:text-[#f2efa3]"
+                        className="flex h-10 items-center cursor-pointer text-xs font-semibold text-white/80 transition-colors duration-150 hover:text-white underline underline-offset-4 whitespace-nowrap hover:text-[#e7e0fd]"
                       >
                         Reset all filters ✕
                       </button>
@@ -1456,7 +1456,7 @@ export default function MediaClient({
               {/* Modal Header Bar */}
               <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 bg-black/90 px-4 pt-safe sm:px-6">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="rounded-full border border-[#f2efa3]/30 bg-[#f2efa3]/20 px-3 py-1 text-xs font-bold tracking-wider text-[#f2efa3] uppercase shrink-0">
+                  <span className="rounded-full border border-[#e7e0fd]/30 bg-[#e7e0fd]/20 px-3 py-1 text-xs font-bold tracking-wider text-[#e7e0fd] uppercase shrink-0">
                     {playingVideo.category || "7TH HEAVEN"}
                   </span>
                   {filteredVideos.length > 1 && currentVaultVideoIndex >= 0 && (
@@ -1643,7 +1643,7 @@ export default function MediaClient({
         isAddModalOpen &&
         createPortal(
           <div className="fixed inset-0 z-[999999] flex animate-[fade-in_0.15s_ease-out] items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-            <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-purple-500/40 bg-[#0f0921] p-6 shadow-2xl">
+            <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-purple-500/40 bg-[#0b0912] p-6 shadow-2xl">
               <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-8 w-8 items-center justify-center border border-purple-500/40 bg-purple-500/20">
@@ -1814,7 +1814,7 @@ export default function MediaClient({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="transition-colors flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 px-6 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(217,70,239,0.4)] hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
+                    className="transition-colors flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 px-6 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(116, 72, 242, 0.4)] hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
                   >
                     {submitting
                       ? sanityContent?.modalSavingText || "Saving to Sanity..."

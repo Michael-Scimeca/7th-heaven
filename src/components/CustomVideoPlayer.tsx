@@ -334,7 +334,7 @@ export default function CustomVideoPlayer({
           />
           {/* Played Progress */}
           <div
-            className="absolute top-0 left-0 h-full bg-gradient-to-r from-purple-500 via-[var(--color-accent)] to-pink-500 shadow-[0_0_12px_rgba(168,85,247,0.8)]"
+            className="absolute top-0 left-0 h-full bg-gradient-to-r from-purple-500 via-[var(--color-accent)] to-pink-500 shadow-[0_0_12px_rgba(116, 72, 242, 0.8)]"
             style={{ width: `${progress}%` }}
           />
           {/* Scrubber Handle */}

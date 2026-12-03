@@ -24,9 +24,9 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#05030a",
+          backgroundColor: "#0b0912",
           backgroundImage:
-            "radial-gradient(circle at 50% 42%, rgba(124, 58, 237, 0.45) 0%, rgba(220, 38, 38, 0.18) 38%, rgba(5, 3, 10, 0) 70%)",
+            "radial-gradient(circle at 50% 42%, rgba(91, 46, 230, 0.45) 0%, rgba(91, 46, 230, 0.18) 38%, rgba(11, 9, 18, 0) 70%)",
           color: "#ffffff",
         }}
       >

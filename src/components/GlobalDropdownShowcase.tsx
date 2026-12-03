@@ -58,7 +58,7 @@ export default function GlobalDropdownShowcase() {
           </p>
 
           {/* Interactive Live Interactive Demo Area */}
-          <div className="rounded-2xl border border-white/10 bg-[#150a28]/60 p-8 backdrop-blur-md relative min-h-[360px] flex flex-col items-center justify-center">
+          <div className="rounded-2xl border border-white/10 bg-[#0b0912]/60 p-8 backdrop-blur-md relative min-h-[360px] flex flex-col items-center justify-center">
             <div className="absolute top-4 left-6 flex items-center gap-2 text-[11px] text-white/40">
               <span className="uppercase tracking-wider font-semibold">Interactive Live Trigger:</span>
               <span>Click Month or Year to test dropdown</span>

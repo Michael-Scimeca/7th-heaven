@@ -376,7 +376,7 @@ export default function EventScheduleTimelinePicker({
   // Reusable Timeline Track Component
   const renderTimelineTrack = (compact: boolean = false) => (
     <div
-      className={`rounded-2xl border border-white/10 bg-[#0d061b]/80 ${
+      className={`rounded-2xl border border-white/10 bg-[#0b0912]/80 ${
         compact ? "p-3 sm:p-4" : "p-4 sm:p-5"
       } select-none shadow-inner`}
     >
@@ -541,10 +541,10 @@ export default function EventScheduleTimelinePicker({
               value={layoutMode}
               onChange={(e) => setLayoutMode(Number(e.target.value))}
               aria-label="Select timeline layout style"
-              className="rounded-lg border border-white/15 bg-[#0d061b] px-2 py-1 text-[11px] font-semibold text-white/70 focus:border-purple-400 focus:outline-none cursor-pointer"
+              className="rounded-lg border border-white/15 bg-[#0b0912] px-2 py-1 text-[11px] font-semibold text-white/70 focus:border-purple-400 focus:outline-none cursor-pointer"
             >
               {SCHEDULE_LAYOUTS.map((layout) => (
-                <option key={layout.id} value={layout.id} className="bg-[#120826] text-white">
+                <option key={layout.id} value={layout.id} className="bg-[#0b0912] text-white">
                   {layout.label}
                 </option>
               ))}
@@ -580,7 +580,7 @@ export default function EventScheduleTimelinePicker({
               key={idx}
               type="button"
               onClick={() => applyPreset(p.data)}
-              className="group rounded-xl border border-white/10 bg-[#0d061b]/60 p-2.5 text-left hover:border-purple-500/50 hover:bg-purple-950/20 transition-all cursor-pointer"
+              className="group rounded-xl border border-white/10 bg-[#0b0912]/60 p-2.5 text-left hover:border-purple-500/50 hover:bg-purple-950/20 transition-all cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors truncate">
@@ -602,7 +602,7 @@ export default function EventScheduleTimelinePicker({
           {renderTimelineTrack(false)}
 
           {/* Steppers List */}
-          <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#0d061b]/40 p-3 sm:p-4">
+          <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#0b0912]/40 p-3 sm:p-4">
             {/* Load-in */}
             <div className="flex items-center justify-between py-3 first:pt-0">
               <div className="flex items-center gap-3 min-w-0">
@@ -710,7 +710,7 @@ export default function EventScheduleTimelinePicker({
                   <p className="text-xs text-white/50">{setLengthSubtitle}</p>
                 </div>
               </div>
-              <div className="inline-flex rounded-xl p-1 border border-white/10 bg-[#0d061b] self-start sm:self-auto">
+              <div className="inline-flex rounded-xl p-1 border border-white/10 bg-[#0b0912] self-start sm:self-auto">
                 {SET_LENGTH_OPTIONS.map((opt) => (
                   <button
                     key={opt.minutes}
@@ -718,7 +718,7 @@ export default function EventScheduleTimelinePicker({
                     onClick={() => setSetLengthMinutes(opt.minutes)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                       setLengthMinutes === opt.minutes
-                        ? "bg-pink-600 text-white font-bold shadow-[0_0_12px_rgba(236,72,153,0.4)]"
+                        ? "bg-pink-600 text-white font-bold shadow-[0_0_12px_rgba(116, 72, 242, 0.4)]"
                         : "text-white/60 hover:text-white"
                     }`}
                   >
@@ -770,13 +770,13 @@ export default function EventScheduleTimelinePicker({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <div className="flex flex-col gap-3">
             {renderTimelineTrack(true)}
-            <div className="rounded-xl border border-white/10 bg-[#0d061b]/60 p-3 text-xs text-white/70">
+            <div className="rounded-xl border border-white/10 bg-[#0b0912]/60 p-3 text-xs text-white/70">
               <span className="font-bold text-purple-300">Live Stage Window: </span>
               {minutesToTimeString(onStageMinutes)} to {setEndTimeStr} ({currentSetLengthObj.label} set)
             </div>
           </div>
 
-          <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#0d061b]/80 p-4">
+          <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#0b0912]/80 p-4">
             {/* Load-in */}
             <div className="flex items-center justify-between py-2.5 first:pt-0">
               <span className="text-xs font-bold text-white flex items-center gap-2">
@@ -822,7 +822,7 @@ export default function EventScheduleTimelinePicker({
                 <Hourglass className="h-3.5 w-3.5 text-pink-400" />
                 Set Length
               </span>
-              <div className="inline-flex rounded-lg p-0.5 border border-white/10 bg-[#0d061b]">
+              <div className="inline-flex rounded-lg p-0.5 border border-white/10 bg-[#0b0912]">
                 {SET_LENGTH_OPTIONS.map((opt) => (
                   <button key={opt.minutes} type="button" onClick={() => setSetLengthMinutes(opt.minutes)} className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${setLengthMinutes === opt.minutes ? "bg-pink-600 text-white font-bold" : "text-white/60"}`}>
                     {opt.label}
@@ -853,7 +853,7 @@ export default function EventScheduleTimelinePicker({
       {layoutMode === 3 && (
         <div className="flex flex-col gap-3">
           {/* Thin Progress Rail */}
-          <div className="relative h-10 w-full rounded-xl border border-white/10 bg-[#0d061b]/90 p-2 overflow-hidden shadow-inner flex items-center">
+          <div className="relative h-10 w-full rounded-xl border border-white/10 bg-[#0b0912]/90 p-2 overflow-hidden shadow-inner flex items-center">
             <div
               style={{
                 "--event-left": `${eventLeftPct}%`,
@@ -885,7 +885,7 @@ export default function EventScheduleTimelinePicker({
           {/* 5 Compact Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {/* Load-in Card */}
-            <div className="rounded-xl border border-white/10 bg-[#0d061b]/60 p-2.5 flex flex-col justify-between">
+            <div className="rounded-xl border border-white/10 bg-[#0b0912]/60 p-2.5 flex flex-col justify-between">
               <span className="text-[10px] uppercase font-bold text-emerald-400 flex items-center gap-1"><Truck className="h-3 w-3" /> Load-in</span>
               <div className="flex items-center justify-between mt-2">
                 <button type="button" onClick={() => handleLoadInStep(-15)} className="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center text-xs"><Minus className="h-3 w-3" /></button>
@@ -895,7 +895,7 @@ export default function EventScheduleTimelinePicker({
             </div>
 
             {/* Doors Card */}
-            <div className="rounded-xl border border-white/10 bg-[#0d061b]/60 p-2.5 flex flex-col justify-between">
+            <div className="rounded-xl border border-white/10 bg-[#0b0912]/60 p-2.5 flex flex-col justify-between">
               <span className="text-[10px] uppercase font-bold text-sky-400 flex items-center gap-1"><DoorOpen className="h-3 w-3" /> Doors</span>
               <div className="flex items-center justify-between mt-2">
                 <button type="button" onClick={() => handleDoorsStep(-15)} className="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center text-xs"><Minus className="h-3 w-3" /></button>
@@ -927,7 +927,7 @@ export default function EventScheduleTimelinePicker({
             </div>
 
             {/* Wrap Card */}
-            <div className="rounded-xl border border-white/10 bg-[#0d061b]/60 p-2.5 flex flex-col justify-between">
+            <div className="rounded-xl border border-white/10 bg-[#0b0912]/60 p-2.5 flex flex-col justify-between">
               <span className="text-[10px] uppercase font-bold text-amber-400 flex items-center gap-1"><Moon className="h-3 w-3" /> Wrap</span>
               <div className="flex items-center justify-between mt-2">
                 <button type="button" onClick={() => handleWrapStep(-15)} className="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center text-xs"><Minus className="h-3 w-3" /></button>
@@ -945,7 +945,7 @@ export default function EventScheduleTimelinePicker({
       {layoutMode === 4 && (
         <div className="relative pl-6 border-l-2 border-dashed border-purple-500/40 space-y-4 my-2">
           {/* Milestone 1: Crew */}
-          <div className="relative flex items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/80 p-3">
+          <div className="relative flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/80 p-3">
             <span className="absolute -left-[31px] flex h-4 w-4 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
             <div>
               <p className="text-xs font-bold text-white flex items-center gap-1.5"><Truck className="h-3.5 w-3.5 text-emerald-400" /> Crew Load-in</p>
@@ -959,7 +959,7 @@ export default function EventScheduleTimelinePicker({
           </div>
 
           {/* Milestone 2: Doors */}
-          <div className="relative flex items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/80 p-3">
+          <div className="relative flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/80 p-3">
             <span className="absolute -left-[31px] flex h-4 w-4 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
             <div>
               <p className="text-xs font-bold text-white flex items-center gap-1.5"><DoorOpen className="h-3.5 w-3.5 text-sky-400" /> Doors Open</p>
@@ -987,7 +987,7 @@ export default function EventScheduleTimelinePicker({
           </div>
 
           {/* Milestone 4: Wrap */}
-          <div className="relative flex items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/80 p-3">
+          <div className="relative flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/80 p-3">
             <span className="absolute -left-[31px] flex h-4 w-4 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]" />
             <div>
               <p className="text-xs font-bold text-white flex items-center gap-1.5"><Moon className="h-3.5 w-3.5 text-amber-400" /> Event Wrap &amp; Curfew</p>
@@ -1011,7 +1011,7 @@ export default function EventScheduleTimelinePicker({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {/* Box 1: Pre-Show */}
-            <div className="rounded-2xl border border-white/10 bg-[#0d061b]/70 p-4 flex flex-col justify-between">
+            <div className="rounded-2xl border border-white/10 bg-[#0b0912]/70 p-4 flex flex-col justify-between">
               <div>
                 <span className="text-[10px] uppercase font-bold text-white/50 tracking-wider">Phase 1 · Pre-Show</span>
                 <h4 className="text-sm font-bold text-white mt-1">Crew &amp; Arrival</h4>
@@ -1037,7 +1037,7 @@ export default function EventScheduleTimelinePicker({
             </div>
 
             {/* Box 2: Headliner (Hero Tile) */}
-            <div className="rounded-2xl border border-purple-500/40 bg-gradient-to-b from-purple-950/40 to-[#0d061b] p-4 flex flex-col justify-between shadow-lg">
+            <div className="rounded-2xl border border-purple-500/40 bg-gradient-to-b from-purple-950/40 to-[#0b0912] p-4 flex flex-col justify-between shadow-lg">
               <div>
                 <span className="text-[10px] uppercase font-bold text-pink-400 tracking-wider">Phase 2 · Main Event</span>
                 <h4 className="text-base font-bold text-white mt-1">7th Heaven Concert</h4>
@@ -1062,7 +1062,7 @@ export default function EventScheduleTimelinePicker({
             </div>
 
             {/* Box 3: Post-Show */}
-            <div className="rounded-2xl border border-white/10 bg-[#0d061b]/70 p-4 flex flex-col justify-between">
+            <div className="rounded-2xl border border-white/10 bg-[#0b0912]/70 p-4 flex flex-col justify-between">
               <div>
                 <span className="text-[10px] uppercase font-bold text-white/50 tracking-wider">Phase 3 · Post-Show</span>
                 <h4 className="text-sm font-bold text-white mt-1">Curfew &amp; Wrap</h4>
@@ -1087,7 +1087,7 @@ export default function EventScheduleTimelinePicker({
           LAYOUT 6: AUDIO RACK FADERS (Pro Mixer Channel Strips)
          ══════════════════════════════════════════════════════════════ */}
       {layoutMode === 6 && (
-        <div className="rounded-2xl border border-white/10 bg-[#0b0414] p-4 sm:p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#0b0912] p-4 sm:p-5">
           <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/10 text-xs font-mono uppercase text-white/50">
             <span>CH 01: LOAD-IN</span>
             <span>CH 02: DOORS</span>
@@ -1190,7 +1190,7 @@ export default function EventScheduleTimelinePicker({
           </div>
 
           {/* Focused Tab Content Card */}
-          <div className="rounded-2xl border border-white/10 bg-[#0d061b]/80 p-5">
+          <div className="rounded-2xl border border-white/10 bg-[#0b0912]/80 p-5">
             {activeTab === "stage" && (
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -1293,7 +1293,7 @@ export default function EventScheduleTimelinePicker({
          ══════════════════════════════════════════════════════════════ */}
       {layoutMode === 8 && (
         <div className="flex flex-col gap-3">
-          <div className="rounded-2xl border border-white/10 bg-[#0d061b] p-4">
+          <div className="rounded-2xl border border-white/10 bg-[#0b0912] p-4">
             <div className="flex items-center justify-between mb-3 text-xs text-white/60">
               <span className="flex items-center gap-1.5 font-bold"><Volume2 className="h-4 w-4 text-pink-400" /> Live Concert Audio Waveform</span>
               <span className="font-mono text-pink-300">{minutesToTimeString(onStageMinutes)} – {setEndTimeStr}</span>
@@ -1312,7 +1312,7 @@ export default function EventScheduleTimelinePicker({
                     style={{ "--bar-height": `${height}px` } as React.CSSProperties}
                     className={`w-full rounded-full transition-all ${
                       isBandPlaying
-                        ? "bg-gradient-to-t from-purple-500 to-pink-500 shadow-[0_0_8px_rgba(236,72,153,0.5)] h-[var(--bar-height)]"
+                        ? "bg-gradient-to-t from-purple-500 to-pink-500 shadow-[0_0_8px_rgba(116, 72, 242, 0.5)] h-[var(--bar-height)]"
                         : isDoorsOpen
                         ? "bg-sky-400/40 h-[var(--bar-height)]"
                         : "bg-white/10 h-[var(--bar-height)]"
@@ -1330,19 +1330,19 @@ export default function EventScheduleTimelinePicker({
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button type="button" onClick={() => handleOnStageStep(-15)} className="p-3 rounded-xl border border-white/10 bg-[#0d061b]/60 hover:bg-[#0d061b] text-left">
+            <button type="button" onClick={() => handleOnStageStep(-15)} className="p-3 rounded-xl border border-white/10 bg-[#0b0912]/60 hover:bg-[#0b0912] text-left">
               <span className="text-[10px] text-white/50 uppercase">Shift Set Earlier</span>
               <p className="text-xs font-bold text-purple-300 mt-0.5">-15 Minutes</p>
             </button>
-            <button type="button" onClick={() => handleOnStageStep(15)} className="p-3 rounded-xl border border-white/10 bg-[#0d061b]/60 hover:bg-[#0d061b] text-left">
+            <button type="button" onClick={() => handleOnStageStep(15)} className="p-3 rounded-xl border border-white/10 bg-[#0b0912]/60 hover:bg-[#0b0912] text-left">
               <span className="text-[10px] text-white/50 uppercase">Shift Set Later</span>
               <p className="text-xs font-bold text-purple-300 mt-0.5">+15 Minutes</p>
             </button>
-            <button type="button" onClick={() => setSetLengthMinutes(Math.max(60, setLengthMinutes - 30))} className="p-3 rounded-xl border border-white/10 bg-[#0d061b]/60 hover:bg-[#0d061b] text-left">
+            <button type="button" onClick={() => setSetLengthMinutes(Math.max(60, setLengthMinutes - 30))} className="p-3 rounded-xl border border-white/10 bg-[#0b0912]/60 hover:bg-[#0b0912] text-left">
               <span className="text-[10px] text-white/50 uppercase">Shorter Set</span>
               <p className="text-xs font-bold text-pink-300 mt-0.5">-30m Duration</p>
             </button>
-            <button type="button" onClick={() => setSetLengthMinutes(Math.min(180, setLengthMinutes + 30))} className="p-3 rounded-xl border border-white/10 bg-[#0d061b]/60 hover:bg-[#0d061b] text-left">
+            <button type="button" onClick={() => setSetLengthMinutes(Math.min(180, setLengthMinutes + 30))} className="p-3 rounded-xl border border-white/10 bg-[#0b0912]/60 hover:bg-[#0b0912] text-left">
               <span className="text-[10px] text-white/50 uppercase">Longer Set</span>
               <p className="text-xs font-bold text-pink-300 mt-0.5">+30m Duration</p>
             </button>
@@ -1354,7 +1354,7 @@ export default function EventScheduleTimelinePicker({
           LAYOUT 9: CIRCULAR 12H CLOCK ARC (Phase Dial)
          ══════════════════════════════════════════════════════════════ */}
       {layoutMode === 9 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center rounded-2xl border border-white/10 bg-[#0d061b]/80 p-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center rounded-2xl border border-white/10 bg-[#0b0912]/80 p-5">
           {/* Dial SVG */}
           <div className="flex flex-col items-center justify-center">
             <div className="relative h-48 w-48 flex items-center justify-center">
@@ -1365,7 +1365,7 @@ export default function EventScheduleTimelinePicker({
                   cx="50"
                   cy="50"
                   r="42"
-                  stroke="#38bdf8"
+                  stroke="#7448f2"
                   strokeWidth="6"
                   fill="transparent"
                   strokeDasharray={`${(eventWidthPct / 100) * 264} 264`}
@@ -1376,7 +1376,7 @@ export default function EventScheduleTimelinePicker({
                   cx="50"
                   cy="50"
                   r="42"
-                  stroke="#ec4899"
+                  stroke="#7448f2"
                   strokeWidth="8"
                   fill="transparent"
                   strokeDasharray={`${(bandWidthPct / 100) * 264} 264`}
@@ -1462,7 +1462,7 @@ export default function EventScheduleTimelinePicker({
                 key={idx}
                 type="button"
                 onClick={() => applyPreset(p.data)}
-                className="rounded-xl border border-white/10 bg-[#0d061b]/80 p-3 text-left hover:border-purple-500/50 hover:bg-purple-950/20 transition-all cursor-pointer group"
+                className="rounded-xl border border-white/10 bg-[#0b0912]/80 p-3 text-left hover:border-purple-500/50 hover:bg-purple-950/20 transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white group-hover:text-purple-300">{p.title}</span>
@@ -1478,7 +1478,7 @@ export default function EventScheduleTimelinePicker({
 
           {/* Quick Fine-Tuning Controls */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/60 p-2.5">
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/60 p-2.5">
               <div>
                 <span className="block text-[10px] text-white/50 uppercase font-bold">1. Load-in</span>
                 <span className="font-mono text-xs font-bold text-emerald-400">{minutesToTimeString(loadInMinutes)}</span>
@@ -1489,7 +1489,7 @@ export default function EventScheduleTimelinePicker({
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/60 p-2.5">
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/60 p-2.5">
               <div>
                 <span className="block text-[10px] text-white/50 uppercase font-bold">2. Doors</span>
                 <span className="font-mono text-xs font-bold text-sky-400">{minutesToTimeString(doorsMinutes)}</span>
@@ -1511,7 +1511,7 @@ export default function EventScheduleTimelinePicker({
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0d061b]/60 p-2.5">
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b0912]/60 p-2.5">
               <div>
                 <span className="block text-[10px] text-white/50 uppercase font-bold">4. Curfew</span>
                 <span className="font-mono text-xs font-bold text-amber-400">{minutesToTimeString(wrapMinutes)}</span>

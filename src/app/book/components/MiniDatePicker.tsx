@@ -106,7 +106,7 @@ export function MiniDatePicker({
         </svg>
       </button>
       {showCal && (
-        <div className="absolute top-full left-0 z-50 mt-2 w-72 animate-[fade-in-up_0.15s_ease-out_both] rounded-[var(--radius-box)] border border-white/10 bg-[#0c0817] p-4 shadow-xl backdrop-blur-md">
+        <div className="absolute top-full left-0 z-50 mt-2 w-72 animate-[fade-in-up_0.15s_ease-out_both] rounded-[var(--radius-box)] border border-white/10 bg-[#0b0912] p-4 shadow-xl backdrop-blur-md">
           <div className="mb-3 flex items-center justify-between">
             <button
               aria-label="Previous Month"
@@ -120,7 +120,7 @@ export function MiniDatePicker({
             <button
               type="button"
               onClick={() => setShowMonthGrid(!showMonthGrid)}
-              className="transition-colors cursor-pointer hover:text-[#c27aff]"
+              className="transition-colors cursor-pointer hover:text-[#b5a0ff]"
             >
               {calMonth.toLocaleString("default", {
                 month: "long",
@@ -168,7 +168,7 @@ export function MiniDatePicker({
                         setCalMonth(new Date(year, i, 1));
                         setShowMonthGrid(false);
                       }}
-                      className={`rounded-[var(--radius-box)] py-2 ${isPast ? "cursor-not-allowed text-white/20" : isCur ? "bg-[#a855f7] shadow-purple-600/30" : "cursor-pointer hover:bg-white/10"}`}
+                      className={`rounded-[var(--radius-box)] py-2 ${isPast ? "cursor-not-allowed text-white/20" : isCur ? "bg-[#7448f2] shadow-purple-600/30" : "cursor-pointer hover:bg-white/10"}`}
                     >
                       {m}
                     </button>
@@ -209,7 +209,7 @@ export function MiniDatePicker({
                         onChange(ds);
                         setShowCal(false);
                       }}
-                      className={`flex h-10 w-full items-center justify-center ${isPast ? "cursor-not-allowed text-white/20" : isSel ? "bg-[#a855f7] shadow-purple-600/40" : "cursor-pointer bg-[#00000029] hover:bg-white/15"}`}
+                      className={`flex h-10 w-full items-center justify-center ${isPast ? "cursor-not-allowed text-white/20" : isSel ? "bg-[#7448f2] shadow-purple-600/40" : "cursor-pointer bg-[#00000029] hover:bg-white/15"}`}
                     >
                       {i + 1}
                     </button>

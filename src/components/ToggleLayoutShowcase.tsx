@@ -305,7 +305,7 @@ export default function ToggleLayoutShowcase({
           <div
             role="radiogroup"
             aria-label="Layout 5: Stage Neon + Iconography"
-            className="inline-flex items-center rounded-full bg-black/60 border border-fuchsia-500/30 p-1.5 shadow-[0_0_24px_rgba(217,70,239,0.15)]"
+            className="inline-flex items-center rounded-full bg-black/60 border border-fuchsia-500/30 p-1.5 shadow-[0_0_24px_rgba(116, 72, 242, 0.15)]"
           >
             <button
               type="button"
@@ -314,7 +314,7 @@ export default function ToggleLayoutShowcase({
               onClick={() => setTab("layout5", "bars")}
               className={`flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 active:scale-[0.98] ${
                 current === "bars"
-                  ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-[0_0_16px_rgba(217,70,239,0.5)] border border-fuchsia-300/40"
+                  ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-[0_0_16px_rgba(116, 72, 242, 0.5)] border border-fuchsia-300/40"
                   : "text-white/60 hover:text-fuchsia-200 hover:bg-white/[0.04]"
               }`}
             >
@@ -338,7 +338,7 @@ export default function ToggleLayoutShowcase({
               onClick={() => setTab("layout5", "entertainment")}
               className={`flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 active:scale-[0.98] ${
                 current === "entertainment"
-                  ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-[0_0_16px_rgba(217,70,239,0.5)] border border-fuchsia-300/40"
+                  ? "bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-[0_0_16px_rgba(116, 72, 242, 0.5)] border border-fuchsia-300/40"
                   : "text-white/60 hover:text-fuchsia-200 hover:bg-white/[0.04]"
               }`}
             >
@@ -393,7 +393,7 @@ export default function ToggleLayoutShowcase({
                 20
               </span>
               {current === "bars" && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-purple-500 to-indigo-400 shadow-[0_0_8px_rgba(168,85,247,0.8)]" />
+                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-purple-500 to-indigo-400 shadow-[0_0_8px_rgba(116, 72, 242, 0.8)]" />
               )}
             </button>
 
@@ -417,7 +417,7 @@ export default function ToggleLayoutShowcase({
                 20
               </span>
               {current === "entertainment" && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-purple-500 to-indigo-400 shadow-[0_0_8px_rgba(168,85,247,0.8)]" />
+                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-purple-500 to-indigo-400 shadow-[0_0_8px_rgba(116, 72, 242, 0.8)]" />
               )}
             </button>
           </div>
@@ -634,7 +634,7 @@ export default function ToggleLayoutShowcase({
               onClick={() => setTab("layout10", "bars")}
               className={`flex cursor-pointer items-center gap-2.5 rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 active:scale-[0.98] ${
                 current === "bars"
-                  ? "bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(168,85,247,0.5)] border border-white/30"
+                  ? "bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(116, 72, 242, 0.5)] border border-white/30"
                   : "text-white/60 hover:text-white hover:bg-white/[0.05]"
               }`}
             >
@@ -657,7 +657,7 @@ export default function ToggleLayoutShowcase({
               onClick={() => setTab("layout10", "entertainment")}
               className={`flex cursor-pointer items-center gap-2.5 rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 active:scale-[0.98] ${
                 current === "entertainment"
-                  ? "bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(168,85,247,0.5)] border border-white/30"
+                  ? "bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 text-white shadow-[0_0_20px_rgba(116, 72, 242, 0.5)] border border-white/30"
                   : "text-white/60 hover:text-white hover:bg-white/[0.05]"
               }`}
             >
@@ -688,7 +688,7 @@ export default function ToggleLayoutShowcase({
               key={layout.id}
               className={`group flex flex-col justify-between rounded-[var(--radius-box)] border p-5 transition-all duration-200 ${
                 isChosen
-                  ? "border-purple-500/80 bg-purple-950/20 shadow-[0_0_30px_rgba(168,85,247,0.2)]"
+                  ? "border-purple-500/80 bg-purple-950/20 shadow-[0_0_30px_rgba(116, 72, 242, 0.2)]"
                   : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
               }`}
             >

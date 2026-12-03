@@ -12,37 +12,37 @@ const PICK_META: Record<
   purple: {
     name: "Classic Purple",
     rarity: "Common",
-    color: "#a855f7",
+    color: "#7448f2",
     img: "/images/picks/purple.png",
   },
   red: {
     name: "Crimson Fire",
     rarity: "Uncommon",
-    color: "#ef4444",
+    color: "#7448f2",
     img: "/images/picks/red.png",
   },
   black: {
     name: "Stealth Black",
     rarity: "Uncommon",
-    color: "#6b7280",
+    color: "#b5a0ff",
     img: "/images/picks/black.png",
   },
   silver: {
     name: "Chrome Silver",
     rarity: "Rare",
-    color: "#c0c0c0",
+    color: "#e7e0fd",
     img: "/images/picks/silver.png",
   },
   gold: {
     name: "24K Gold",
     rarity: "Epic",
-    color: "#c084fc",
+    color: "#b5a0ff",
     img: "/images/picks/gold.png",
   },
   holographic: {
     name: "Holographic",
     rarity: "Legendary",
-    color: "#ec4899",
+    color: "#7448f2",
     img: "/images/picks/holographic.png",
   },
 };
@@ -208,7 +208,7 @@ export default function PickAwardsSection({ userId }: PickAwardsSectionProps) {
                     ? setSelectedPick(selectedPick === pick.id ? null : pick.id)
                     : null
                 }
-                className={`relative border p-3 text-center ${pick.owned > 0 ? (selectedPick === pick.id ? "scale-105 border-[var(--color-accent)] bg-[var(--color-accent)]/10 shadow-[0_0_15px_rgba(255,10,61,0.2)]" : "cursor-pointer border-black/10 bg-gray-50 hover:border-black/25") : "cursor-default border-black/10 bg-gray-100/50 opacity-40 grayscale"}`}
+                className={`relative border p-3 text-center ${pick.owned > 0 ? (selectedPick === pick.id ? "scale-105 border-[var(--color-accent)] bg-[var(--color-accent)]/10 shadow-[0_0_15px_rgba(91, 46, 230, 0.2)]" : "cursor-pointer border-black/10 bg-gray-50 hover:border-black/25") : "cursor-default border-black/10 bg-gray-100/50 opacity-40 grayscale"}`}
               >
                 <div className="relative mx-auto mb-2 h-16 w-16">
                   <Image

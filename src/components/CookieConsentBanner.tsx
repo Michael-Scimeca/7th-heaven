@@ -74,7 +74,7 @@ export default function CookieConsentBanner() {
       className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-1/2 z-[9999] m-0 w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 border-none p-0 text-inherit ${closing ? "pointer-events-none translate-y-4 scale-[0.98] opacity-0" : "translate-y-0 scale-100 opacity-100"}`}
       aria-label="Cookie consent"
     >
-      <div className="relative overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[#0e0e1a]/95 shadow-[0_20px_80px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[#0b0912]/95 shadow-[0_20px_80px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl">
         {/* Purple accent line */}
         <div className="absolute top-0 right-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent" />
 
@@ -182,7 +182,7 @@ export default function CookieConsentBanner() {
             <button
               id="cookie-accept-all"
               onClick={acceptAll}
-              className="transition-[background-color,color,border-color,box-shadow] min-w-[120px] flex-1 rounded-[var(--radius-box)] bg-[var(--color-accent)] px-5 py-2.5 hover:bg-[var(--color-accent)]/90 hover:shadow-[0_4px_20px_-4px_rgba(255,10,61,0.5)]"
+              className="transition-[background-color,color,border-color,box-shadow] min-w-[120px] flex-1 rounded-[var(--radius-box)] bg-[var(--color-accent)] px-5 py-2.5 hover:bg-[var(--color-accent)]/90 hover:shadow-[0_4px_20px_-4px_rgba(91, 46, 230, 0.5)]"
             >
               Accept All
             </button>

@@ -202,7 +202,7 @@ export default function MediaRailLayouts({
                   : "opacity-65 hover:opacity-100 hover:scale-[1.005]"
               }`}
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0c0c0e]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#000000]">
                 <img
                   src={thumbFor(item)}
                   alt={item.title}
@@ -241,9 +241,9 @@ export default function MediaRailLayouts({
               key={item.id}
               type="button"
               onClick={() => onSelectItem(item)}
-              className={`group relative text-left rounded-xl overflow-hidden border transition-all duration-200 bg-[#0d0918] ${
+              className={`group relative text-left rounded-xl overflow-hidden border transition-all duration-200 bg-[#0b0912] ${
                 isSelected
-                  ? "border-amber-400/80 shadow-[0_0_20px_rgba(251,191,36,0.2)] opacity-100"
+                  ? "border-amber-400/80 shadow-[0_0_20px_rgba(91, 46, 230, 0.2)] opacity-100"
                   : "border-white/10 opacity-70 hover:opacity-100 hover:border-white/30"
               }`}
             >
@@ -337,7 +337,7 @@ export default function MediaRailLayouts({
               key={item.id}
               type="button"
               onClick={() => onSelectItem(item)}
-              className={`group relative text-left rounded-xl overflow-hidden border transition-all duration-200 bg-[#07050d] ${
+              className={`group relative text-left rounded-xl overflow-hidden border transition-all duration-200 bg-[#0b0912] ${
                 isSelected
                   ? "border-purple-400 ring-1 ring-purple-400 shadow-xl opacity-100"
                   : "border-white/10 opacity-70 hover:opacity-100 hover:border-white/30"
@@ -434,7 +434,7 @@ export default function MediaRailLayouts({
               key={item.id}
               type="button"
               onClick={() => onSelectItem(item)}
-              className={`group relative aspect-[3/4] rounded-xl overflow-hidden text-left border transition-all duration-200 bg-[#090514] ${
+              className={`group relative aspect-[3/4] rounded-xl overflow-hidden text-left border transition-all duration-200 bg-[#0b0912] ${
                 isSelected
                   ? "border-white/80 ring-1 ring-white/50 shadow-2xl opacity-100"
                   : "border-white/15 opacity-65 hover:opacity-100 hover:border-white/35"
@@ -541,7 +541,7 @@ export default function MediaRailLayouts({
                   : "border-white/10 opacity-60 hover:opacity-100 hover:border-white/30"
               }`}
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0a0a0a]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#000000]">
                 <img
                   src={thumbFor(item)}
                   alt={item.title}
@@ -720,7 +720,7 @@ export default function MediaRailLayouts({
               onClick={() => onSelectItem(item)}
               className={`group relative text-left rounded-lg overflow-hidden border font-mono transition-all ${
                 isSelected
-                  ? "border-red-500 ring-1 ring-red-500 opacity-100 shadow-[0_0_15px_rgba(239,68,68,0.3)]"
+                  ? "border-red-500 ring-1 ring-red-500 opacity-100 shadow-[0_0_15px_rgba(116, 72, 242, 0.3)]"
                   : "border-white/15 opacity-65 hover:opacity-100 hover:border-white/30"
               }`}
             >
@@ -902,7 +902,7 @@ export default function MediaRailLayouts({
               onClick={() => onSelectItem(item)}
               className={`group p-2.5 rounded-lg border text-left flex items-center justify-between transition-all ${
                 isSelected
-                  ? "bg-amber-950/40 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.3)] opacity-100"
+                  ? "bg-amber-950/40 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(91, 46, 230, 0.3)] opacity-100"
                   : "bg-black/60 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 opacity-70 hover:opacity-100"
               }`}
             >
@@ -944,7 +944,7 @@ export default function MediaRailLayouts({
               onClick={() => onSelectItem(item)}
               className={`group relative text-left rounded-xl overflow-hidden border transition-all duration-200 ${
                 isSelected
-                  ? "border-amber-400 ring-2 ring-amber-400/50 opacity-100 shadow-[0_0_25px_rgba(251,191,36,0.4)] scale-[1.01]"
+                  ? "border-amber-400 ring-2 ring-amber-400/50 opacity-100 shadow-[0_0_25px_rgba(91, 46, 230, 0.4)] scale-[1.01]"
                   : "border-white/15 opacity-70 hover:opacity-100 hover:border-white/35"
               }`}
             >
@@ -991,8 +991,8 @@ export default function MediaRailLayouts({
               onClick={() => onSelectItem(item)}
               className={`group relative text-left rounded-xl p-3 border font-mono transition-all ${
                 isSelected
-                  ? "bg-[#181410] border-amber-500/80 ring-1 ring-amber-400/40 shadow-xl opacity-100"
-                  : "bg-[#0f0c08] border-amber-900/30 opacity-70 hover:opacity-100 hover:border-amber-700/50"
+                  ? "bg-[#0b0912] border-amber-500/80 ring-1 ring-amber-400/40 shadow-xl opacity-100"
+                  : "bg-[#0b0912] border-amber-900/30 opacity-70 hover:opacity-100 hover:border-amber-700/50"
               }`}
             >
               <div className="flex items-center justify-between text-[8px] text-amber-300 font-bold mb-1.5 pb-1 border-b border-amber-500/20">
@@ -1078,7 +1078,7 @@ export default function MediaRailLayouts({
             onClick={() => onSelectItem(item)}
             className={`group relative text-left rounded-2xl overflow-hidden border transition-all duration-300 transform ${
               isSelected
-                ? "border-purple-400 ring-2 ring-purple-500/60 shadow-[0_15px_40px_rgba(168,85,247,0.4)] opacity-100 scale-105 -translate-y-1 z-10"
+                ? "border-purple-400 ring-2 ring-purple-500/60 shadow-[0_15px_40px_rgba(116, 72, 242, 0.4)] opacity-100 scale-105 -translate-y-1 z-10"
                 : "border-white/15 opacity-65 hover:opacity-100 hover:border-white/40 hover:-translate-y-0.5"
             }`}
           >

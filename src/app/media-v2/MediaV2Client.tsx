@@ -503,7 +503,7 @@ export default function MediaV2Client({
         >
           {/* Media Video Box (with Shadows, Rounded Corners & Parallax) */}
           <div
-            className={`relative block w-full overflow-hidden rounded-[20px] bg-[#1a1a1a] border border-white/10 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85),0_12px_24px_-8px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,border-color] duration-300 group-hover:scale-[1.015] group-hover:shadow-[0_36px_70px_-15px_rgba(0,0,0,0.95),0_16px_32px_-8px_rgba(0,0,0,0.75)] group-hover:border-white/20 ${aspectClass}`}
+            className={`relative block w-full overflow-hidden rounded-[20px] bg-[#0b0912] border border-white/10 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85),0_12px_24px_-8px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,border-color] duration-300 group-hover:scale-[1.015] group-hover:shadow-[0_36px_70px_-15px_rgba(0,0,0,0.95),0_16px_32px_-8px_rgba(0,0,0,0.75)] group-hover:border-white/20 ${aspectClass}`}
           >
             {/* Media Thumbnail Image & Autoplaying Video (with Smooth Parallax Shift) */}
             <div className="absolute -top-[10%] -bottom-[10%] left-0 right-0 h-[120%] w-full overflow-hidden">
@@ -537,7 +537,7 @@ export default function MediaV2Client({
           <div className="mt-4 flex flex-col gap-1.5 px-0.5">
             <div className="flex items-center gap-2.5">
               {/* heading-size-ok: card title outside video */}
-              <h2 className="line-clamp-2 tracking-tight text-white group-hover:text-[#f2efa3] transition-colors duration-150 drop-shadow-sm">
+              <h2 className="line-clamp-2 tracking-tight text-white group-hover:text-[#e7e0fd] transition-colors duration-150 drop-shadow-sm">
                 {video.title}
               </h2>
             </div>
@@ -552,7 +552,7 @@ export default function MediaV2Client({
   };
 
   return (
-    <main className="relative z-10 min-h-screen bg-transparent text-white selection:bg-[#f2efa3] selection:text-[#1d1d1b]">
+    <main className="relative z-10 min-h-screen bg-transparent text-white selection:bg-[#e7e0fd] selection:text-[#0b0912]">
       {/* Semantic Accessible Heading */}
       <h1 className="sr-only">7th Heaven — Made By Yellow Media Archive</h1>
 
@@ -638,8 +638,8 @@ export default function MediaV2Client({
                         {/* Title with yellow indicator on hover */}
                         <td className="py-6 pr-6">
                           <div className="flex items-center gap-3">
-                            <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#f2efa3] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
-                            <span className="text-lg font-semibold tracking-tight text-white transition-colors group-hover:text-[#f2efa3] sm:text-2xl">
+                            <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#e7e0fd] opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
+                            <span className="text-lg font-semibold tracking-tight text-white transition-colors group-hover:text-[#e7e0fd] sm:text-2xl">
                               {video.title}
                             </span>
                           </div>
@@ -678,7 +678,7 @@ export default function MediaV2Client({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <div className="absolute right-4 bottom-4 left-4">
                       <div className="flex items-center gap-2">
-                        <span className="h-2.5 w-2.5 rounded-[2px] bg-[#f2efa3]" />
+                        <span className="h-2.5 w-2.5 rounded-[2px] bg-[#e7e0fd]" />
                         <span className="line-clamp-1 text-xs font-bold text-white">
                           {listHoveredVideo.title}
                         </span>
@@ -730,7 +730,7 @@ export default function MediaV2Client({
             onClick={() => setIsFilterOpen(true)}
             className="flex cursor-pointer items-center gap-2.5 rounded-full bg-white/10 py-2 pr-4 pl-2 text-xs font-bold tracking-wider text-white uppercase transition-colors hover:bg-white/20"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-[#f2efa3]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-[#e7e0fd]">
               ✦
             </span>
             <span>
@@ -819,7 +819,7 @@ export default function MediaV2Client({
                         setIsFilterOpen(false);
                       }}
                       className={`cursor-pointer rounded-full border px-6 py-3.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${isSelected
-                        ? "border-[#f2efa3] bg-[#f2efa3] text-black shadow-md scale-105"
+                        ? "border-[#e7e0fd] bg-[#e7e0fd] text-black shadow-md scale-105"
                         : "border-white/15 bg-white/5 text-white/80 hover:border-white/40 hover:bg-white/15"
                         }`}
                     >
@@ -835,7 +835,7 @@ export default function MediaV2Client({
               <button
                 type="button"
                 onClick={() => setIsFilterOpen(false)}
-                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#f2efa3] shadow-lg transition-transform hover:scale-110 hover:bg-white/20"
+                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#e7e0fd] shadow-lg transition-transform hover:scale-110 hover:bg-white/20"
                 aria-label="Close filters"
               >
                 <X className="h-5 w-5" />
@@ -859,7 +859,7 @@ export default function MediaV2Client({
               {/* Modal Top Bar */}
               <div className="flex h-14 items-center justify-between border-b border-white/10 px-6">
                 <div className="flex items-center gap-3">
-                  <span className="h-2.5 w-2.5 rounded-[2px] bg-[#f2efa3] shadow-[0_0_8px_#f2efa3]" />
+                  <span className="h-2.5 w-2.5 rounded-[2px] bg-[#e7e0fd] shadow-[0_0_8px_#f2efa3]" />
                   <span className="line-clamp-1 text-sm font-bold text-white">
                     {playingVideo.title}
                   </span>

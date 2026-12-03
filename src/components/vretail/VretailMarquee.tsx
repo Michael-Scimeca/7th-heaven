@@ -15,8 +15,8 @@ export default function VretailMarquee({ theme = "lilac" }: VretailMarqueeProps)
       aria-labelledby="vretail-marquee-heading"
       className={`relative z-10 w-full pt-16 pb-20 border-t overflow-hidden transition-colors ${
         isLilac
-          ? "lilac-theme bg-white/25 border-[#4a2e8c]/15 backdrop-blur-md"
-          : "bg-[#0d0724]/70 border-purple-500/20 backdrop-blur-md"
+          ? "lilac-theme bg-white/25 border-[#311787]/15 backdrop-blur-md"
+          : "bg-[#0b0912]/70 border-purple-500/20 backdrop-blur-md"
       }`}
     >
       <div className="site-container w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-left">
@@ -30,7 +30,7 @@ export default function VretailMarquee({ theme = "lilac" }: VretailMarqueeProps)
         </h2>
         <p
           className={`text-sm sm:text-base max-w-2xl leading-relaxed ${
-            isLilac ? "text-[#3b3260]" : "text-purple-200/80"
+            isLilac ? "text-[#311787]" : "text-purple-200/80"
           }`}
         >
           Over the years, 7th Heaven has shared the stage with legendary artists and has been featured across top national TV networks, radio stations, and major press publications.

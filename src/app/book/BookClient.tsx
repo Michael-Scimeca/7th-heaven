@@ -1240,7 +1240,7 @@ function BookPageContent({
               <div className="flex w-full flex-col gap-3">
                 <Link
                   href="/book"
-                  className="transition-[background-color,color,border-color,box-shadow] inline-flex w-full items-center justify-center bg-[var(--color-accent)] px-8 py-4 shadow-[0_0_20px_rgba(255,10,61,0.3)] hover:bg-[var(--color-accent)]/80 hover:shadow-[0_0_30px_rgba(255,10,61,0.5)]"
+                  className="transition-[background-color,color,border-color,box-shadow] inline-flex w-full items-center justify-center bg-[var(--color-accent)] px-8 py-4 shadow-[0_0_20px_rgba(91, 46, 230, 0.3)] hover:bg-[var(--color-accent)]/80 hover:shadow-[0_0_30px_rgba(91, 46, 230, 0.5)]"
                 >
                   Book Another Show
                 </Link>
@@ -1546,7 +1546,7 @@ function BookPageContent({
               <Stack gap="lg">
                 {/* Planner Status / Sign In Callout */}
                 {isLoggedIn && (member?.role === "event_planner" || member?.role === "admin") ? (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[var(--radius-box)] border border-emerald-500/30 bg-emerald-950/20 p-4 sm:p-5 shadow-[0_4px_20px_rgba(16,185,129,0.08)]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[var(--radius-box)] border border-emerald-500/30 bg-emerald-950/20 p-4 sm:p-5 shadow-[0_4px_20px_rgba(69, 32, 184, 0.08)]">
                     <div className="flex items-start sm:items-center gap-3">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-box)] border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
                         <Check className="h-4 w-4 text-emerald-300" />
@@ -1586,7 +1586,7 @@ function BookPageContent({
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[var(--radius-box)] border border-purple-500/30 bg-gradient-to-r from-purple-950/50 via-purple-900/30 to-purple-950/50 p-4 sm:p-5 shadow-[0_4px_24px_rgba(168,85,247,0.12)]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[var(--radius-box)] border border-purple-500/30 bg-gradient-to-r from-purple-950/50 via-purple-900/30 to-purple-950/50 p-4 sm:p-5 shadow-[0_4px_24px_rgba(116, 72, 242, 0.12)]">
                     <div className="flex items-start sm:items-center gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-box)] border border-purple-400/30 bg-purple-500/20 text-purple-300">
                         <Sparkles className="h-5 w-5 text-purple-300" />
@@ -1604,7 +1604,7 @@ function BookPageContent({
                       <button
                         type="button"
                         onClick={() => openModal("login", "planner")}
-                        className="transition-all inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-box)] border border-purple-400/40 bg-purple-600 hover:bg-purple-500 text-white font-medium px-4 py-2 text-xs shadow-[0_0_15px_rgba(168,85,247,0.35)] hover:shadow-[0_0_20px_rgba(168,85,247,0.5)]"
+                        className="transition-all inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-box)] border border-purple-400/40 bg-purple-600 hover:bg-purple-500 text-white font-medium px-4 py-2 text-xs shadow-[0_0_15px_rgba(116, 72, 242, 0.35)] hover:shadow-[0_0_20px_rgba(116, 72, 242, 0.5)]"
                       >
                         <LogIn className="h-3.5 w-3.5" />
                         <span>Sign in as Planner</span>
@@ -1683,7 +1683,7 @@ function BookPageContent({
                         s.sectionId === "schedule" ||
                         s.sectionId === "step-1",
                     )?.title || "Primary Event Schedule"}{" "}
-                    <span className="text-[#c27aff]">*</span>
+                    <span className="text-[#b5a0ff]">*</span>
                   </>
                 }
                 subtitle={
@@ -1958,7 +1958,7 @@ function BookPageContent({
                             <button
                               type="button"
                               onClick={() => setShowMapPicker(true)}
-                              className="transition-colors flex cursor-pointer items-center gap-1 text-[#c27aff] hover:text-white"
+                              className="transition-colors flex cursor-pointer items-center gap-1 text-[#b5a0ff] hover:text-white"
                             >
                               <MapPin className="h-3.5 w-3.5" /> Pick on Map
                             </button>
@@ -2461,7 +2461,7 @@ function BookPageContent({
                           cx="24"
                           cy="24"
                           r="19"
-                          stroke="#06b6d4"
+                          stroke="#4520b8"
                           strokeWidth="3.5"
                           fill="transparent"
                           strokeDasharray={2 * Math.PI * 19}
@@ -2489,7 +2489,7 @@ function BookPageContent({
 
                   {/* Header: Title + Live Review Badge */}
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-[family-name:var(--font-anton)] text-3xl sm:text-4xl uppercase tracking-wider text-white">
+                    <h3 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl uppercase tracking-wider text-white">
                       Booking Summary
                     </h3>
                     <span className="rounded-full border border-purple-400/30 bg-purple-500/20 px-2.5 py-0.5 text-xs font-semibold text-purple-300 whitespace-nowrap">
@@ -2603,7 +2603,7 @@ function BookPageContent({
                       fullWidth
                       type="submit"
                       disabled={submitting}
-                      className="rounded-full bg-[#f5b842] hover:bg-[#eab03b] text-[#120d1c] font-bold py-3.5 shadow-[0_0_24px_rgba(245,184,66,0.35)] hover:shadow-[0_0_32px_rgba(245,184,66,0.5)] transition-all"
+                      className="rounded-full bg-[#7448f2] hover:bg-[#5b2ee6] text-[#0b0912] font-bold py-3.5 shadow-[0_0_24px_rgba(116, 72, 242, 0.35)] hover:shadow-[0_0_32px_rgba(116, 72, 242, 0.5)] transition-all"
                     >
                       {submitting ? (
                         <>
@@ -2725,7 +2725,7 @@ function BookPageContent({
             onClick={() => setSummaryDrawerOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-white/10 bg-[#120826] p-6 shadow-2xl">
+          <div className="relative z-10 flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-white/10 bg-[#0b0912] p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-4">
               <h3 className="text-lg font-bold text-white">Live Booking Summary</h3>
               <button
@@ -2794,11 +2794,11 @@ function MapPickerModal({
       />
       <div
         data-lenis-prevent
-        className="custom-scrollbar relative z-10 max-h-[90vh] w-full max-w-2xl flex flex-col gap-6 overflow-hidden overflow-y-auto border border-purple-500/40 bg-[#0f0921] p-6"
+        className="custom-scrollbar relative z-10 max-h-[90vh] w-full max-w-2xl flex flex-col gap-6 overflow-hidden overflow-y-auto border border-purple-500/40 bg-[#0b0912] p-6"
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-2">
-            <MapPin className="h-5 w-5 text-[#c27aff]" />
+            <MapPin className="h-5 w-5 text-[#b5a0ff]" />
             <h3 id="map-picker-heading">
               Google Maps Location & Address Picker
             </h3>
@@ -2845,7 +2845,7 @@ function MapPickerModal({
                 >
                   <div className="min-w-0 flex flex-col gap-0.5">
                     <div className="flex items-center gap-1.5">
-                      <Building2 className="h-3.5 w-3.5 shrink-0 text-[#c27aff]" />
+                      <Building2 className="h-3.5 w-3.5 shrink-0 text-[#b5a0ff]" />
                       <span>{item.label}</span>
                     </div>
                     <div>

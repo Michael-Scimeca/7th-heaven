@@ -64,14 +64,71 @@ const quisas = localFont({
   display: "swap",
 });
 
+const godthem = localFont({
+  src: [
+    {
+      path: "../../public/fonts/godthem-semibold.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/godthem-semibold.otf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/godthem-bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/godthem-extrabold.otf",
+      weight: "800",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/godthem-extrabold.otf",
+      weight: "900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-godthem",
+  display: "swap",
+  preload: true,
+});
+
+const kaishou = localFont({
+  src: [
+    {
+      path: "../../public/fonts/kaishou.otf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-kaishou",
+  display: "swap",
+});
+
+const blackWitch = localFont({
+  src: [
+    {
+      path: "../../public/fonts/black-witch.otf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-black-witch",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#210e2a" },
-    { media: "(prefers-color-scheme: light)", color: "#210e2a" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0912" },
+    { media: "(prefers-color-scheme: light)", color: "#0b0912" },
   ],
 };
 
@@ -88,6 +145,7 @@ import PageTransition from "@/components/PageTransition";
 import dynamic from "next/dynamic";
 import { TransitionProvider } from "@/context/TransitionContext";
 import { WebGLTransitionProvider } from "@/components/WebGLNoiseTransition";
+import { CanvasBrushTransitionProvider } from "@/components/CanvasBrushTransition";
 
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
@@ -96,7 +154,6 @@ const PageNav = dynamic(() =>
   import("@/components/PageNav").then((m) => m.PageNav),
 );
 const ClientOnlyExtras = dynamic(() => import("@/components/ClientOnlyExtras"));
-import HomeShaderGradient from "@/components/HomeShaderGradient";
 import GlobalBackgroundLayer from "@/components/background/GlobalBackgroundLayer";
 
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -341,7 +398,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${tanker.variable} ${inter.variable} ${switzer.variable} ${anton.variable} ${ltLemon.variable} ${quisas.variable}`}
+      className={`dark ${godthem.variable} ${kaishou.variable} ${blackWitch.variable} ${tanker.variable} ${inter.variable} ${switzer.variable} ${anton.variable} ${ltLemon.variable} ${quisas.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -414,17 +471,13 @@ export default function RootLayout({
           />
         )}
         <WebGLTransitionProvider>
-          <TransitionProvider>
+          <CanvasBrushTransitionProvider>
+            <TransitionProvider>
             <ThemeProvider initialTokens={defaultThemeTokens as ThemeTokens}>
               <Providers>
                 <ScrollToTop />
                 <GlobalBackgroundLayer />
-                <div
-                  id="global-ambient-gradient"
-                  className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(circle_at_20%_25%,rgba(133,15,183,0.4)_0%,transparent_55%),radial-gradient(circle_at_75%_65%,rgba(97,30,189,0.35)_0%,transparent_55%),radial-gradient(circle_at_50%_35%,rgba(164,62,23,0.25)_0%,transparent_50%)]"
-                />
                 <SmoothScroll>
-                  <HomeShaderGradient />
                   <ProgressiveBlur position="top" />
                   <Header />
                   <div
@@ -448,7 +501,8 @@ export default function RootLayout({
                 </SmoothScroll>
               </Providers>
             </ThemeProvider>
-          </TransitionProvider>
+            </TransitionProvider>
+          </CanvasBrushTransitionProvider>
         </WebGLTransitionProvider>
       </body>
     </html>

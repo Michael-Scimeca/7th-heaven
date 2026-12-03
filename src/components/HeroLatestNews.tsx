@@ -66,7 +66,7 @@ export default function HeroLatestNews() {
       <Link
         href={news.href}
         aria-label={`Read more: ${news.title}`}
-        className="mt-1 inline-flex min-h-10 items-center rounded-full bg-[#f5b942] px-5 text-sm font-semibold !text-[#14101c] no-underline transition-colors hover:bg-[#fffbb5]"
+        className="mt-1 inline-flex min-h-10 items-center rounded-full bg-[#7448f2] px-5 text-sm font-semibold !text-[#0b0912] no-underline transition-colors hover:bg-[#e7e0fd]"
       >
         Read more
       </Link>

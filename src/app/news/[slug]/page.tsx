@@ -232,12 +232,12 @@ export default async function NewsArticlePage({
               className="mb-0 py-0"
               items={[
                 { name: "Home", href: "/" },
-                { name: "News", href: "/#news" },
+                { name: "News", href: "/news" },
                 { name: article.title },
               ]}
             />
             <Link
-              href="/#news"
+              href="/news"
               className="transition-colors inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-white"
             >
               <DotChevronLeft className="h-3.5 w-3.5" />
@@ -278,7 +278,7 @@ export default async function NewsArticlePage({
 
         {/* Footer CTA */}
         <div className="mt-6 flex flex-wrap gap-4 border-t border-white/10 pt-6">
-          <Button variant="secondary" size="md" href="/#news" icon={<DotChevronLeft className="h-4 w-4" />}>
+          <Button variant="secondary" size="md" href="/news" icon={<DotChevronLeft className="h-4 w-4" />}>
             ALL NEWS
           </Button>
           <Button variant="primary" size="md" href="/shows">
@@ -306,7 +306,7 @@ export default async function NewsArticlePage({
                   </p>
                 </div>
                 <Link
-                  href="/#news"
+                  href="/news"
                   className="transition-colors hidden items-center gap-1.5 hover:text-white sm:inline-flex"
                 >
                   View All <DotChevronRight className="h-4 w-4" />

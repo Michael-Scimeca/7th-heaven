@@ -64,7 +64,7 @@ export default function CruiseFaqSection({
                 className="overflow-hidden"
                 style={{
                   borderBottomColor: isExpanded
-                    ? "rgba(192, 132, 252, 0.6)"
+                    ? "rgba(181, 160, 255, 0.6)"
                     : undefined,
                 }}
               >

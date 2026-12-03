@@ -1200,7 +1200,7 @@ export default function RockNRollKidsClient({
                   {remainingItems.map((prod: any) => (
                     <article
                       key={prod.id}
-                      className="group flex flex-col justify-between overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[#0b0718]/90 p-4 shadow-lg transition-all duration-300 hover:border-purple-400/40 hover:bg-white/[0.05]"
+                      className="group flex flex-col justify-between overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[#0b0912]/90 p-4 shadow-lg transition-all duration-300 hover:border-purple-400/40 hover:bg-white/[0.05]"
                     >
                       <div>
                         <div className="relative mb-3 aspect-[3/4] w-full overflow-hidden rounded-[calc(var(--radius-box)-6px)] bg-black/40">
@@ -1248,7 +1248,7 @@ export default function RockNRollKidsClient({
                   return (
                     <article
                       key={prod.id}
-                      className={`group relative overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[#0c0819] p-4 flex flex-col justify-between transition-all hover:border-amber-400/50 hover:shadow-2xl ${
+                      className={`group relative overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[#0b0912] p-4 flex flex-col justify-between transition-all hover:border-amber-400/50 hover:shadow-2xl ${
                         isLarge ? "sm:col-span-2 sm:row-span-2 min-h-[440px]" : isWide ? "sm:col-span-2 min-h-[260px]" : "min-h-[220px]"
                       }`}
                     >
@@ -1363,7 +1363,7 @@ export default function RockNRollKidsClient({
                       head.item && (
                         <div
                           key={head.item.id || head.tag}
-                          className="group relative overflow-hidden rounded-[var(--radius-box)] border-2 border-purple-500/40 bg-[#0d081f] p-5 shadow-2xl transition-all hover:border-amber-400 flex flex-col sm:flex-row gap-5 items-center"
+                          className="group relative overflow-hidden rounded-[var(--radius-box)] border-2 border-purple-500/40 bg-[#0b0912] p-5 shadow-2xl transition-all hover:border-amber-400 flex flex-col sm:flex-row gap-5 items-center"
                         >
                           <div className="relative aspect-[3/4] w-44 shrink-0 overflow-hidden rounded-xl bg-black shadow-xl">
                             <Image src={head.item.coverImg} alt={head.item.title} fill sizes="176px" className="object-cover group-hover:scale-105 transition-transform duration-500" priority />
@@ -1389,7 +1389,7 @@ export default function RockNRollKidsClient({
                       </div>
                       <h4 className="font-bold text-white truncate">{prod.title}</h4>
                       <p className="text-[11px] text-white/60 truncate">{prod.badge}</p>
-                      <Button variant="secondary" size="sm" fullWidth href={prod.amazonUrl} target="_blank" rel="noopener noreferrer" className="mt-2 text-[10px]">
+                      <Button variant="secondary" size="sm" fullWidth href={prod.amazonUrl} target="_blank" rel="noopener noreferrer" className="mt-2">
                         Amazon
                       </Button>
                     </article>
@@ -1459,7 +1459,7 @@ export default function RockNRollKidsClient({
             return (
               <div className="flex flex-col gap-10 items-center [overflow-anchor:auto]">
                 {leadItem && (
-                  <div className="group bg-[#fcfcfd] text-black p-6 pb-8 rounded-sm shadow-2xl transition-transform hover:scale-[1.01] -rotate-1 max-w-xl w-full border border-neutral-300">
+                  <div className="group bg-[#ffffff] text-black p-6 pb-8 rounded-sm shadow-2xl transition-transform hover:scale-[1.01] -rotate-1 max-w-xl w-full border border-neutral-300">
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-black/95 rounded-sm">
                       <Image src={leadItem.coverImg} alt={leadItem.title} fill sizes="(max-width: 768px) 100vw, 576px" className="object-cover" priority />
                       <div className="absolute top-3 left-3 bg-red-600 text-white font-mono text-[10px] font-bold uppercase px-2.5 py-1 tracking-widest shadow">
@@ -1483,7 +1483,7 @@ export default function RockNRollKidsClient({
                   {remainingItems.map((prod: any, i: number) => {
                     const rotation = i % 3 === 0 ? "hover:rotate-2 rotate-1" : i % 3 === 1 ? "hover:-rotate-2 -rotate-1" : "hover:rotate-1";
                     return (
-                      <div key={prod.id} className={`group bg-[#f8f8fa] text-black p-4 pb-6 rounded-sm shadow-xl transition-all hover:-translate-y-1.5 ${rotation}`}>
+                      <div key={prod.id} className={`group bg-[#ffffff] text-black p-4 pb-6 rounded-sm shadow-xl transition-all hover:-translate-y-1.5 ${rotation}`}>
                         <div className="relative aspect-[3/4] w-full overflow-hidden bg-black/90 rounded-sm">
                           <Image src={prod.coverImg} alt={prod.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                         </div>
@@ -2100,7 +2100,7 @@ export default function RockNRollKidsClient({
                 {filteredProducts.map((prod: any, idx: number) => (
                   <div
                     key={prod.id}
-                    className="group border-2 border-amber-400 bg-black p-4 text-left shadow-[6px_6px_0px_0px_rgba(251,191,36,0.8)] hover:shadow-[10px_10px_0px_0px_rgba(251,191,36,1)] transition-all"
+                    className="group border-2 border-amber-400 bg-black p-4 text-left shadow-[6px_6px_0px_0px_rgba(91, 46, 230, 0.8)] hover:shadow-[10px_10px_0px_0px_rgba(91, 46, 230, 1)] transition-all"
                   >
                     <div className="flex items-center justify-between border-b-2 border-amber-400 pb-2 mb-3 text-xs">
                       <span className="bg-amber-400 text-black px-2 py-0.5 font-black uppercase">SYS.0{idx + 1}</span>

@@ -42,11 +42,11 @@ export default function LiquidGlassTestClient() {
   const drag = useDrag({ x: 0, y: 0 });
 
   return (
-    <main style={{ ...body, minHeight: "100vh", background: "#120914", color: "#fff", position: "relative" }}>
+    <main style={{ ...body, minHeight: "100vh", background: "#0b0912", color: "#fff", position: "relative" }}>
       {/* busy backdrop so the refraction is obvious */}
       <section style={{ position: "relative", minHeight: "100vh", overflow: "hidden" }}>
         <img src="/images/hero/band-performance.webp" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.85 }} />
-        <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(90deg, rgba(255,251,181,.35) 0 2px, transparent 2px 60px)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(90deg, rgba(231, 224, 253, .35) 0 2px, transparent 2px 60px)" }} />
         <h1 style={{ ...heading, position: "absolute", left: 24, bottom: 24, margin: 0, fontSize: "clamp(64px, 14vw, 220px)", lineHeight: 0.9, textTransform: "uppercase" }}>
           7th Heaven
         </h1>

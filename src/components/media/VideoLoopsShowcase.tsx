@@ -100,7 +100,7 @@ export default function VideoLoopsShowcase({
           <div className="flex items-center gap-2 text-purple-200">
             <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
             <span>
-              <strong>Active :root Setup:</strong> 25% Darkness • #0b0414 Obsidian • to-top Gradient • 64px Blur • 10% Opacity • 159% Saturation
+              <strong>Active :root Setup:</strong> 25% Darkness • #0b0912 Obsidian • to-top Gradient • 64px Blur • 10% Opacity • 159% Saturation
             </span>
           </div>
           <span className="text-[11px] text-zinc-400">Bandwidth: ~2MB per loop vs 27MB original</span>
@@ -116,7 +116,7 @@ export default function VideoLoopsShowcase({
                 key={preset.id}
                 className={`relative rounded-[22px] overflow-hidden border p-4 flex flex-col justify-between gap-3 transition-all ${
                   isSelected
-                    ? "border-amber-400/60 bg-white/[0.07] shadow-[0_0_25px_rgba(245,158,11,0.2)]"
+                    ? "border-amber-400/60 bg-white/[0.07] shadow-[0_0_25px_rgba(91, 46, 230, 0.2)]"
                     : "border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.05]"
                 }`}
               >
@@ -149,7 +149,7 @@ export default function VideoLoopsShowcase({
 
                   {/* Gradient Scrim when in backdrop preview mode */}
                   {previewMode === "backdrop" && (
-                    <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0b0414]/90 via-[#0b0414]/50 to-[#0b0414]/70" />
+                    <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0b0912]/90 via-[#0b0912]/50 to-[#0b0912]/70" />
                   )}
 
                   {/* Overlay Meta */}

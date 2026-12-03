@@ -174,7 +174,7 @@ export function Avatar({
         : "border-0";
 
   const glowClass = glow
-    ? "shadow-[0_0_25px_rgba(168,85,247,0.3)]"
+    ? "shadow-[0_0_25px_rgba(116, 72, 242, 0.3)]"
     : "";
 
   const effectiveBadge = badge ?? (role === "admin" ? "ADMIN" : undefined);

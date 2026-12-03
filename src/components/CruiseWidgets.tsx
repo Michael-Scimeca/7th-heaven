@@ -90,7 +90,7 @@ export function DailyPoll() {
     (voted !== null ? 1 : 0);
 
   return (
-    <div className="group relative overflow-hidden border border-white/10 bg-[var(--color-bg-surface)] p-8 shadow-[0_0_30px_rgba(16,185,129,0.05)]">
+    <div className="group relative overflow-hidden border border-white/10 bg-[var(--color-bg-surface)] p-8 shadow-[0_0_30px_rgba(69, 32, 184, 0.05)]">
       <div className="absolute top-0 right-0 p-6 opacity-10">
         <span className="text-8xl">🗳️</span>
       </div>
@@ -648,7 +648,7 @@ export function BookingManager({ email }: { email?: string }) {
       {/* 2. Travel Readiness, Billing & Support Card */}
       <article
         aria-labelledby="booking-billing-heading"
-        className="relative overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[var(--color-bg-glass,rgba(18,18,24,0.55))] p-6 shadow-xl backdrop-blur-md md:p-8"
+        className="relative overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[var(--color-bg-glass,rgba(11, 9, 18, 0.55))] p-6 shadow-xl backdrop-blur-md md:p-8"
       >
         <SectionHeader
           id="booking-billing-heading"
@@ -960,10 +960,10 @@ function PaymentModal({
         onClick={processing || success ? undefined : onClose}
       />
 
-      <div className="relative w-full max-w-md overflow-hidden border border-white/10 bg-[var(--color-bg-surface)] text-left shadow-[0_0_50px_rgba(6,182,212,0.15)]">
+      <div className="relative w-full max-w-md overflow-hidden border border-white/10 bg-[var(--color-bg-surface)] text-left shadow-[0_0_50px_rgba(69, 32, 184, 0.15)]">
         {success ? (
           <div className="flex flex-col gap-4 p-8 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center border border-emerald-500/30 bg-emerald-500/10 text-2xl shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center border border-emerald-500/30 bg-emerald-500/10 text-2xl shadow-[0_0_20px_rgba(69, 32, 184, 0.2)]">
               <CheckMarkIcon className="h-8 w-8 text-emerald-400" />
             </div>
             <h3>Payment Successful</h3>
@@ -1144,7 +1144,7 @@ export function ImportantLinksWidget() {
   if (links.length === 0) return null;
 
   return (
-    <div className="group relative overflow-hidden border border-white/10 bg-[var(--color-bg-glass,rgba(18,18,24,0.45))] p-6 md:p-8">
+    <div className="group relative overflow-hidden border border-white/10 bg-[var(--color-bg-glass,rgba(11, 9, 18, 0.45))] p-6 md:p-8">
       <div className="absolute top-0 right-0 p-6 opacity-10">
         <span className="text-8xl">🔗</span>
       </div>
@@ -1263,7 +1263,7 @@ export function CaptainsLog() {
       <div className="flex items-center gap-4 border border-white/10 bg-black/40 p-4">
         <button
           onClick={() => setIsPlaying(!isPlaying)}
-          className="transition-colors flex h-12 w-12 shrink-0 items-center justify-center bg-[var(--color-accent)] hover:bg-[#851de7]"
+          className="transition-colors flex h-12 w-12 shrink-0 items-center justify-center bg-[var(--color-accent)] hover:bg-[#5b2ee6]"
         >
           {isPlaying ? (
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">

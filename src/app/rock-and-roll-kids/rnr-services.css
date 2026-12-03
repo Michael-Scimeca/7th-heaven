@@ -3,10 +3,10 @@
    noise background shows through; text animates with fade/blur only. */
 
 .rnrv {
-  --ink: #f3eef8;
-  --soft: rgba(243, 238, 248, 0.72);
-  --hair: rgba(243, 238, 248, 0.22);
-  --sun: #fffbb5;
+  --ink: #ffffff;
+  --soft: rgba(255, 255, 255, 0.72);
+  --hair: rgba(255, 255, 255, 0.22);
+  --sun: #e7e0fd;
   --display: var(--font-family-display, "Anton", var(--font-anton), sans-serif);
   --lemon: var(--font-family-lemon, "LTLemon", var(--font-ltlemon), cursive, sans-serif);
   --body: var(--font-family-sans, "Inter", var(--font-inter), sans-serif);
@@ -43,7 +43,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5, 3, 8, 0.55) 0%, rgba(5, 3, 8, 0.45) 50%, rgba(5, 3, 8, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(11, 9, 18, 0.55) 0%, rgba(11, 9, 18, 0.45) 50%, rgba(11, 9, 18, 0.8) 100%);
 }
 
 .rnrv-giant,

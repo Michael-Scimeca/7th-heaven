@@ -16,12 +16,12 @@ export default function HalftoneTourPage() {
       <h1 className="font-heading text-[clamp(56px,11vw,168px)] leading-[0.9] uppercase">
         30 songs in
         <br />
-        <span className="text-[#ffb627]">30 minutes</span>
+        <span className="text-[#5b2ee6]">30 minutes</span>
       </h1>
       <div className="mt-auto border-t border-white/15">
         {SHOWS.map((s) => (
           <div key={s.date} className="grid grid-cols-[8rem_1fr_auto] items-center gap-4 border-b border-white/15 py-4 text-sm md:text-base">
-            <span className="font-mono text-[#ffb627]">{s.date}</span>
+            <span className="font-mono text-[#5b2ee6]">{s.date}</span>
             <span>{s.place}</span>
             <HalftoneLink
               href="/halftone-test/contact"

@@ -26,7 +26,7 @@ export default function ProgressiveBlur({
 
       {(position === "bottom" || position === "both") && (
         <div
-          className={`pointer-events-none fixed right-0 bottom-0 left-0 isolate z-40 h-[110px] w-full overflow-hidden bg-gradient-to-t from-[#05030a]/90 via-[#05030a]/50 to-transparent backdrop-blur-md ${className}`}
+          className={`pointer-events-none fixed right-0 bottom-0 left-0 isolate z-40 h-[110px] w-full overflow-hidden bg-gradient-to-t from-[#0b0912]/90 via-[#0b0912]/50 to-transparent backdrop-blur-md ${className}`}
           aria-hidden="true"
         />
       )}

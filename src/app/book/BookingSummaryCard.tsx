@@ -121,7 +121,7 @@ export default function BookingSummaryCard({
                 cx="24"
                 cy="24"
                 r="19"
-                stroke="#06b6d4"
+                stroke="#4520b8"
                 strokeWidth="3.5"
                 fill="transparent"
                 strokeDasharray={2 * Math.PI * 19}
@@ -152,7 +152,7 @@ export default function BookingSummaryCard({
         {/* Header: Title in Dashed Box + Live Review Badge */}
         <div className="flex items-center justify-between gap-3">
           <div className="rounded-md border border-dashed border-white/30 bg-white/[0.02] px-2.5 py-1">
-            <h3 className="font-[family-name:var(--font-anton)] text-2xl sm:text-3xl uppercase tracking-wider text-white">
+            <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl uppercase tracking-wider text-white">
               Booking Summary
             </h3>
           </div>
@@ -311,7 +311,7 @@ export default function BookingSummaryCard({
             type={onSubmit ? "button" : "submit"}
             onClick={onSubmit}
             disabled={submitting}
-            className="w-full cursor-pointer rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 py-3.5 px-6 text-center font-bold text-[#120826] shadow-[0_4px_24px_rgba(245,195,68,0.35)] transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-50"
+            className="w-full cursor-pointer rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 py-3.5 px-6 text-center font-bold text-[#0b0912] shadow-[0_4px_24px_rgba(116, 72, 242, 0.35)] transition-all hover:brightness-110 active:scale-[0.99] disabled:opacity-50"
           >
             {submitting ? "Submitting Request..." : "Submit Booking Request"}
           </button>
@@ -336,7 +336,7 @@ export default function BookingSummaryCard({
       </div>
 
       {/* Bottom Card: Questions about booking? Call Rich Hofherr */}
-      <div className="rounded-[var(--radius-box)] border border-white/10 bg-[#160b29]/80 p-4 sm:p-5 backdrop-blur-xl shadow-xl flex items-center gap-3.5">
+      <div className="rounded-[var(--radius-box)] border border-white/10 bg-[#0b0912]/80 p-4 sm:p-5 backdrop-blur-xl shadow-xl flex items-center gap-3.5">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-purple-900/60 text-purple-300 border border-purple-500/30">
           <Headphones className="h-5 w-5" />
         </div>

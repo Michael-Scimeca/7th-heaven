@@ -2166,8 +2166,8 @@ export default function HamburgerWavesPage() {
               aria-pressed={selected === i}
               className={`flex flex-col items-center gap-3 rounded-2xl border px-3 pt-6 pb-4 transition-colors ${
                 selected === i
-                  ? "border-[#a78bfa] bg-[#2a1850]"
-                  : "border-white/10 bg-[#160c28]/80 hover:border-white/30"
+                  ? "border-[#b5a0ff] bg-[#1e0f52]"
+                  : "border-white/10 bg-[#0b0912]/80 hover:border-white/30"
               }`}
             >
               <svg
@@ -2179,11 +2179,11 @@ export default function HamburgerWavesPage() {
                 aria-hidden="true"
               />
               <span className="text-sm text-white/80">
-                <span className="mr-1 font-semibold text-[#a78bfa]">{i + 1}</span>
+                <span className="mr-1 font-semibold text-[#b5a0ff]">{i + 1}</span>
                 {v.n}
               </span>
               {v.twoStage && <span className="text-xs text-white/50">Hover, then press and hold</span>}
-              {selected === i && <span className="text-xs text-[#a78bfa]">In the header now</span>}
+              {selected === i && <span className="text-xs text-[#b5a0ff]">In the header now</span>}
             </button>
   );
 

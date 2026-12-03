@@ -6,22 +6,22 @@ import { AuroraText } from "@/components/AuroraText/AuroraText";
 const PRESETS: { name: string; colors: string[]; speed: number }[] = [
   {
     name: "Ship Beautiful (purple → blue)",
-    colors: ["#7C3AED", "#4F46E5", "#2563EB", "#38BDF8"],
+    colors: ["#5b2ee6", "#7448f2", "#5b2ee6", "#7448f2"],
     speed: 1,
   },
   {
     name: "MagicUI default",
-    colors: ["#FF0080", "#7928CA", "#0070F3", "#38BDF8"],
+    colors: ["#5b2ee6", "#4520b8", "#4520b8", "#7448f2"],
     speed: 1,
   },
   {
     name: "Sunset",
-    colors: ["#F97316", "#EF4444", "#EC4899"],
+    colors: ["#5b2ee6", "#7448f2", "#7448f2"],
     speed: 0.8,
   },
   {
     name: "Emerald",
-    colors: ["#10B981", "#14B8A6", "#06B6D4"],
+    colors: ["#4520b8", "#4520b8", "#4520b8"],
     speed: 1.4,
   },
 ];

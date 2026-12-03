@@ -13,12 +13,12 @@ export interface PillBadgeButtonProps extends React.ButtonHTMLAttributes<HTMLBut
 
 const DOT_COLORS = {
   purple:
-    "bg-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.9)] border-purple-950",
+    "bg-purple-400 shadow-[0_0_10px_rgba(116, 72, 242, 0.9)] border-purple-950",
   emerald:
-    "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)] border-emerald-950",
-  rose: "bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.9)] border-rose-950",
-  cyan: "bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)] border-cyan-950",
-  amber: "bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.9)] border-amber-950",
+    "bg-emerald-400 shadow-[0_0_10px_rgba(91, 46, 230, 0.9)] border-emerald-950",
+  rose: "bg-rose-400 shadow-[0_0_10px_rgba(181, 160, 255, 0.9)] border-rose-950",
+  cyan: "bg-cyan-400 shadow-[0_0_10px_rgba(91, 46, 230, 0.9)] border-cyan-950",
+  amber: "bg-amber-400 shadow-[0_0_10px_rgba(91, 46, 230, 0.9)] border-amber-950",
 };
 
 export const PillBadgeButton = React.forwardRef<
@@ -43,7 +43,7 @@ export const PillBadgeButton = React.forwardRef<
         ref={ref}
         type="button"
         onClick={onClick}
-        className={`relative inline-flex h-10 min-h-[40px] cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#301650]/80 px-4 shadow-[0_2px_10px_rgba(0,0,0,0.3)] transition-[background-color,border-color,box-shadow,transform] hover:border-purple-400/60 hover:bg-[#3d1d66] active:scale-95 ${isActive ? "border-purple-400 bg-[#451f73] shadow-[0_0_15px_rgba(168,85,247,0.4)]" : ""} ${className}`}
+        className={`relative inline-flex h-10 min-h-[40px] cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#1e0f52]/80 px-4 shadow-[0_2px_10px_rgba(0,0,0,0.3)] transition-[background-color,border-color,box-shadow,transform] hover:border-purple-400/60 hover:bg-[#1e0f52] active:scale-95 ${isActive ? "border-purple-400 bg-[#311787] shadow-[0_0_15px_rgba(116, 72, 242, 0.4)]" : ""} ${className}`}
         {...props}
       >
         {showDot && (

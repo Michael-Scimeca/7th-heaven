@@ -26,8 +26,8 @@ export function ElvaButton({
   rel,
   showDot = true,
   gradientId = "elva-grad",
-  startColor = "#0989d8",
-  endColor = "#850dee",
+  startColor = "#4520b8",
+  endColor = "#5b2ee6",
   className = "",
   onClick,
   ...props
@@ -62,11 +62,10 @@ export function ElvaButton({
   const content = (
     <>
       <svg
-        className="pointer-events-none absolute -inset-[2px] transition-opacity"
+        className="pointer-events-none absolute -inset-[2px] blur-[3px] transition-opacity"
         width={svgW}
         height={svgH}
         aria-hidden="true"
-        style={{ filter: "blur(3px)" }}
       >
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="30%" x2="0%" y2="100%">

@@ -97,13 +97,6 @@ const TOGGLES: { key: BoolKey; label: string }[] = [
 ];
 const LAYOUT_KEYS: (keyof Params)[] = ["margin", "tileGap", "projectGap"];
 const STORE = "srt-controls-v3";
-const NAV_LOOKS = [
-  "Side Line", "Numbered", "Filled Pill", "Stacked Cards", "Small Thumbnails",
-  "Big Anton", "Right Aligned", "Dot Rail", "Glass Panel", "Tiny Caps",
-  "Active Grows", "Spotlight", "Image Cards", "Two Columns", "Arrow Marker",
-  "Number Badges", "Edge Tab", "Divider Rows", "Timeline", "Script",
-];
-const NAV_STORE = "srt-nav-look";
 
 /* Every media category that has enough local images to fill its two rows */
 function buildCategories(): Project[] {
@@ -299,23 +292,6 @@ export default function ScrollRowsClient({ variant = "rows" }: { variant?: "rows
   const [playing, setPlaying] = useState<Tile | null>(null);
   const [opened, setOpened] = useState<{ tile: Tile; rect: TileRect; time: number } | null>(null);
   const [revealed, setRevealed] = useState(false);
-  const [navLook, setNavLook] = useState(0);
-  const chooseNavLook = (i: number) => {
-    setNavLook(i);
-    try {
-      localStorage.setItem(NAV_STORE, String(i));
-    } catch {
-      // storage unavailable: the choice lasts for this visit
-    }
-  };
-  useEffect(() => {
-    try {
-      const saved = Number(localStorage.getItem(NAV_STORE));
-      if (saved >= 0 && saved < NAV_LOOKS.length) setNavLook(saved);
-    } catch {
-      // storage unavailable: start with the first layout
-    }
-  }, []);
   const closeOpened = useCallback(() => {
     setOpened(null);
     setRevealed(false);
@@ -399,7 +375,7 @@ export default function ScrollRowsClient({ variant = "rows" }: { variant?: "rows
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      host.appendChild(renderer.domElement);
+      host.replaceChildren(renderer.domElement);
       const scene = new THREE.Scene();
       const camera = new THREE.Camera();
       const view = new THREE.Vector2(1, 1);
@@ -904,16 +880,7 @@ export default function ScrollRowsClient({ variant = "rows" }: { variant?: "rows
       data-opened={revealed ? "true" : undefined}
     >
       {elevate && (
-        <TileOpener opened={opened} onReveal={revealOpened} onClose={closeOpened}>
-          <p aria-live="polite">Nav layout {navLook + 1}: {NAV_LOOKS[navLook]}</p>
-          <div className="srt-nav-picker">
-            {NAV_LOOKS.map((name, i) => (
-              <button key={name} type="button" title={name} aria-label={name} aria-pressed={i === navLook} onClick={() => chooseNavLook(i)}>
-                {i + 1}
-              </button>
-            ))}
-          </div>
-        </TileOpener>
+        <TileOpener opened={opened} onReveal={revealOpened} onClose={closeOpened} />
       )}
       <div ref={hostRef} className="srt-canvas" aria-hidden="true" />
       <div ref={captionsRef} className="srt-captions" aria-hidden="true" />
@@ -940,30 +907,6 @@ export default function ScrollRowsClient({ variant = "rows" }: { variant?: "rows
         <Link href="/media">Media</Link>
         <Link href="/contact">Contact</Link>
       </nav>
-
-      {elevate && (
-        <nav className="srt-sidenav" data-look={navLook + 1} aria-label="Media categories">
-          <ul>
-            {projects.map((p, i) => (
-              <li key={p.name}>
-                <button
-                  type="button"
-                  aria-current={i === current ? "true" : undefined}
-                  onClick={() => jumpRef.current(i)}
-                >
-                  <span className="srt-nav-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="srt-nav-thumb" src={p.tiles[0]?.image} alt="" loading="lazy" />
-                  <span className="srt-nav-name">{p.name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <Link href="/media" className="srt-sidenav-all">
-            All Media
-          </Link>
-        </nav>
-      )}
 
       <div ref={pillRef} className="srt-menu" data-on="false">
         {!elevate && <span className="srt-logo">7th Heaven</span>}

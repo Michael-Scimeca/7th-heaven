@@ -78,7 +78,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, #05030a 0%, transparent 100%);
+  background: linear-gradient(to top, #0b0912 0%, transparent 100%);
   opacity: var(--pb-tint);
   pointer-events: none;
 }
@@ -125,16 +125,16 @@ html[data-pb-layers="3"] .progressive-blur__layer.is--2 {
   }
 
   .progressive-blur.is-top::after {
-    background: linear-gradient(to bottom, #05030a 0%, transparent 100%);
+    background: linear-gradient(to bottom, #0b0912 0%, transparent 100%);
   }
 }
 
 /* No backdrop-filter support, or the user asked for less transparency. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .progressive-blur__layer { display: none; }
-  .progressive-blur.is-top { background: linear-gradient(to top, #05030a 0%, transparent 100%); }
+  .progressive-blur.is-top { background: linear-gradient(to top, #0b0912 0%, transparent 100%); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .progressive-blur__layer { display: none; }
-  .progressive-blur.is-top { background: linear-gradient(to top, #05030a 0%, transparent 100%); }
+  .progressive-blur.is-top { background: linear-gradient(to top, #0b0912 0%, transparent 100%); }
 }

@@ -1,0 +1,214 @@
+.pageRoot {
+  --c-white: #ffffff;
+  --c-black: #101214;
+  --c-grey-dark: #544d56;
+  --c-yellow: #f4ff1e;
+  --c-green: #0f7f69;
+  --c-blue: #3687ff;
+  --c-red: #ff4f36;
+  --c-berry: #c8c2cf;
+  --c-purple: #a399a8;
+  --c-grey: #e6dfe4;
+  --ui-fg: #101214;
+  --ui-muted: rgba(16, 18, 20, 0.68);
+  --ui-card-bg: rgba(16, 18, 20, 0.82);
+  --ui-border: rgba(16, 18, 20, 0.16);
+
+  position: relative;
+  min-height: 100dvh;
+  color: var(--ui-fg);
+  isolation: isolate;
+}
+
+.pageRootDark {
+  --ui-fg: #ffffff;
+  --ui-muted: rgba(255, 255, 255, 0.72);
+  --ui-card-bg: rgba(16, 18, 20, 0.86);
+  --ui-border: rgba(255, 255, 255, 0.16);
+}
+
+.canvasLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.webglCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cssBackdropBlurLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  backdrop-filter: blur(var(--ov-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--ov-blur, 0px));
+}
+
+.contentWrap {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 112px 32px 96px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+@media (max-width: 809.98px) {
+  .contentWrap {
+    padding: 96px 16px 72px;
+    gap: 32px;
+  }
+}
+
+.heroHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 780px;
+}
+
+.presetDock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-box, 20px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 18, 20, 0.84);
+  backdrop-filter: blur(20px);
+}
+
+.presetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--font-size-button, 0.875rem);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.presetBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.presetBtnActive {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.swatchCluster {
+  display: inline-flex;
+  align-items: center;
+}
+
+.swatchDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot-color, #394dfe);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.swatchDot + .swatchDot {
+  margin-left: -3px;
+}
+
+.infoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 880px;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.specCard {
+  padding: 20px;
+  border-radius: var(--radius-box, 20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(16, 18, 20, 0.82);
+  backdrop-filter: blur(20px);
+  color: #ffffff;
+}
+
+.inspectorAside {
+  position: fixed;
+  top: 96px;
+  right: 20px;
+  z-index: 50;
+  width: min(410px, calc(100vw - 32px));
+  max-height: calc(100dvh - 116px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-box, 20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(16, 18, 20, 0.92);
+  backdrop-filter: blur(24px);
+  color: #ffffff;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+@media (max-width: 1099.98px) {
+  .inspectorAside {
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+    max-height: 64dvh;
+  }
+}
+
+.inspectorBody {
+  overflow-y: auto;
+  padding: 0 16px 16px;
+  scrollbar-width: thin;
+}
+
+.colorInputSwatch {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.overlayPreviewStrip {
+  height: 28px;
+  width: 100%;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--ov-c1, #531161) 0%,
+    var(--ov-c2, #394dfe) 50%,
+    var(--ov-c3, #e14435) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}

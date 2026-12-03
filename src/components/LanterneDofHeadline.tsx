@@ -11,7 +11,7 @@ export interface LanterneDofHeadlineProps {
   readonly headingId?: string;
   /** Horizontal alignment of the display typography inside the stage. */
   readonly align?: "center" | "left";
-  /** CSS hex or rgb color for the display letterforms (e.g. "#FFFFFF" or "#E83D18"). */
+  /** CSS hex or rgb color for the display letterforms (e.g. "#FFFFFF" or "#5b2ee6"). */
   readonly color?: string;
   /** Maximum vertical pitch tilt angle in degrees when tracking cursor Y. */
   readonly maxTiltXDeg?: number;

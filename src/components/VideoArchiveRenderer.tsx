@@ -185,7 +185,7 @@ export default function VideoArchiveRenderer({
                 </div>
 
                 <div className="flex flex-col xl:flex-row xl:items-baseline gap-1 xl:gap-3 min-w-0">
-                  <h3 className="font-heading text-lg sm:text-xl md:text-2xl lg:text-3xl uppercase tracking-tight text-white group-hover:text-[#f2efa3] transition-colors truncate">
+                  <h3 className="font-heading text-lg sm:text-xl md:text-2xl lg:text-3xl uppercase tracking-tight text-white group-hover:text-[#e7e0fd] transition-colors truncate">
                     {displayTitle}
                   </h3>
                   <span className="font-serif italic font-normal text-white/50 text-xs sm:text-sm md:text-base shrink-0 whitespace-nowrap">
@@ -222,7 +222,7 @@ export default function VideoArchiveRenderer({
                     {video.year}
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 rounded border border-[#f2efa3]/30 bg-[#f2efa3]/10 px-2.5 py-0.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#f2efa3] group-hover:bg-[#f2efa3] group-hover:text-black transition-all">
+                <span className="inline-flex items-center gap-1 rounded border border-[#e7e0fd]/30 bg-[#e7e0fd]/10 px-2.5 py-0.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#e7e0fd] group-hover:bg-[#e7e0fd] group-hover:text-black transition-all">
                   {isPhoto ? "View" : "Play"}
                 </span>
               </div>
@@ -287,11 +287,11 @@ export default function VideoArchiveRenderer({
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent p-4 sm:p-6 md:p-7 flex flex-col justify-end">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-2.5 w-2.5 rounded-full animate-pulse bg-rose-500" />
-                  <span className="text-xs uppercase font-mono tracking-widest text-[#f2efa3] font-bold">
+                  <span className="text-xs uppercase font-mono tracking-widest text-[#e7e0fd] font-bold">
                     {isFirstPhoto ? "Featured Band Photography" : "Featured Spotlight Video"}
                   </span>
                 </div>
-                <h3 className="font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl uppercase text-white mt-1 group-hover:text-[#f2efa3] transition-colors line-clamp-2">
+                <h3 className="font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl uppercase text-white mt-1 group-hover:text-[#e7e0fd] transition-colors line-clamp-2">
                   {firstVideo.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-white/80 mt-1 max-w-lg">
@@ -339,11 +339,11 @@ export default function VideoArchiveRenderer({
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/40 to-transparent p-2.5 sm:p-3 md:p-4">
-                      <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#f2efa3]">
+                      <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#e7e0fd]">
                         {isPhoto ? "Photo" : "Video"}
                         {v.duration ? ` • ${v.duration}` : ""}
                       </span>
-                      <h3 className="line-clamp-2 font-heading text-sm sm:text-base md:text-lg uppercase leading-tight tracking-wide text-white transition-colors group-hover:text-[#f2efa3] mt-0.5">
+                      <h3 className="line-clamp-2 font-heading text-sm sm:text-base md:text-lg uppercase leading-tight tracking-wide text-white transition-colors group-hover:text-[#e7e0fd] mt-0.5">
                         {v.title}
                       </h3>
                     </div>
@@ -379,7 +379,7 @@ export default function VideoArchiveRenderer({
           <div key={group.category} className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-2">
               <div className="flex items-center gap-3">
-                <span className="h-2 w-2 rounded-full bg-[#f2efa3]" />
+                <span className="h-2 w-2 rounded-full bg-[#e7e0fd]" />
                 <h3 className="font-heading text-xl sm:text-2xl uppercase tracking-wider text-white">
                   {group.category}
                 </h3>
@@ -388,7 +388,7 @@ export default function VideoArchiveRenderer({
               <button
                 type="button"
                 onClick={() => onSelectCategory(group.category.toUpperCase())}
-                className="text-xs font-semibold text-[#f2efa3] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#e7e0fd] hover:underline cursor-pointer"
               >
                 View all {group.category} →
               </button>
@@ -430,8 +430,8 @@ export default function VideoArchiveRenderer({
                 className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent p-6 flex flex-col justify-end">
-                <span className="text-xs font-mono uppercase text-[#f2efa3] font-bold">Bento Headliner</span>
-                <h3 className="font-heading text-3xl sm:text-4xl text-white uppercase group-hover:text-[#f2efa3] transition-colors">
+                <span className="text-xs font-mono uppercase text-[#e7e0fd] font-bold">Bento Headliner</span>
+                <h3 className="font-heading text-3xl sm:text-4xl text-white uppercase group-hover:text-[#e7e0fd] transition-colors">
                   {firstVideo.title}
                 </h3>
                 <span className="text-xs text-white/70">{firstVideo.category} • {firstVideo.year}</span>
@@ -487,7 +487,7 @@ export default function VideoArchiveRenderer({
                 </div>
               </div>
               <div className="min-w-0">
-                <h3 className="font-heading text-lg sm:text-xl text-white uppercase group-hover:text-[#f2efa3] transition-colors truncate">
+                <h3 className="font-heading text-lg sm:text-xl text-white uppercase group-hover:text-[#e7e0fd] transition-colors truncate">
                   {video.title}
                 </h3>
                 <p className="text-xs text-white/50">{video.category} • {video.year || "Official Release"}</p>
@@ -495,7 +495,7 @@ export default function VideoArchiveRenderer({
             </div>
             <div className="flex items-center gap-4 text-xs font-mono text-white/60 shrink-0 self-end sm:self-center">
               <span className="rounded bg-white/10 px-2 py-1">{video.duration || "Video"}</span>
-              <span className="text-[#f2efa3] group-hover:underline">Play Now ▶</span>
+              <span className="text-[#e7e0fd] group-hover:underline">Play Now ▶</span>
             </div>
           </div>
         ))}
@@ -534,7 +534,7 @@ export default function VideoArchiveRenderer({
                 </div>
               </div>
               <div className="p-6">
-                <span className="text-xs font-mono text-[#f2efa3] uppercase">{firstVideo.category}</span>
+                <span className="text-xs font-mono text-[#e7e0fd] uppercase">{firstVideo.category}</span>
                 <h3 className="font-heading text-3xl uppercase text-white mt-1">{firstVideo.title}</h3>
                 <p className="text-sm text-white/70 mt-2">{firstVideo.description || "7th Heaven Official Performance"}</p>
               </div>
@@ -549,7 +549,7 @@ export default function VideoArchiveRenderer({
               role="button"
               tabIndex={0}
               onClick={() => onPlayVideo(v)}
-              className="group flex gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-2 hover:border-[#f2efa3] hover:bg-white/[0.05] transition-all cursor-pointer"
+              className="group flex gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-2 hover:border-[#e7e0fd] hover:bg-white/[0.05] transition-all cursor-pointer"
             >
               <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded bg-black">
                 <Image
@@ -563,7 +563,7 @@ export default function VideoArchiveRenderer({
                 />
               </div>
               <div className="min-w-0 flex flex-col justify-center">
-                <h4 className="font-heading text-sm text-white uppercase truncate group-hover:text-[#f2efa3]">{v.title}</h4>
+                <h4 className="font-heading text-sm text-white uppercase truncate group-hover:text-[#e7e0fd]">{v.title}</h4>
                 <span className="text-[11px] text-white/50">{v.category} • {v.duration || "Watch"}</span>
               </div>
             </div>
@@ -582,7 +582,7 @@ export default function VideoArchiveRenderer({
         {eraGroups.map((group) => (
           <div key={group.era} className="relative pl-6 sm:pl-8 border-l-2 border-purple-500/40">
             <div className="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-purple-500 border-4 border-black" />
-            <h3 className="font-heading text-2xl uppercase tracking-wider text-[#f2efa3] mb-6">
+            <h3 className="font-heading text-2xl uppercase tracking-wider text-[#e7e0fd] mb-6">
               {group.era}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -603,7 +603,7 @@ export default function VideoArchiveRenderer({
     return (
       <div className="border-t-2 border-b-2 border-white/20 py-8 space-y-8">
         <div className="text-center border-b border-white/10 pb-4">
-          <span className="text-[11px] font-mono tracking-widest text-[#f2efa3] uppercase font-bold">
+          <span className="text-[11px] font-mono tracking-widest text-[#e7e0fd] uppercase font-bold">
             The 7th Heaven Dispatch // Official Media Release
           </span>
         </div>
@@ -632,7 +632,7 @@ export default function VideoArchiveRenderer({
                     <GlassPlayButton size="lg" as="div" glow className="transition-transform duration-300 transform scale-90 group-hover:scale-100" />
                   </div>
                 </div>
-                <h3 className="font-heading text-3xl sm:text-5xl uppercase text-white mt-4 group-hover:text-[#f2efa3] transition-colors leading-tight">
+                <h3 className="font-heading text-3xl sm:text-5xl uppercase text-white mt-4 group-hover:text-[#e7e0fd] transition-colors leading-tight">
                   {firstVideo.title}
                 </h3>
                 <p className="text-base text-white/80 font-medium mt-2">{firstVideo.category} — Released {firstVideo.year}</p>
@@ -648,8 +648,8 @@ export default function VideoArchiveRenderer({
                 onClick={() => onPlayVideo(v)}
                 className="group pt-4 first:pt-0 cursor-pointer"
               >
-                <span className="text-[10px] font-mono uppercase text-[#f2efa3]">{v.category}</span>
-                <h4 className="font-heading text-xl text-white uppercase group-hover:text-[#f2efa3] transition-colors">
+                <span className="text-[10px] font-mono uppercase text-[#e7e0fd]">{v.category}</span>
+                <h4 className="font-heading text-xl text-white uppercase group-hover:text-[#e7e0fd] transition-colors">
                   {v.title}
                 </h4>
                 <span className="text-xs text-white/50">{v.duration || "Watch"} • {v.year}</span>
@@ -707,7 +707,7 @@ export default function VideoArchiveRenderer({
             role="button"
             tabIndex={0}
             onClick={() => onPlayVideo(v)}
-            className="group relative overflow-hidden rounded-xl border border-white/10 bg-zinc-950 p-2 hover:border-[#f2efa3] transition-all cursor-pointer"
+            className="group relative overflow-hidden rounded-xl border border-white/10 bg-zinc-950 p-2 hover:border-[#e7e0fd] transition-all cursor-pointer"
           >
             <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-black">
               <Image
@@ -721,11 +721,11 @@ export default function VideoArchiveRenderer({
                 className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform"
               />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-                <Play className="h-8 w-8 fill-[#f2efa3] text-[#f2efa3]" />
+                <Play className="h-8 w-8 fill-[#e7e0fd] text-[#e7e0fd]" />
               </div>
             </div>
             <div className="mt-2">
-              <h4 className="font-heading text-sm text-white uppercase truncate group-hover:text-[#f2efa3]">{v.title}</h4>
+              <h4 className="font-heading text-sm text-white uppercase truncate group-hover:text-[#e7e0fd]">{v.title}</h4>
               <span className="text-[10px] text-white/50 block truncate">{v.category}</span>
             </div>
           </div>
@@ -829,11 +829,11 @@ export default function VideoArchiveRenderer({
               >
                 <div className="flex items-center gap-3">
                   <span className="font-heading text-2xl uppercase text-white">{group.category}</span>
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-[#f2efa3] font-mono">
+                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-[#e7e0fd] font-mono">
                     {group.videos.length} videos
                   </span>
                 </div>
-                <span className="text-xs font-mono text-[#f2efa3]">
+                <span className="text-xs font-mono text-[#e7e0fd]">
                   {isSelected ? "Collapse ✕" : "Expand Shelf ▶"}
                 </span>
               </button>
@@ -880,7 +880,7 @@ export default function VideoArchiveRenderer({
                 <GlassPlayButton size="md" as="div" className="transition-transform duration-300 transform scale-90 group-hover:scale-100" />
               </div>
             </div>
-            <h4 className="font-heading text-2xl uppercase text-white mt-3 group-hover:text-[#f2efa3] transition-colors">
+            <h4 className="font-heading text-2xl uppercase text-white mt-3 group-hover:text-[#e7e0fd] transition-colors">
               {v.title}
             </h4>
             <span className="text-xs text-white/50">{v.category}</span>
@@ -915,7 +915,7 @@ export default function VideoArchiveRenderer({
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent p-8 flex flex-col justify-end">
-              <span className="text-xs font-mono text-[#f2efa3] uppercase font-bold">Featured Video of the Week</span>
+              <span className="text-xs font-mono text-[#e7e0fd] uppercase font-bold">Featured Video of the Week</span>
               <h3 className="font-heading text-4xl sm:text-6xl text-white uppercase">{firstVideo.title}</h3>
             </div>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-300">
@@ -938,7 +938,7 @@ export default function VideoArchiveRenderer({
   if (layoutId === 17) {
     return (
       <div className="space-y-8">
-        <div className="border-l-4 border-[#f2efa3] pl-4">
+        <div className="border-l-4 border-[#e7e0fd] pl-4">
           <h3 className="font-heading text-3xl uppercase text-white">Cover Songs & Fan Favorite Medleys</h3>
           <p className="text-sm text-white/60">Signature 7th Heaven interpretations of iconic rock anthems.</p>
         </div>
@@ -959,7 +959,7 @@ export default function VideoArchiveRenderer({
       <div className="space-y-12">
         {categoryGroups.slice(0, 4).map((group) => (
           <div key={group.category} className="space-y-3">
-            <h4 className="font-heading text-xl uppercase tracking-wider text-[#f2efa3]">{group.category}</h4>
+            <h4 className="font-heading text-xl uppercase tracking-wider text-[#e7e0fd]">{group.category}</h4>
             <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar">
               {group.videos.map((v) => (
                 <div
@@ -984,7 +984,7 @@ export default function VideoArchiveRenderer({
                       <Play className="h-6 w-6 fill-white text-white drop-shadow transition-transform duration-300 transform scale-90 group-hover:scale-100" />
                     </div>
                   </div>
-                  <h5 className="font-heading text-base uppercase text-white mt-2 truncate group-hover:text-[#f2efa3]">{v.title}</h5>
+                  <h5 className="font-heading text-base uppercase text-white mt-2 truncate group-hover:text-[#e7e0fd]">{v.title}</h5>
                   <span className="text-xs text-white/50">{v.duration || "Watch"}</span>
                 </div>
               ))}
@@ -1007,7 +1007,7 @@ export default function VideoArchiveRenderer({
             role="button"
             tabIndex={0}
             onClick={() => onPlayVideo(v)}
-            className="group border-2 border-amber-400 bg-black p-4 shadow-[6px_6px_0px_0px_rgba(251,191,36,0.8)] hover:shadow-[10px_10px_0px_0px_rgba(251,191,36,1)] transition-all cursor-pointer"
+            className="group border-2 border-amber-400 bg-black p-4 shadow-[6px_6px_0px_0px_rgba(91, 46, 230, 0.8)] hover:shadow-[10px_10px_0px_0px_rgba(91, 46, 230, 1)] transition-all cursor-pointer"
           >
             <div className="flex justify-between border-b-2 border-amber-400 pb-2 mb-3 text-xs">
               <span className="bg-amber-400 text-black px-2 py-0.5 font-black">SYS.VIDEO.{String(i + 1).padStart(2, "0")}</span>
@@ -1067,7 +1067,7 @@ export default function VideoArchiveRenderer({
               <GlassPlayButton size="md" as="div" glow className="transition-transform duration-300 transform scale-90 group-hover:scale-100" />
             </div>
           </div>
-          <h4 className="font-heading text-xl uppercase text-white mt-3 truncate group-hover:text-[#f2efa3]">
+          <h4 className="font-heading text-xl uppercase text-white mt-3 truncate group-hover:text-[#e7e0fd]">
             {v.title}
           </h4>
           <span className="text-xs text-white/60">{v.duration || "Video"} • {v.year}</span>

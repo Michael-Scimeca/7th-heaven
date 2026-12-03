@@ -39,6 +39,7 @@ const leftNavLinks = [
 ];
 
 const secondaryNavLinks = [
+  { href: "/news", label: "News" },
   { href: "/faq", label: "FAQ" },
   { href: "/shows/past", label: "Past Shows Archive" },
   { href: "/privacy", label: "Privacy Policy" },
@@ -686,7 +687,7 @@ export function Header() {
                     <circle cx="20" cy="21" r="1" />
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                   </svg>
-                  <span className="absolute -top-1.5 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#9333ea] text-[9px] shadow-sm">
+                  <span className="absolute -top-1.5 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#5b2ee6] text-[9px] shadow-sm">
                     {cartCount}
                   </span>
                 </TransitionLink>
@@ -717,14 +718,14 @@ export function Header() {
                             (pendingHref &&
                               pendingHref.startsWith(dashboardHref))) && (
                             <div className="absolute inset-0 z-20 flex items-center justify-center rounded-full bg-black/75 backdrop-blur-xs">
-                              <span className="h-5 w-5 animate-spin rounded-full border-[3.5px] border-[#d946ef] border-t-transparent shadow-[0_0_12px_rgba(217,70,239,0.9)]" />
+                              <span className="h-5 w-5 animate-spin rounded-full border-[3.5px] border-[#7448f2] border-t-transparent shadow-[0_0_12px_rgba(116, 72, 242, 0.9)]" />
                             </div>
                           )}
                       </TransitionLink>
 
                       {/* Overlapping Role Badge Circle with Full Role Name */}
                       <span
-                        className={`absolute -right-2 -bottom-0.5 flex h-4 items-center justify-center rounded-full border-2 border-[#3c0366] px-1 py-0.5 text-[11px] text-white sm:-right-3 sm:h-5 sm:px-1.5 ${badgeBg}`}
+                        className={`absolute -right-2 -bottom-0.5 flex h-4 items-center justify-center rounded-full border-2 border-[#1e0f52] px-1 py-0.5 text-[11px] text-white sm:-right-3 sm:h-5 sm:px-1.5 ${badgeBg}`}
                       >
                         {badgeText}
                       </span>
@@ -741,12 +742,12 @@ export function Header() {
                         logout();
                         requestTransition("/");
                       }}
-                      className="ml-1 flex cursor-pointer items-center gap-1.5 text-[12px] text-[#9333ea] sm:ml-2"
+                      className="ml-1 flex cursor-pointer items-center gap-1.5 text-[12px] text-[#5b2ee6] sm:ml-2"
                       title="Sign Out"
                     >
                       <span>SIGN OUT</span>
                       {mode !== "idle" && pendingHref === "/" && (
-                        <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[3px] border-[#d946ef] border-t-transparent shadow-[0_0_10px_rgba(217,70,239,0.8)]" />
+                        <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[3px] border-[#7448f2] border-t-transparent shadow-[0_0_10px_rgba(116, 72, 242, 0.8)]" />
                       )}
                     </button>
                   </div>
@@ -757,9 +758,9 @@ export function Header() {
                     className="flex shrink-0 items-center"
                     id="header-sign-in"
                   >
-                    <span className="!text-[13px]">SIGN IN</span>
+                    <span>SIGN IN</span>
                     {isModalOpen && (
-                      <span className="ml-0.5 h-4.5 w-4.5 shrink-0 animate-spin rounded-full border-[3.5px] border-[#d946ef] border-t-transparent shadow-[0_0_10px_rgba(217,70,239,0.9)]" />
+                      <span className="ml-0.5 h-4.5 w-4.5 shrink-0 animate-spin rounded-full border-[3.5px] border-[#7448f2] border-t-transparent shadow-[0_0_10px_rgba(116, 72, 242, 0.9)]" />
                     )}
                   </SeventhButton>
                 )}
@@ -898,8 +899,8 @@ export function Header() {
                                 href={link.href}
                                 onClick={() => setMobileOpen(false)}
                                 className={`inline-flex w-fit max-w-full items-start self-start font-black tracking-tight leading-none whitespace-nowrap transition-colors text-[clamp(1.9rem,8vw,2.5rem)] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl ${isActive
-                                  ? "active cursor-default !text-[#fffbb5]"
-                                  : "!text-white hover:!text-[#c084fc] cursor-pointer"
+                                  ? "active cursor-default !text-[#e7e0fd]"
+                                  : "!text-white hover:!text-[#b5a0ff] cursor-pointer"
                                   }`}
                                 style={{
                                   opacity: overlayVisible ? 1 : 0,
@@ -911,7 +912,7 @@ export function Header() {
                               >
                                 <span>{link.label}</span>
                                 {link.href === "/live" && isLiveNow && (
-                                  <span className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-[0_0_12px_rgba(239,68,68,0.9)] animate-pulse align-middle">
+                                  <span className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-[0_0_12px_rgba(116, 72, 242, 0.9)] animate-pulse align-middle">
                                     <span className="h-2 w-2 rounded-full bg-white animate-ping" />
                                     ON AIR NOW
                                   </span>
@@ -1014,9 +1015,9 @@ export function Header() {
         >
           <TransitionLink
             href={studioHref}
-            className={`relative inline-flex items-center border-b-2 pb-0.5 font-heading text-[13px] sm:text-[14px] font-bold tracking-wider uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] transition-colors duration-200 ${effectivePathname.startsWith("/studio")
-              ? "active cursor-default border-[#c084fc] text-[var(--color-purple-light)]"
-              : "cursor-pointer border-[#c084fc]/80 text-white hover:border-white hover:text-white"
+            className={`relative inline-flex items-center border-b-2 pb-0.5 font-heading text-small font-bold tracking-wider uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] transition-colors duration-200 ${effectivePathname.startsWith("/studio")
+              ? "active cursor-default border-[#b5a0ff] text-[var(--color-purple-light)]"
+              : "cursor-pointer border-[#b5a0ff]/80 text-white hover:border-white hover:text-white"
               }`}
           >
             STUDIO

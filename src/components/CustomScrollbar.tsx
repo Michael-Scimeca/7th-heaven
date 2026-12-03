@@ -25,8 +25,8 @@ interface CustomScrollbarProps {
 export default function CustomScrollbar({
   children,
   className = "",
-  thumbColor = "var(--scrollbar-inner-color-thumb, var(--color-accent, #a855f7))",
-  trackColor = "var(--scrollbar-inner-track-bg, rgba(88,28,135,0.35))",
+  thumbColor = "var(--scrollbar-inner-color-thumb, var(--color-accent, #7448f2))",
+  trackColor = "var(--scrollbar-inner-track-bg, rgba(49, 23, 135, 0.35))",
   thumbWidth = 10,
   direction = "vertical",
   height,
@@ -269,7 +269,7 @@ export default function CustomScrollbar({
             type="button"
             aria-label="Vertical scrollbar thumb"
             onMouseDown={onThumbMouseDownVertical}
-            className={`absolute left-1/2 w-[5px] rounded-full backdrop-blur-md pointer-events-auto bg-gradient-to-b from-[#f0abfc] via-[#c084fc] to-[#9333ea] ${isDragging
+            className={`absolute left-1/2 w-[5px] rounded-full backdrop-blur-md pointer-events-auto bg-gradient-to-b from-[#e7e0fd] via-[#b5a0ff] to-[#5b2ee6] ${isDragging
               ? "cursor-grabbing transition-none"
               : "cursor-grab transition-[opacity,box-shadow] duration-200"
               }`}
@@ -310,7 +310,7 @@ export default function CustomScrollbar({
             type="button"
             aria-label="Horizontal scrollbar thumb"
             onMouseDown={onThumbMouseDownHorizontal}
-            className={`absolute top-1/2 h-[6px] rounded-full pointer-events-auto bg-gradient-to-r from-[#d8b4fe] to-[#9333ea] ${isDragging
+            className={`absolute top-1/2 h-[6px] rounded-full pointer-events-auto bg-gradient-to-r from-[#e7e0fd] to-[#5b2ee6] ${isDragging
               ? "cursor-grabbing transition-none"
               : "cursor-grab transition-[opacity,box-shadow] duration-200"
               }`}

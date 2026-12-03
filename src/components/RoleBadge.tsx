@@ -25,7 +25,7 @@ const roleConfig = {
     color: " ",
     bg: "bg-purple-600/20",
     border: "border-purple-500/35",
-    glow: "shadow-[0_0_8px_rgba(168,85,247,0.2)]",
+    glow: "shadow-[0_0_8px_rgba(116, 72, 242, 0.2)]",
   },
   admin: {
     label: "ADMIN",

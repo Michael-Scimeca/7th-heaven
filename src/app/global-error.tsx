@@ -70,7 +70,7 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body>
-        <div className="flex min-h-screen items-center justify-center bg-[#050508] p-5 font-sans text-white">
+        <div className="flex min-h-screen items-center justify-center bg-[#0b0912] p-5 font-sans text-white">
           <div className="max-w-[400px] text-center">
             <h1 className="text-rose-500">
               Critical System Error

@@ -35,14 +35,14 @@ const STALE_MS = 12000;
 const SMOOTHING = 18;
 
 const COLORS = [
-  "#c084fc", // purple
-  "#f472b6", // pink
-  "#fb923c", // orange
-  "#facc15", // yellow
-  "#4ade80", // green
-  "#38bdf8", // sky
-  "#a78bfa", // violet
-  "#f87171", // red
+  "#b5a0ff", // purple
+  "#b5a0ff", // pink
+  "#7448f2", // orange
+  "#5b2ee6", // yellow
+  "#7448f2", // green
+  "#7448f2", // sky
+  "#b5a0ff", // violet
+  "#b5a0ff", // red
 ];
 const ADJECTIVES = [
   "Neon", "Electric", "Loud", "Cosmic", "Velvet", "Midnight", "Golden",
@@ -101,7 +101,7 @@ function makeCursorEl(id: string) {
   arrow.style.cssText = "transform-origin:2px 2px;transition:transform .15s;";
   arrow.innerHTML = `<svg width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden="true"><path d="M2 2L18 9.5L10.5 11.5L7.5 19.5L2 2Z" fill="${color}" stroke="rgba(0,0,0,.55)" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
   const label = document.createElement("div");
-  label.style.cssText = `position:absolute;left:16px;top:18px;white-space:nowrap;font:600 11px/1 var(--font-inter),system-ui,sans-serif;letter-spacing:.02em;padding:4px 7px;border-radius:999px;color:#14061c;background:${color};box-shadow:0 2px 10px rgba(0,0,0,.35);`;
+  label.style.cssText = `position:absolute;left:16px;top:18px;white-space:nowrap;font:600 11px/1 var(--font-inter),system-ui,sans-serif;letter-spacing:.02em;padding:4px 7px;border-radius:999px;color:#0b0912;background:${color};box-shadow:0 2px 10px rgba(0,0,0,.35);`;
   label.textContent = name;
   el.append(arrow, label);
   return el;

@@ -635,7 +635,7 @@ export function Layout10BroadcastControlRoom({
                 }}
                 className={`relative aspect-video rounded-xl overflow-hidden border-2 text-left transition-all cursor-pointer ${
                   isLive
-                    ? "border-red-600 shadow-[0_0_20px_rgba(239,68,68,0.6)] scale-102"
+                    ? "border-red-600 shadow-[0_0_20px_rgba(116, 72, 242, 0.6)] scale-102"
                     : "border-white/15 hover:border-white/40 opacity-70 hover:opacity-100"
                 }`}
               >

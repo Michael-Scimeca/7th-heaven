@@ -34,8 +34,8 @@ export function drawLabel(
 
   // silver base
   const g = ctx.createRadialGradient(c, c, size * 0.08, c, c, c);
-  g.addColorStop(0, "#d9dde2");
-  g.addColorStop(1, "#b9bec6");
+  g.addColorStop(0, "#e7e0fd");
+  g.addColorStop(1, "#b5a0ff");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
 
@@ -51,7 +51,7 @@ export function drawLabel(
     const ch = img.naturalHeight * cover;
     ctx.drawImage(img, c - cw / 2, c - ch / 2, cw, ch);
   } else {
-    ctx.fillStyle = "#9aa0a8";
+    ctx.fillStyle = "#b5a0ff";
     ctx.fillRect(0, 0, size, size);
   }
 

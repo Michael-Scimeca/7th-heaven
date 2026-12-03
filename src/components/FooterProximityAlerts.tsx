@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Show-alert signup in the site footer — design #007 from /alerts-100:
+ * Show-alert signup in the site footer — design #1e0f52 from /alerts-100:
  * name / zip / email, a segmented travel-radius bar merged with the live show radar
  * (real upcoming shows, measured from the zip), email and/or app notification, terms, Enable alerts.
  *
@@ -83,7 +83,7 @@ function PhoneVideo() {
     <div className="fpa-phone" aria-hidden="true">
       <div className="relative aspect-[9/19.5] w-full select-none">
         <IphoneClipMask insetXPercent={0} insetTopPercent={0} insetBottomPercent={0} borderRadiusPx={46} className="flex h-full w-full items-center justify-center">
-          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[44px] border border-purple-500/30 bg-[#12071f] p-2.5 shadow-[inset_0_0_20px_rgba(168,85,247,0.15)]">
+          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[44px] border border-purple-500/30 bg-[#0b0912] p-2.5 shadow-[inset_0_0_20px_rgba(116, 72, 242, 0.15)]">
             <div ref={box} className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[36px] bg-black">
               {load && (
                 <video ref={vid} src="/movie/notefication.mp4" autoPlay loop muted playsInline preload="none" className="h-full w-full rounded-[36px] bg-black object-contain" />

@@ -47,7 +47,7 @@ function SuccessContent() {
               height="36"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#34d399"
+              stroke="#5b2ee6"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -84,7 +84,7 @@ function SuccessContent() {
             {isLoggedIn && member?.role === "event_planner" && (
               <Link
                 href="/planner"
-                className="transition-[background-color,color,border-color,box-shadow] inline-flex w-full items-center justify-center bg-[var(--color-accent)] px-8 py-4 shadow-[0_0_20px_rgba(255,10,61,0.3)] hover:bg-[var(--color-accent)]/80 hover:shadow-[0_0_30px_rgba(255,10,61,0.5)]"
+                className="transition-[background-color,color,border-color,box-shadow] inline-flex w-full items-center justify-center bg-[var(--color-accent)] px-8 py-4 shadow-[0_0_20px_rgba(91, 46, 230, 0.3)] hover:bg-[var(--color-accent)]/80 hover:shadow-[0_0_30px_rgba(91, 46, 230, 0.5)]"
               >
                 View in My Dashboard →
               </Link>

@@ -14,7 +14,6 @@ import { createPortal } from "react-dom";
 import { useHeroParallax } from "@/lib/useHeroParallax";
 import HeroParallaxCustomizer from "@/components/HeroParallaxCustomizer";
 import HeroUpNextBanner from "@/components/HeroUpNextBanner";
-import HeroLatestNews from "@/components/HeroLatestNews";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import { useSettings } from "@/lib/useSettings";
 const emptySubscribe = () => () => { };
@@ -56,12 +55,12 @@ const SNAPSHOT_INTERVAL_MS = 30_000; // 30 seconds
 const MAX_SNAPSHOTS = 2;
 
 const TINT_PRESETS = [
-  { name: "Deep Charcoal", color: "#0d0914" },
-  { name: "Electric Crimson", color: "#FF0A3D" },
-  { name: "Electric Purple", color: "#a855f7" },
-  { name: "Vibrant Blue", color: "#3b82f6" },
-  { name: "Neon Amber", color: "#f59e0b" },
-  { name: "Emerald Green", color: "#10b981" },
+  { name: "Deep Charcoal", color: "#0b0912" },
+  { name: "Electric Crimson", color: "#5b2ee6" },
+  { name: "Electric Purple", color: "#7448f2" },
+  { name: "Vibrant Blue", color: "#7448f2" },
+  { name: "Neon Amber", color: "#5b2ee6" },
+  { name: "Emerald Green", color: "#4520b8" },
 ];
 
 function hexToRgba(hex: string, alpha: number): string {
@@ -106,7 +105,7 @@ const GRADIENT_PRESETS = [
     height: 70,
     opacity: 0.95,
     midstop: 30,
-    color: "#090314",
+    color: "#0b0912",
   },
 ];
 
@@ -198,7 +197,7 @@ export default function HeroVideoPlayer({
   const ytId = isYouTube ? videoSrc.replace(/^.*[=/]/, "") : "";
 
   // ── Tint Customizer states ──────────────────────────────────────────────────
-  const [tintColor, setTintColor] = useState("#0d0914");
+  const [tintColor, setTintColor] = useState("#0b0912");
   const [tintOpacity, setTintOpacity] = useState(0.52);
   const [mixBlendMode, setMixBlendMode] = useState<
     "normal" | "multiply" | "screen" | "overlay" | "color" | "darken"
@@ -766,13 +765,13 @@ export default function HeroVideoPlayer({
                           backgroundColor: preset.color,
                           borderColor:
                             tintColor === preset.color
-                              ? "#9333ea"
+                              ? "#5b2ee6"
                               : "rgba(255,255,255,0.2)",
                         }}
                         title={preset.name}
                       >
                         {tintColor === preset.color && (
-                          <div className="shadow-[0_0_4px_rgba(147, 51, 234,0.8)] h-1.5 w-1.5 bg-purple-600" />
+                          <div className="shadow-[0_0_4px_rgba(91, 46, 230, 0.8)] h-1.5 w-1.5 bg-purple-600" />
                         )}
                       </button>
                     ))}
@@ -861,7 +860,7 @@ export default function HeroVideoPlayer({
                 {/* Copy CSS Button */}
                 <button
                   onClick={copyCSS}
-                  className="transition-colors shadow-[0_4px_12px_rgba(147, 51, 234,0.2)] flex w-full cursor-pointer items-center justify-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-600 py-2 text-[var(--font-size-2xs)] hover:from-amber-600 hover:to-orange-700 active:scale-97"
+                  className="transition-colors shadow-[0_4px_12px_rgba(91, 46, 230, 0.2)] flex w-full cursor-pointer items-center justify-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-600 py-2 text-[var(--font-size-2xs)] hover:from-amber-600 hover:to-orange-700 active:scale-97"
                 >
                   {copied ? (
                     <>
@@ -939,17 +938,10 @@ export default function HeroVideoPlayer({
           )}
 
           {/* Two-column layout on Desktop (lg+), stacked on Tablet & Mobile */}
-          <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-            {/* Left Column: Hero Title & Subheading Content */}
-            <div className="title-group title-group--page pointer-events-auto max-w-[750px] flex-1 lg:max-w-[50%]">
-              {/* Hero Main Headline */}
-              <h1 id="hero-heading" className="text-amber-50">
-                {sanityContent?.heroHeading || "7TH HEAVEN"}
-              </h1>
-
-              {/* Newest news post */}
-              <HeroLatestNews />
-            </div>
+          <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-end lg:justify-end lg:gap-8">
+            <h1 id="hero-heading" className="sr-only">
+              {sanityContent?.heroHeading || "7TH HEAVEN"}
+            </h1>
 
             {/* Right Column: UP NEXT Show Banner (Smaller & Compact) */}
             <div className="pointer-events-auto w-full shrink-0 lg:w-auto lg:max-w-[550px]">

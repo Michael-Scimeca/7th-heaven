@@ -249,7 +249,7 @@ export default function HeroUpNextBanner() {
 
   return (
     <div className="pointer-events-auto relative z-20 min-h-[178px] w-full max-w-[550px]">
-      <div className="flex min-h-[178px] w-full flex-col justify-between gap-2.5 rounded-[var(--radius-box)] border border-white/15 bg-black/40 p-4 text-left shadow-[0_15px_50px_rgba(0,0,0,0.85)] backdrop-blur-[24px] select-none">
+      <div className="cas-jcard flex min-h-[178px] w-full flex-col justify-between gap-2.5 rounded-[var(--radius-box)] border border-white/15 bg-black/40 p-4 text-left shadow-[0_15px_50px_rgba(0,0,0,0.85)] backdrop-blur-[24px] select-none">
         {/* Top Header: UP NEXT Badge + Compact Countdown Timer */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-2.5">
           <span
@@ -297,13 +297,13 @@ export default function HeroUpNextBanner() {
         {upNext.info ? <div className="text-[15px] leading-snug text-zinc-300">{upNext.info}</div> : null}
 
         {/* Action Links (DIRECTIONS | WEBSITE | ADD TO CALENDAR) */}
-        <div className="mt-0.5 flex flex-wrap items-center gap-4 border-t border-white/10 pt-2.5 text-[13px] font-bold tracking-wide sm:gap-6">
+        <div className="mt-0.5 flex flex-wrap items-center gap-4 border-t border-white/10 pt-2.5 text-small font-bold tracking-wide sm:gap-6">
           {upNext.mapUrl && (
             <a
               href={upNext.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer !text-[13px] text-white/80 transition-colors hover:text-white"
+              className="nav-link cursor-pointer text-small text-white/80 transition-colors hover:text-white"
             >
               DIRECTIONS
             </a>
@@ -313,7 +313,7 @@ export default function HeroUpNextBanner() {
               href={upNext.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer !text-[13px] text-white/80 transition-colors hover:text-white"
+              className="nav-link cursor-pointer text-small text-white/80 transition-colors hover:text-white"
             >
               WEBSITE
             </a>
@@ -322,13 +322,13 @@ export default function HeroUpNextBanner() {
             <button
               type="button"
               onClick={() => setIsCalOpen(!isCalOpen)}
-              className="a-btn cursor-pointer !text-[13px] text-[var(--color-amber)] transition-colors hover:text-amber-300"
+              className="a-btn cursor-pointer text-small text-action transition-colors hover:text-action-hover"
             >
               ADD TO CALENDAR
             </button>
 
             {isCalOpen && (
-              <div className="absolute bottom-full left-0 z-50 mb-2 min-w-[170px] rounded-[var(--radius-box)] border border-amber-500/30 bg-[#0a0a0c]/95 py-2 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
+              <div className="absolute bottom-full left-0 z-50 mb-2 min-w-[170px] rounded-[var(--radius-box)] border border-amber-500/30 bg-[#0b0912]/95 py-2 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
                 <a
                   href={getGoogleCalendarUrl(upNext)}
                   target="_blank"

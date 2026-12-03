@@ -20,13 +20,13 @@ export const AuroraText = memo(
   ({
     children,
     className = "",
-    colors = ["#FF0080", "#7928CA", "#0070F3", "#38bdf8"],
+    colors = ["#5b2ee6", "#4520b8", "#4520b8", "#7448f2"],
     speed = 1,
   }: AuroraTextProps) => {
     const safeColors =
       Array.isArray(colors) && colors.length > 0
         ? colors
-        : ["#FF0080", "#7928CA", "#0070F3", "#38bdf8"];
+        : ["#5b2ee6", "#4520b8", "#4520b8", "#7448f2"];
     const doubleColors = [...safeColors, ...safeColors, safeColors[0]];
     const gradientStyle: React.CSSProperties = {
       backgroundImage: `linear-gradient(135deg, ${doubleColors.join(", ")})`,

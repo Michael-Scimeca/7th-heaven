@@ -9,9 +9,6 @@ import HeroCoverGlass from "@/components/HeroCoverGlass";
 //   () => import("@/components/HomeVideoShowcase"),
 // );
 // const SlideupSection = nextDynamic(() => import("@/components/SlideupSection"));
-const HomeNewsSection = nextDynamic(
-  () => import("@/components/HomeNewsSection"),
-);
 const HomeDataLoader = nextDynamic(() => import("@/components/HomeDataLoader"));
 
 const HomeLogosSection = nextDynamic(
@@ -135,9 +132,6 @@ export default async function Home(props: {
 
         {/* ====== SLIDEUP STACK SECTION (Temporarily disabled) ====== */}
         {/* <SlideupSection sanityContent={sanityContent} /> */}
-
-        {/* ====== LATEST BAND NEWS ====== */}
-        <HomeNewsSection sanityContent={sanityContent} />
 
         {/* ====== SHARED THE STAGE WITH / AS SEEN ON (Who We've Played With & Where We've Been Featured) ====== */}
         <HomeLogosSection sanityContent={sanityContent} />

@@ -3,13 +3,30 @@ export interface BackgroundViewPreset {
   name: string;
   tagline: string;
   description: string;
-  category: "Concert Bleed" | "Editorial" | "Fluid Aurora" | "Stadium Lights" | "Minimal Luxury";
+  category:
+    | "Concrete Noir"
+    | "Concert Bleed"
+    | "Editorial"
+    | "Fluid Aurora"
+    | "Stadium Lights"
+    | "Minimal Luxury";
   badge: string;
   colors: string[];
   themeClass: string;
 }
 
 export const BACKGROUND_VIEW_PRESETS: BackgroundViewPreset[] = [
+  {
+    id: "neuroform-purple",
+    name: "00. Neuroform Dark Purple",
+    tagline: "Multiplied Concrete Texture + Deep Violet-to-Black Gradient + Film Grain",
+    description:
+      "Inspired by neuroformtech.com in dark purple: a rich vertical violet-to-obsidian gradient (#5b2ee6 → #311787 → #16121f → #000) multiplied with a seamless procedural concrete texture tile and subtle flickering cream film grain.",
+    category: "Concrete Noir",
+    badge: "Default",
+    colors: ["#5b2ee6", "#311787", "#16121f", "#000000"],
+    themeClass: "bg-view-neuroform",
+  },
   {
     id: "arena-concert",
     name: "01. Arena Concert Bleed",

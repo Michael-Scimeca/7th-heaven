@@ -58,22 +58,22 @@ const HERO_BENTO_TILES: readonly {
   readonly height: number;
   readonly img: string;
 }[] = [
-  // Top row (4 tiles above the center stage)
-  { id: "t1", left: -3.3, top: -10.5, width: 28.0, height: 31, img: "/images/7hrrk/book-bg/1.png" },
-  { id: "t2", left: 25.9, top: -10.5, width: 23.5, height: 31, img: "/images/7hrrk/book-bg/2.png" },
-  { id: "t3", left: 50.6, top: -10.5, width: 23.5, height: 31, img: "/images/7hrrk/book-bg/3.png" },
-  { id: "t4", left: 75.3, top: -10.5, width: 28.0, height: 31, img: "/images/7hrrk/book-bg/4.png" },
-  // Middle row (2 tiles left + 2 tiles right flanking the center hero stage)
-  { id: "m1", left: -15.1, top: 23, width: 19.2, height: 54, img: "/images/7hrrk/book1.jpg" },
-  { id: "m2", left: 5.3, top: 23, width: 19.4, height: 54, img: "/images/7hrrk/book2.jpg" },
-  { id: "m3", left: 75.3, top: 23, width: 19.4, height: 54, img: "/images/7hrrk/book3.jpg" },
-  { id: "m4", left: 95.9, top: 23, width: 19.2, height: 54, img: "/images/7hrrk/book4.jpg" },
-  // Bottom row (4 tiles below the center stage)
-  { id: "b1", left: -3.3, top: 79.5, width: 28.0, height: 31, img: "/images/7hrrk/book-bg/5.png" },
-  { id: "b2", left: 25.9, top: 79.5, width: 23.5, height: 31, img: "/images/7hrrk/book-bg/6.png" },
-  { id: "b3", left: 50.6, top: 79.5, width: 23.5, height: 31, img: "/images/7hrrk/book-bg/7.png" },
-  { id: "b4", left: 75.3, top: 79.5, width: 28.0, height: 31, img: "/images/7hrrk/book-bg/8.png" },
-];
+    // Top row (4 tiles above the center stage)
+    { id: "t1", left: -3.3, top: -10.5, width: 28.0, height: 31, img: "/images/7hrrk/book-bg/1.png" },
+    { id: "t2", left: 25.9, top: -10.5, width: 23.5, height: 31, img: "/images/7hrrk/book-bg/2.png" },
+    { id: "t3", left: 50.6, top: -10.5, width: 23.5, height: 31, img: "/images/7hrrk/book-bg/3.png" },
+    { id: "t4", left: 75.3, top: -10.5, width: 28.0, height: 31, img: "/images/7hrrk/book-bg/4.png" },
+    // Middle row (2 tiles left + 2 tiles right flanking the center hero stage)
+    { id: "m1", left: -15.1, top: 23, width: 19.2, height: 54, img: "/images/7hrrk/book1.jpg" },
+    { id: "m2", left: 5.3, top: 23, width: 19.4, height: 54, img: "/images/7hrrk/book2.jpg" },
+    { id: "m3", left: 75.3, top: 23, width: 19.4, height: 54, img: "/images/7hrrk/book3.jpg" },
+    { id: "m4", left: 95.9, top: 23, width: 19.2, height: 54, img: "/images/7hrrk/book4.jpg" },
+    // Bottom row (4 tiles below the center stage)
+    { id: "b1", left: -3.3, top: 79.5, width: 28.0, height: 31, img: "/images/7hrrk/book-bg/5.png" },
+    { id: "b2", left: 25.9, top: 79.5, width: 23.5, height: 31, img: "/images/7hrrk/book-bg/6.png" },
+    { id: "b3", left: 50.6, top: 79.5, width: 23.5, height: 31, img: "/images/7hrrk/book-bg/7.png" },
+    { id: "b4", left: 75.3, top: 79.5, width: 28.0, height: 31, img: "/images/7hrrk/book-bg/8.png" },
+  ];
 
 /** Jagged cartoon ground, drawn in the site's accent colors. */
 function Ground({ flip = false }: { flip?: boolean }) {
@@ -315,34 +315,34 @@ export default function RnrMissionClient({ sanityContent }: { sanityContent: any
           </div>
           <div className="rnrm-grid rnrm-grid--2">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-            {founders.map((f: any) => (
-              <article key={f.name} className="rnrm-card">
-                <div className="rnrm-card-img rnrm-card-img--square rnrm-card-img--cover">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={f.desktopImg || f.mobileImg} alt={f.name} loading="lazy" />
-                </div>
-                <div className="rnrm-card-bar">
-                  <p className="rnrm-card-title" role="heading" aria-level={3}>
-                    {f.name}
-                  </p>
-                  <p className="rnrm-stat-label">{f.role}</p>
-                  <p className="rnrm-body">{f.desc}</p>
-                  {f.email && (
-                    <p className="rnrm-contact">
-                      <span className="rnrm-kicker">Email</span>
-                      <a href={`mailto:${f.email}`}>{f.email}</a>
-                    </p>
-                  )}
-                  {f.phone && (
-                    <p className="rnrm-contact">
-                      <span className="rnrm-kicker">Call {f.name ? f.name.split(" ")[0] : ""}</span>
-                      <a href={`tel:${f.phone.replace(/[^\d+]/g, "")}`}>{f.phone}</a>
-                    </p>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+                {founders.map((f: any) => (
+                  <article key={f.name} className="rnrm-card">
+                    <div className="rnrm-card-img rnrm-card-img--square rnrm-card-img--cover">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={f.desktopImg || f.mobileImg} alt={f.name} loading="lazy" />
+                    </div>
+                    <div className="rnrm-card-bar">
+                      <p className="rnrm-card-title" role="heading" aria-level={3}>
+                        {f.name}
+                      </p>
+                      <p className="rnrm-stat-label">{f.role}</p>
+                      <p className="rnrm-body">{f.desc}</p>
+                      {f.email && (
+                        <p className="rnrm-contact">
+                          <span className="rnrm-kicker">Email</span>
+                          <a href={`mailto:${f.email}`}>{f.email}</a>
+                        </p>
+                      )}
+                      {f.phone && (
+                        <p className="rnrm-contact">
+                          <span className="rnrm-kicker">Call {f.name ? f.name.split(" ")[0] : ""}</span>
+                          <a href={`tel:${f.phone.replace(/[^\d+]/g, "")}`}>{f.phone}</a>
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
         </section>
       </main>
     </div>

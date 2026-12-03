@@ -1,7 +1,7 @@
-/* Footer show-alert form (#007). Anton / Inter only, no surface fills. */
+/* Footer show-alert form (#1e0f52). Anton / Inter only, no surface fills. */
 .fpa {
-  --fpa-ink: #f3eef8; --fpa-soft: rgba(243, 238, 248, 0.62); --fpa-dim: rgba(243, 238, 248, 0.38);
-  --fpa-line: rgba(243, 238, 248, 0.32); --fpa-sun: #fffbb5; --fpa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fpa-ink: #ffffff; --fpa-soft: rgba(255, 255, 255, 0.62); --fpa-dim: rgba(255, 255, 255, 0.38);
+  --fpa-line: rgba(255, 255, 255, 0.32); --fpa-sun: #e7e0fd; --fpa-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --fpa-body: var(--font-family-sans, "Inter", var(--font-inter), sans-serif);
   display: flex; gap: 40px; align-items: flex-start; margin-bottom: 36px; color: var(--fpa-ink); font-family: var(--fpa-body);
 }
@@ -29,7 +29,7 @@
 
 .fpa-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .fpa .fpa-pill { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--fpa-line); border-radius: 999px; padding: 10px 15px; transition: all 250ms ease; }
-.fpa .fpa-pill[aria-checked="true"] { background: var(--fpa-ink); color: #120d1c; border-color: var(--fpa-ink); }
+.fpa .fpa-pill[aria-checked="true"] { background: var(--fpa-ink); color: #0b0912; border-color: var(--fpa-ink); }
 .fpa-hint { margin: 12px 0 0; font-size: 12px; color: var(--fpa-dim); }
 
 .fpa label.fpa-terms { display: flex !important; flex-direction: row !important; gap: 10px; align-items: flex-start; font-size: 13px !important; font-weight: 400 !important; color: var(--fpa-soft) !important; text-transform: none !important; letter-spacing: 0 !important; }
@@ -37,8 +37,8 @@
 .fpa-terms a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 .fpa-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-.fpa .fpa-cta { font: 600 11px/1 var(--fpa-body); letter-spacing: 0.16em; text-transform: uppercase; color: #120d1c; background: var(--fpa-ink); border-radius: 999px; padding: 15px 24px; transition: background 300ms ease, transform 300ms var(--fpa-ease); }
+.fpa .fpa-cta { font: 600 11px/1 var(--fpa-body); letter-spacing: 0.16em; text-transform: uppercase; color: #0b0912; background: var(--fpa-ink); border-radius: 999px; padding: 15px 24px; transition: background 300ms ease, transform 300ms var(--fpa-ease); }
 .fpa .fpa-cta:hover { background: var(--fpa-sun); transform: translateY(-1px); }
 .fpa .fpa-cta:disabled { opacity: 0.6; cursor: default; transform: none; }
-.fpa-msg { margin: 0; font-size: 13px; color: #ffb4a8; max-width: 52ch; }
+.fpa-msg { margin: 0; font-size: 13px; color: #e7e0fd; max-width: 52ch; }
 .fpa-msg.ok { color: var(--fpa-sun); }

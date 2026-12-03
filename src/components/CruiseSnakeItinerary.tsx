@@ -104,11 +104,11 @@ function FallbackSnakeShip({
     <group ref={groupRef} position={[0, offsetY, 0]}>
       <mesh position={[0, 0, 0]}>
         <boxGeometry args={[1.5, 0.6, 3.5]} />
-        <meshStandardMaterial color="#06b6d4" metalness={0.5} roughness={0.3} />
+        <meshStandardMaterial color="#4520b8" metalness={0.5} roughness={0.3} />
       </mesh>
       <mesh position={[0, 0, 2]}>
         <coneGeometry args={[0.8, 1.5, 4]} />
-        <meshStandardMaterial color="#06b6d4" metalness={0.5} roughness={0.3} />
+        <meshStandardMaterial color="#4520b8" metalness={0.5} roughness={0.3} />
       </mesh>
     </group>
   );
@@ -879,12 +879,10 @@ export default function CruiseSnakeItinerary({
     return () => {
       running = false;
       cancelAnimationFrame(rafId);
-      if (observer) observer.disconnect();
+      observer?.disconnect();
       if (fallbackTimer) clearTimeout(fallbackTimer);
       window.removeEventListener("7h:pagetransition:done", startLoop);
-      if (typeof window !== "undefined") {
-        window.removeEventListener("resize", onResize);
-      }
+      window.removeEventListener("resize", onResize);
     };
   }, [isMobile, itinerary.length, layoutMode, nodes, totalH]);
 
@@ -946,7 +944,7 @@ export default function CruiseSnakeItinerary({
             <div
               data-settings-panel
               data-lenis-prevent
-              className="custom-scrollbar pointer-events-auto fixed top-16 right-4 z-[999999] max-h-[90vh] w-[820px] max-w-[94vw] overflow-y-auto border-2 border-purple-400/50 p-5 text-left text-white/40 opacity-100 shadow-[0_0_70px_rgba(6,182,212,0.35)]"
+              className="custom-scrollbar pointer-events-auto fixed top-16 right-4 z-[999999] max-h-[90vh] w-[820px] max-w-[94vw] overflow-y-auto border-2 border-purple-400/50 p-5 text-left text-white/40 opacity-100 shadow-[0_0_70px_rgba(69, 32, 184, 0.35)]"
             >
               <div className="sticky top-0 z-10 mb-6 flex items-center justify-between border-b border-white/10 pt-1 pb-3 text-white/60">
                 <div className="flex items-center gap-2">
@@ -967,7 +965,7 @@ export default function CruiseSnakeItinerary({
               {/* Controls Sliders Grid — 2-Column organized sections */}
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {/* SECTION 1: Velocity & Viewport Triggers */}
-                <div className="flex flex-col gap-2 border border-purple-400/40 bg-gradient-to-r from-cyan-950/80 to-blue-950/80 p-3.5 shadow-[0_0_15px_rgba(6,182,212,0.2)] md:col-span-2">
+                <div className="flex flex-col gap-2 border border-purple-400/40 bg-gradient-to-r from-cyan-950/80 to-blue-950/80 p-3.5 shadow-[0_0_15px_rgba(69, 32, 184, 0.2)] md:col-span-2">
                   <div className="flex items-center justify-between">
                     <span>⚡ Cruise Boat & Line Travel Speed</span>
                     <span>{(tuning.speedMultiplier ?? 1.0).toFixed(1)}x</span>
@@ -1236,7 +1234,7 @@ export default function CruiseSnakeItinerary({
                             onClick={() =>
                               setTuning({ ...tuning, nodeAction: act.id })
                             }
-                            className={`flex-1 px-2 py-1.5 ${(tuning.nodeAction ?? "hide") === act.id ? "bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)]" : "bg-[#00000029] hover:bg-white/10"}`}
+                            className={`flex-1 px-2 py-1.5 ${(tuning.nodeAction ?? "hide") === act.id ? "bg-cyan-500 shadow-[0_0_10px_rgba(69, 32, 184, 0.5)]" : "bg-[#00000029] hover:bg-white/10"}`}
                           >
                             {act.label}
                           </button>
@@ -1423,7 +1421,7 @@ export default function CruiseSnakeItinerary({
                   {saveToast && <span>✓ Settings Saved!</span>}
                   <button
                     onClick={handleSaveTuning}
-                    className="transition-colors cursor-pointer bg-cyan-500 px-6 py-2.5 shadow-[0_0_20px_rgba(6,182,212,0.5)] hover:bg-cyan-400"
+                    className="transition-colors cursor-pointer bg-cyan-500 px-6 py-2.5 shadow-[0_0_20px_rgba(69, 32, 184, 0.5)] hover:bg-cyan-400"
                   >
                     💾 Save Settings
                   </button>
@@ -1456,7 +1454,7 @@ export default function CruiseSnakeItinerary({
               ref={trackRef}
               d={initialPathD}
               fill="none"
-              stroke="rgba(110, 54, 188, 0.39)"
+              stroke="rgba(69, 32, 184, 0.39)"
               strokeWidth={tuning.lineWidth ?? 6}
               strokeLinecap="round"
             />
@@ -1466,7 +1464,7 @@ export default function CruiseSnakeItinerary({
               ref={fillRef}
               d={initialPathD}
               fill="none"
-              stroke="#742599d3"
+              stroke="#311787d3"
               strokeWidth={tuning.lineWidth ?? 6}
               strokeLinecap="round"
             />
@@ -1476,7 +1474,7 @@ export default function CruiseSnakeItinerary({
               ref={currentRef}
               d={initialPathD}
               fill="none"
-              stroke="rgba(123, 23, 172, 0.9)"
+              stroke="rgba(69, 32, 184, 0.9)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray="12 24 6 18"
@@ -1700,7 +1698,7 @@ export default function CruiseSnakeItinerary({
                 )}
                 <ambientLight intensity={1.5} />
                 <directionalLight position={[5, 10, 5]} intensity={2} />
-                <pointLight position={[-5, 5, -5]} intensity={1} color="#06b6d4" />
+                <pointLight position={[-5, 5, -5]} intensity={1} color="#4520b8" />
                 <ShipErrorBoundary
                   fallback={
                     <FallbackSnakeShip
@@ -1735,7 +1733,7 @@ export default function CruiseSnakeItinerary({
               : "/movie/ship-port.mp4";
 
             const themeColor =
-              day.colorTheme || (node.isLeft ? "#06b6d4" : "#fff");
+              day.colorTheme || (node.isLeft ? "#4520b8" : "#fff");
             const formatNodeBadgeText = (d: ItineraryDay, idx: number) => {
               const isSeaDay = isAtSeaDay(d);
               const loc = (d.location || "").toLowerCase();
@@ -1772,9 +1770,9 @@ export default function CruiseSnakeItinerary({
                     transform: "none",
                     zIndex: 35,
                     pointerEvents: "none",
-                    backgroundColor: "#060614",
+                    backgroundColor: "#0b0912",
                   }}
-                  className={`flex items-center gap-1.5 border border-purple-500/40 bg-[#060614] px-2.5 py-1 whitespace-nowrap text-4xs font-medium tracking-wide text-cyan-300 rounded-full backdrop-blur-2xl shadow-lg ${isActive ? "scale-105 opacity-100 ring-1 ring-cyan-400/40" : "opacity-90"}`}
+                  className={`flex items-center gap-1.5 border border-purple-500/40 bg-[#0b0912] px-2.5 py-1 whitespace-nowrap text-4xs font-medium tracking-wide text-cyan-300 rounded-full backdrop-blur-2xl shadow-lg ${isActive ? "scale-105 opacity-100 ring-1 ring-cyan-400/40" : "opacity-90"}`}
                 >
                   {isSea ? (
                     <Waves className="inline-block h-3 w-3 shrink-0 text-cyan-400" />
@@ -1800,10 +1798,10 @@ export default function CruiseSnakeItinerary({
                     width: isMobile ? (isActive ? 68 : 56) : isActive ? 109 : 93,
                     height: isMobile ? (isActive ? 68 : 56) : isActive ? 109 : 93,
                     borderRadius: "50%",
-                    backgroundColor: "#0a0a12",
+                    backgroundColor: "#0b0912",
                     border: isActive
-                      ? "3px solid #06b6d4"
-                      : "2px solid rgba(6,182,212,0.4)",
+                      ? "3px solid #4520b8"
+                      : "2px solid rgba(69, 32, 184, 0.4)",
                     boxShadow: "0 4px 20px rgba(0,0,0,0.6)",
                     zIndex: isActive ? 30 : 25,
                     overflow: "hidden",

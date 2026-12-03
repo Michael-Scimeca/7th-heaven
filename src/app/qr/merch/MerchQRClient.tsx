@@ -314,10 +314,10 @@ export default function MerchQRClient({
 
   return (
     <div
-      className="min-h-screen bg-[#06060b] pt-[72px]"
+      className="min-h-screen bg-[#0b0912] pt-[72px]"
     >
       {/* ── Top QR Banner Header ── */}
-      <div className="relative border-b border-white/10 bg-gradient-to-b from-cyan-950/40 via-[#090912] to-[#06060b] px-4 py-8">
+      <div className="relative border-b border-white/10 bg-gradient-to-b from-cyan-950/40 via-[#0b0912] to-[#0b0912] px-4 py-8">
         <div className="mx-auto max-w-4xl flex flex-col gap-3 text-center">
           <div className="inline-flex animate-pulse items-center gap-2 border border-purple-500/30 px-3.5 py-1.5 text-purple-400">
             <span className="h-2 w-2 bg-cyan-400"></span>
@@ -334,7 +334,7 @@ export default function MerchQRClient({
           </p>
 
           {/* Live Scannable QR Code Card */}
-          <div className="mx-auto flex max-w-xs flex-col items-center gap-2 border border-purple-500/40 bg-[#0b0b14]/90 p-4 shadow-[0_0_30px_rgba(6,182,212,0.25)]">
+          <div className="mx-auto flex max-w-xs flex-col items-center gap-2 border border-purple-500/40 bg-[#0b0912]/90 p-4 shadow-[0_0_30px_rgba(69, 32, 184, 0.25)]">
             <span>📱 Scan QR Code to Test</span>
             <div className="h-44 w-44 border border-white/10 bg-white p-2.5">
               <Image
@@ -376,7 +376,7 @@ export default function MerchQRClient({
       {/* ── Expandable Shopify Integration Blueprint Section ── */}
       {showShopifyGuide && (
         <div className="mx-auto mt-6 max-w-4xl px-4">
-          <div className="relative overflow-hidden border border-purple-500/30 bg-[#0e0e18] p-6 shadow-[0_0_30px_rgba(234,179,8,0.1)]">
+          <div className="relative overflow-hidden border border-purple-500/30 bg-[#0b0912] p-6 shadow-[0_0_30px_rgba(69, 32, 184, 0.1)]">
             <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
                 <span className="text-2xl">🛍️</span>
@@ -459,7 +459,7 @@ export default function MerchQRClient({
       {/* ── Active Order / Ticket Banner (If user placed an order) ── */}
       {activeOrder && (
         <div className="mx-auto mt-6 max-w-4xl px-4">
-          <div className="flex flex-col items-center justify-between gap-4 border border-purple-500/40 bg-gradient-to-r from-cyan-950/80 via-[#0f0f1c] to-purple-950/80 p-5 shadow-[0_0_30px_rgba(6,182,212,0.2)] md:flex-row">
+          <div className="flex flex-col items-center justify-between gap-4 border border-purple-500/40 bg-gradient-to-r from-cyan-950/80 via-[#0b0912] to-purple-950/80 p-5 shadow-[0_0_30px_rgba(69, 32, 184, 0.2)] md:flex-row">
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 shrink-0 overflow-hidden border border-white/10 bg-black">
                 <Image
@@ -535,7 +535,7 @@ export default function MerchQRClient({
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`shrink-0 cursor-pointer px-5 py-2.5 ${activeCategory === cat ? "scale-105 bg-cyan-500 shadow-[0_0_20px_rgba(6,182,212,0.4)]" : "border border-white/10 bg-[#00000029] hover:bg-white/10 hover:text-white"}`}
+              className={`shrink-0 cursor-pointer px-5 py-2.5 ${activeCategory === cat ? "scale-105 bg-cyan-500 shadow-[0_0_20px_rgba(69, 32, 184, 0.4)]" : "border border-white/10 bg-[#00000029] hover:bg-white/10 hover:text-white"}`}
             >
               {cat === "All" && "🛒 All Merch"}
               {cat === "Apparel" && "👕 Apparel"}
@@ -595,7 +595,7 @@ export default function MerchQRClient({
 
                 <button
                   onClick={() => handleOpenCheckout(product)}
-                  className="transition-colors cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:from-cyan-400 hover:to-blue-500 active:scale-95"
+                  className="transition-colors cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 shadow-[0_0_15px_rgba(69, 32, 184, 0.3)] hover:from-cyan-400 hover:to-blue-500 active:scale-95"
                 >
                   Buy Now
                 </button>
@@ -610,7 +610,7 @@ export default function MerchQRClient({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-2xl">
           <div
             data-lenis-prevent
-            className="custom-scrollbar max-h-[90vh] w-full max-w-lg flex flex-col gap-6 overflow-y-auto border border-purple-500/40 bg-[#0e0e18] p-6 shadow-[0_0_50px_rgba(6,182,212,0.3)] sm:p-8"
+            className="custom-scrollbar max-h-[90vh] w-full max-w-lg flex flex-col gap-6 overflow-y-auto border border-purple-500/40 bg-[#0b0912] p-6 shadow-[0_0_50px_rgba(69, 32, 184, 0.3)] sm:p-8"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -647,7 +647,7 @@ export default function MerchQRClient({
                         key={size}
                         type="button"
                         onClick={() => setSelectedSize(size)}
-                        className={`h-10 w-12 cursor-pointer ${selectedSize === size ? "border border-purple-400 bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.4)]" : "border border-white/10 bg-[#00000029] hover:text-white"}`}
+                        className={`h-10 w-12 cursor-pointer ${selectedSize === size ? "border border-purple-400 bg-cyan-500 shadow-[0_0_12px_rgba(69, 32, 184, 0.4)]" : "border border-white/10 bg-[#00000029] hover:text-white"}`}
                       >
                         {size}
                       </button>
@@ -664,7 +664,7 @@ export default function MerchQRClient({
                   <button
                     type="button"
                     onClick={() => setFulfillmentMethod("pickup")}
-                    className={`cursor-pointer border p-4 text-left ${fulfillmentMethod === "pickup" ? "border-purple-500 bg-cyan-500/15 shadow-[0_0_20px_rgba(6,182,212,0.2)]" : "border-white/10 bg-[#00000029] text-white/50 hover:bg-white/10"}`}
+                    className={`cursor-pointer border p-4 text-left ${fulfillmentMethod === "pickup" ? "border-purple-500 bg-cyan-500/15 shadow-[0_0_20px_rgba(69, 32, 184, 0.2)]" : "border-white/10 bg-[#00000029] text-white/50 hover:bg-white/10"}`}
                   >
                     <span className="mb-1 block text-xl">🎪</span>
                     <span className="block">Merch Table Pickup</span>
@@ -677,7 +677,7 @@ export default function MerchQRClient({
                   <button
                     type="button"
                     onClick={() => setFulfillmentMethod("shipping")}
-                    className={`cursor-pointer border p-4 text-left ${fulfillmentMethod === "shipping" ? "border-purple-500 bg-purple-500/15 shadow-[0_0_20px_rgba(255,10,61,0.2)]" : "border-white/10 bg-[#00000029] text-white/50 hover:bg-white/10"}`}
+                    className={`cursor-pointer border p-4 text-left ${fulfillmentMethod === "shipping" ? "border-purple-500 bg-purple-500/15 shadow-[0_0_20px_rgba(91, 46, 230, 0.2)]" : "border-white/10 bg-[#00000029] text-white/50 hover:bg-white/10"}`}
                   >
                     <span className="mb-1 block text-xl">📦</span>
                     <span className="block">Ship to My Address</span>
@@ -772,7 +772,7 @@ export default function MerchQRClient({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="transition-opacity w-full cursor-pointer bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 py-4 shadow-[0_0_25px_rgba(6,182,212,0.4)] hover:opacity-90"
+                className="transition-opacity w-full cursor-pointer bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 py-4 shadow-[0_0_25px_rgba(69, 32, 184, 0.4)] hover:opacity-90"
               >
                 {isSubmitting
                   ? "Processing Order..."
@@ -786,7 +786,7 @@ export default function MerchQRClient({
       {/* ── MISSED PICKUP TO SHIPPING CONVERSION MODAL ── */}
       {showSwitchToShippingModal && switchOrderTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-2xl">
-          <div className="w-full max-w-md flex flex-col gap-4 border border-purple-500/40 bg-[#0e0e18] p-6 shadow-[0_0_40px_rgba(234,179,8,0.25)] sm:p-8">
+          <div className="w-full max-w-md flex flex-col gap-4 border border-purple-500/40 bg-[#0b0912] p-6 shadow-[0_0_40px_rgba(69, 32, 184, 0.25)] sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">🏃</span>
@@ -849,7 +849,7 @@ export default function MerchQRClient({
 
               <button
                 type="submit"
-                className="transition-colors mt-2 w-full cursor-pointer bg-purple-600 py-3.5 shadow-[0_0_20px_rgba(147,51,234,0.3)] hover:bg-purple-500"
+                className="transition-colors mt-2 w-full cursor-pointer bg-purple-600 py-3.5 shadow-[0_0_20px_rgba(91, 46, 230, 0.3)] hover:bg-purple-500"
               >
                 Confirm Delivery Address & Convert Order
               </button>
@@ -864,7 +864,7 @@ export default function MerchQRClient({
           data-lenis-prevent
           className="custom-scrollbar fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/90 p-4 backdrop-blur-2xl"
         >
-          <div className="w-full max-w-md flex flex-col gap-6 border border-purple-500/50 bg-[var(--color-bg-surface)] p-6 text-center shadow-[0_0_60px_rgba(6,182,212,0.3)] sm:p-8">
+          <div className="w-full max-w-md flex flex-col gap-6 border border-purple-500/50 bg-[var(--color-bg-surface)] p-6 text-center shadow-[0_0_60px_rgba(69, 32, 184, 0.3)] sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <span>Venue Printable QR Sign</span>
               <button
@@ -875,13 +875,13 @@ export default function MerchQRClient({
               </button>
             </div>
 
-            <div className="relative border-2 border-purple-400 bg-gradient-to-b from-[#091a28] to-[#0a0a12] p-6">
+            <div className="relative border-2 border-purple-400 bg-gradient-to-b from-[#0b0912] to-[#0b0912] p-6">
               <span className="mb-1 block">7th Heaven Band</span>
               <h2 className="mb-1">Scan for Express Merch</h2>
               <p className="mb-5">Pick Up at Band Table or Ship to Your Door</p>
 
               {/* Scannable QR Code Image */}
-              <div className="mx-auto mb-6 flex h-56 w-56 items-center justify-center bg-white p-3 shadow-[0_0_30px_rgba(6,182,212,0.5)]">
+              <div className="mx-auto mb-6 flex h-56 w-56 items-center justify-center bg-white p-3 shadow-[0_0_30px_rgba(69, 32, 184, 0.5)]">
                 <Image
                   width={200}
                   height={200}
@@ -898,7 +898,7 @@ export default function MerchQRClient({
             <div className="flex gap-3">
               <button
                 onClick={() => window.print()}
-                className="transition-colors flex-1 cursor-pointer bg-cyan-500 py-3 shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:bg-cyan-400"
+                className="transition-colors flex-1 cursor-pointer bg-cyan-500 py-3 shadow-[0_0_20px_rgba(69, 32, 184, 0.4)] hover:bg-cyan-400"
               >
                 🖨️ Print / Save Sign
               </button>

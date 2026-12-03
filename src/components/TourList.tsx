@@ -1388,15 +1388,10 @@ export default function TourList({
           {!hideMap && (
             <div
               ref={mapParallaxRef}
-              className="relative right-1/2 left-1/2 z-10 -mr-[50vw] -ml-[50vw] w-screen overflow-hidden bg-[#0a0a0f]"
-              style={{
-                transform: "translate3d(0, 0, 0)",
-                backfaceVisibility: "hidden",
-                WebkitBackfaceVisibility: "hidden",
-              }}
+              className="relative right-1/2 left-1/2 -mr-[50vw] -ml-[50vw] w-screen overflow-x-clip"
             >
-              {/* Section Headline & Paragraph positioned ON TOP of the map */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-[#0a0a0f]/95 via-[#0a0a0f]/65 to-transparent pt-8 pb-16 sm:pt-14 sm:pb-24 md:pt-18 lg:pt-20">
+              {/* Section Headline & Paragraph positioned ON TOP of the feathered map */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-20 pt-8 pb-16 sm:pt-14 sm:pb-24 md:pt-18 lg:pt-20">
                 <div className="site-container">
                   <div className="title-group title-group--section mx-auto items-center text-center gap-2 sm:gap-3 max-w-3xl">
                     <h2
@@ -1418,7 +1413,7 @@ export default function TourList({
                 rootMargin="200px 0px"
                 className="tour-map-canvas relative w-full"
                 fallback={
-                  <div className="tour-map-canvas relative flex w-full items-center justify-center border-y border-white/10 bg-[var(--color-bg-surface,#0f0f13)]">
+                  <div className="tour-map-canvas relative flex w-full items-center justify-center">
                     <div className="flex flex-col items-center gap-3 text-white/40">
                       <div className="h-8 w-8 animate-spin rounded-full border-2 border-purple-500 border-t-transparent" />
                       <span className="font-mono text-xs tracking-widest uppercase">
@@ -1499,7 +1494,7 @@ export default function TourList({
               className={`flex flex-wrap lg:grid ${gridClass} w-full items-center gap-3 sm:gap-4 lg:gap-8 font-bold text-white`}
             >
               {/* Column 1: DAY */}
-              <span className="hidden text-[clamp(16px,1.4vw,22px)] font-bold lg:inline-block">
+              <span className="tour-header-col hidden lg:inline-block">
                 Day
               </span>
 
@@ -1511,6 +1506,7 @@ export default function TourList({
                   layout="spotlight"
                   allOptionLabel="DATES"
                   placeholder="DATES"
+                  buttonClassName="tour-header-dropdown-trigger"
                   selected={activeMonth}
                   defaultSelectedId={activeMonth}
                   customers={months.map((m) => ({ id: m, name: m.toUpperCase() }))}
@@ -1519,7 +1515,7 @@ export default function TourList({
               </div>
 
               {/* Column 3: PLACE / VENUE */}
-              <span className="hidden text-[clamp(16px,1.4vw,21px)] font-bold lg:inline-block">
+              <span className="tour-header-col hidden lg:inline-block">
                 Place
               </span>
 
@@ -1531,6 +1527,7 @@ export default function TourList({
                   layout="spotlight"
                   allOptionLabel="LOCATION"
                   placeholder="LOCATION"
+                  buttonClassName="tour-header-dropdown-trigger"
                   selected={activeCity}
                   defaultSelectedId={activeCity}
                   customers={locationOptions.map(({ city, count }) => ({
@@ -1543,17 +1540,17 @@ export default function TourList({
               </div>
 
               {/* Column 5: TIME */}
-              <span className="hidden text-[clamp(16px,1.4vw,22px)] font-bold whitespace-nowrap lg:inline-block">
+              <span className="tour-header-col hidden whitespace-nowrap lg:inline-block">
                 Time
               </span>
 
               {/* Column 6: MAP & ALERTS / CAL */}
-              <span className="hidden text-center text-[clamp(16px,1.4vw,22px)] font-bold whitespace-nowrap lg:inline-block">
+              <span className="tour-header-col hidden text-center whitespace-nowrap lg:inline-block">
                 Map & Alerts
               </span>
 
               {/* Column 7: WEBSITE */}
-              <span className="hidden text-right text-[clamp(16px,1.4vw,22px)] font-bold whitespace-nowrap lg:inline-block">
+              <span className="tour-header-col hidden text-right whitespace-nowrap lg:inline-block">
                 Website
               </span>
             </div>
@@ -1799,7 +1796,7 @@ export default function TourList({
                               <CalendarDays className="h-5.5 w-5.5" />
                             </button>
                             {activeCalDropdownId === rowId && (
-                              <div className="absolute right-0 z-50 mt-2 min-w-[165px] rounded-[var(--radius-box)] border border-purple-400/30 bg-[#0c0721]/95 py-1.5 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
+                              <div className="absolute right-0 z-50 mt-2 min-w-[165px] rounded-[var(--radius-box)] border border-purple-400/30 bg-[#0b0912]/95 py-1.5 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
                                 <a
                                   href={getGoogleCalendarUrl(show)}
                                   target="_blank"
@@ -1906,7 +1903,7 @@ export default function TourList({
                         {showSupabaseId && (
                           <Link
                             href={`/shows/${showSupabaseId}`}
-                            className="text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors shrink-0 whitespace-nowrap"
+                            className="a-btn text-small font-semibold text-purple-400 hover:text-purple-300 transition-colors shrink-0 whitespace-nowrap"
                           >
                             Show Info →
                           </Link>
@@ -2024,16 +2021,16 @@ export default function TourList({
                           );
                           if (!hasExplicitParking) {
                             return (
-                              <div
+                              <SeventhButton
+                                disabled
                                 title="No Parking Link"
-                                className="seventh--btn pointer-events-none cursor-not-allowed text-white/20 opacity-25 select-none"
-                              >
-                                <span>
-                                  {" "}
+                                icon={
                                   <CarIcon className="h-3.5 w-3.5 shrink-0 text-white/20" />
-                                  <span>Park</span>
-                                </span>
-                              </div>
+                                }
+                                className="pointer-events-none cursor-not-allowed text-white/20 opacity-25 select-none"
+                              >
+                                Park
+                              </SeventhButton>
                             );
                           }
                           const pUrl =
@@ -2093,7 +2090,7 @@ export default function TourList({
                               <CalendarDays className="h-4 w-4" />
                             </button>
                             {activeCalDropdownId === `${rowId}-mobile` && (
-                              <div className="absolute right-0 z-50 mt-2 min-w-[165px] rounded-[var(--radius-box)] border border-purple-400/30 bg-[#0c0721]/95 py-1.5 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
+                              <div className="absolute right-0 z-50 mt-2 min-w-[165px] rounded-[var(--radius-box)] border border-purple-400/30 bg-[#0b0912]/95 py-1.5 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
                                 <a
                                   href={getGoogleCalendarUrl(show)}
                                   target="_blank"
@@ -2205,7 +2202,7 @@ export default function TourList({
               onClick={(e) => e.stopPropagation()}
             >
               {/* Accent bar */}
-              <div className="h-1 bg-gradient-to-r from-[var(--color-accent)] via-[#c026d3] to-[var(--color-accent)]" />
+              <div className="h-1 bg-gradient-to-r from-[var(--color-accent)] via-[#5b2ee6] to-[var(--color-accent)]" />
 
               <div className="p-6">
                 {/* Header */}
@@ -2372,7 +2369,7 @@ export default function TourList({
                         !notifyPrefs.proximity &&
                         !notifyPrefs.newsletter)
                     }
-                    className="transition-[filter] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-box)] bg-[var(--color-accent)] py-2.5 shadow-[0_0_15px_rgba(255,10,61,0.3)] hover:brightness-110 disabled:opacity-40"
+                    className="transition-[filter] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-box)] bg-[var(--color-accent)] py-2.5 shadow-[0_0_15px_rgba(91, 46, 230, 0.3)] hover:brightness-110 disabled:opacity-40"
                   >
                     {subscribingId ? (
                       "Saving..."
@@ -2805,7 +2802,7 @@ export default function TourList({
                   localStorage.setItem("7h_tour_row_height", tourRowHeight);
                   setIsFontCustomizerOpen(false);
                 }}
-                className="transition-colors cursor-pointer rounded-[var(--radius-box)] bg-[var(--color-accent)] py-2.5 hover:bg-[rgba(255,10,61,0.9)]"
+                className="transition-colors cursor-pointer rounded-[var(--radius-box)] bg-[var(--color-accent)] py-2.5 hover:bg-[rgba(91, 46, 230, 0.9)]"
               >
                 Apply & Save
               </button>

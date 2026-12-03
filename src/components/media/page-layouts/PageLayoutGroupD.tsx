@@ -46,18 +46,18 @@ export function Layout16ManilaDossier({
   return (
     <div className="relative w-full min-h-screen overflow-y-auto pt-32 sm:pt-36 pb-16 px-4 sm:px-8 space-y-8 custom-scrollbar">
       {/* Manila Dossier Binder Card */}
-      <div className="max-w-5xl mx-auto rounded-3xl bg-[#1a1612] border-2 border-[#8c7453]/40 p-6 sm:p-10 shadow-2xl space-y-6">
+      <div className="max-w-5xl mx-auto rounded-3xl bg-[#0b0912] border-2 border-[#4520b8]/40 p-6 sm:p-10 shadow-2xl space-y-6">
         {/* Binder Header with Stamp Seals */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#8c7453]/30 pb-4 gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#4520b8]/30 pb-4 gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-black uppercase text-[#d4af37] tracking-widest flex items-center gap-2">
+              <span className="font-mono text-xs font-black uppercase text-[#5b2ee6] tracking-widest flex items-center gap-2">
                 <FileText className="w-4 h-4" />
                 <span>CLASSIFIED ARCHIVE // CASE 7H-{activeItem.year}</span>
               </span>
               <MediaFormatBadge item={activeItem} />
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black font-mono text-[#f3e5ab] uppercase">
+            <h1 className="text-2xl sm:text-4xl font-black font-mono text-[#e7e0fd] uppercase">
               {activeItem.title}
             </h1>
           </div>
@@ -87,17 +87,17 @@ export function Layout16ManilaDossier({
             formatSeconds={formatSeconds}
             onOpenLightbox={onOpenLightbox}
             aspectClass="aspect-video"
-            className="rounded-2xl border-4 border-[#3a3024] shadow-2xl"
+            className="rounded-2xl border-4 border-[#16121f] shadow-2xl"
           />
         </div>
 
         {/* Typewriter Narrative Dossier */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 rounded-xl bg-black/40 border border-[#8c7453]/20 font-mono text-xs text-[#c4b59d]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 rounded-xl bg-black/40 border border-[#4520b8]/20 font-mono text-xs text-[#b5a0ff]">
           <div className="space-y-2">
-            <div className="text-[#d4af37] font-bold">CASE SUMMARY & WITNESS ACCOUNTS:</div>
+            <div className="text-[#5b2ee6] font-bold">CASE SUMMARY & WITNESS ACCOUNTS:</div>
             <p className="leading-relaxed">{activeItem.synopsis}</p>
           </div>
-          <div className="space-y-2 border-t md:border-t-0 md:border-l border-[#8c7453]/20 pt-2 md:pt-0 md:pl-6">
+          <div className="space-y-2 border-t md:border-t-0 md:border-l border-[#4520b8]/20 pt-2 md:pt-0 md:pl-6">
             <div>EXHIBIT FORMAT: <strong className="text-white">{activeItem.credits.format || (activeItem.mediaFormat === "photo" ? "Archival Silver Gelatin Still" : "Master Reel")}</strong></div>
             <div>LOCATION LOG: <strong className="text-white">{activeItem.credits.venue || "Midwest Circuit"}</strong></div>
             <div>EVIDENCE TIME: <strong className="text-white">{activeItem.duration}</strong></div>
@@ -107,7 +107,7 @@ export function Layout16ManilaDossier({
 
         {/* Folder Exhibits Archive Selector */}
         <div className="space-y-2 pt-2">
-          <div className="text-xs font-mono font-bold text-[#d4af37] uppercase">
+          <div className="text-xs font-mono font-bold text-[#5b2ee6] uppercase">
             EVIDENCE EXHIBITS CATALOGUE ({allMedia.length} FILES)
           </div>
           <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-2">
@@ -125,8 +125,8 @@ export function Layout16ManilaDossier({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono shrink-0 transition-all cursor-pointer flex items-center gap-2 ${
                     isSelected
-                      ? "bg-[#d4af37] text-black font-black"
-                      : "bg-black/60 text-[#c4b59d] hover:bg-black/90 border border-[#8c7453]/30"
+                      ? "bg-[#5b2ee6] text-black font-black"
+                      : "bg-black/60 text-[#b5a0ff] hover:bg-black/90 border border-[#4520b8]/30"
                   }`}
                 >
                   <MediaFormatBadge item={m} />
@@ -199,7 +199,7 @@ export function Layout17CyberpunkTerminal({
             formatSeconds={formatSeconds}
             onOpenLightbox={onOpenLightbox}
             aspectClass="aspect-video"
-            className="rounded-2xl border-2 border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.2)]"
+            className="rounded-2xl border-2 border-emerald-500/50 shadow-[0_0_30px_rgba(69, 32, 184, 0.2)]"
           />
         </div>
 
@@ -440,7 +440,7 @@ export function Layout19PerspectiveCoverflow({
         </button>
 
         {/* Center Active Player with 3D Depth */}
-        <div className="w-full max-w-2xl transform transition-transform duration-500 shadow-[0_30px_90px_rgba(168,85,247,0.3)]">
+        <div className="w-full max-w-2xl transform transition-transform duration-500 shadow-[0_30px_90px_rgba(116, 72, 242, 0.3)]">
           <MediaCinemaPlayer
             item={activeItem}
             videoRef={videoPlayerRef}

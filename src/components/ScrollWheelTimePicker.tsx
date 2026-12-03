@@ -498,23 +498,23 @@ export function ScrollWheelTimePicker({
 
   const highlightBorderClasses = {
     purple:
-      "border border-purple-400/50 bg-purple-500/20 shadow-[0_0_18px_rgba(168,85,247,0.22)]",
+      "border border-purple-400/50 bg-purple-500/20 shadow-[0_0_18px_rgba(116, 72, 242, 0.22)]",
     emerald:
-      "border border-emerald-400/50 bg-emerald-500/20 shadow-[0_0_18px_rgba(16,185,129,0.22)]",
+      "border border-emerald-400/50 bg-emerald-500/20 shadow-[0_0_18px_rgba(69, 32, 184, 0.22)]",
     amber:
-      "border border-amber-400/50 bg-amber-500/20 shadow-[0_0_18px_rgba(245,158,11,0.22)]",
+      "border border-amber-400/50 bg-amber-500/20 shadow-[0_0_18px_rgba(91, 46, 230, 0.22)]",
     cyan:
-      "border border-cyan-400/50 bg-cyan-500/20 shadow-[0_0_18px_rgba(6,182,212,0.22)]",
+      "border border-cyan-400/50 bg-cyan-500/20 shadow-[0_0_18px_rgba(69, 32, 184, 0.22)]",
     rose:
-      "border border-rose-400/50 bg-rose-500/20 shadow-[0_0_18px_rgba(244,63,94,0.22)]",
+      "border border-rose-400/50 bg-rose-500/20 shadow-[0_0_18px_rgba(116, 72, 242, 0.22)]",
   }[milestoneTheme];
 
   const periodActiveClasses = {
-    purple: "text-purple-300 drop-shadow-[0_0_8px_rgba(192,132,252,0.5)]",
-    emerald: "text-emerald-300 drop-shadow-[0_0_8px_rgba(110,231,183,0.5)]",
-    amber: "text-amber-300 drop-shadow-[0_0_8px_rgba(252,211,77,0.5)]",
-    cyan: "text-cyan-300 drop-shadow-[0_0_8px_rgba(103,232,249,0.5)]",
-    rose: "text-rose-300 drop-shadow-[0_0_8px_rgba(253,164,175,0.5)]",
+    purple: "text-purple-300 drop-shadow-[0_0_8px_rgba(181, 160, 255, 0.5)]",
+    emerald: "text-emerald-300 drop-shadow-[0_0_8px_rgba(116, 72, 242, 0.5)]",
+    amber: "text-amber-300 drop-shadow-[0_0_8px_rgba(116, 72, 242, 0.5)]",
+    cyan: "text-cyan-300 drop-shadow-[0_0_8px_rgba(181, 160, 255, 0.5)]",
+    rose: "text-rose-300 drop-shadow-[0_0_8px_rgba(231, 224, 253, 0.5)]",
   }[milestoneTheme];
 
   const displayTime = value ? parseTimeString(value) : null;

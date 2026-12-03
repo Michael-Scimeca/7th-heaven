@@ -22,8 +22,8 @@ export default function VretailBookingSection({ theme = "lilac" }: VretailBookin
         <div
           className={`relative rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden border text-center transition-all ${
             isLilac
-              ? "bg-gradient-to-r from-[#1c053e] via-[#2a085b] to-[#150330] border-[#7928ca]/50 shadow-[0_20px_70px_rgba(85,0,255,0.22)]"
-              : "bg-gradient-to-r from-purple-950 via-[#180f3e] to-indigo-950 border-purple-400/40 shadow-[0_0_100px_rgba(147,51,234,0.3)]"
+              ? "bg-gradient-to-r from-[#16121f] via-[#1e0f52] to-[#0b0912] border-[#4520b8]/50 shadow-[0_20px_70px_rgba(91, 46, 230, 0.22)]"
+              : "bg-gradient-to-r from-purple-950 via-[#16121f] to-indigo-950 border-purple-400/40 shadow-[0_0_100px_rgba(91, 46, 230, 0.3)]"
           }`}
         >
           {/* Subtle Ambient Radial Lighting */}
@@ -31,8 +31,8 @@ export default function VretailBookingSection({ theme = "lilac" }: VretailBookin
             className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-3xl opacity-50 -z-10"
             style={{
               background: isLilac
-                ? "radial-gradient(circle, rgba(140, 50, 255, 0.7) 0%, transparent 70%)"
-                : "radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, transparent 70%)",
+                ? "radial-gradient(circle, rgba(116, 72, 242, 0.7) 0%, transparent 70%)"
+                : "radial-gradient(circle, rgba(116, 72, 242, 0.6) 0%, transparent 70%)",
             } as React.CSSProperties}
           />
 
@@ -71,8 +71,8 @@ export default function VretailBookingSection({ theme = "lilac" }: VretailBookin
                 href="/book"
                 className={`w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-white text-base tracking-wide transition-all shadow-xl hover:scale-105 active:scale-95 ${
                   isLilac
-                    ? "bg-[#5500ff] hover:bg-[#4800e0] shadow-[0_4px_30px_rgba(85,0,255,0.5)]"
-                    : "bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-[0_0_35px_rgba(168,85,247,0.5)]"
+                    ? "bg-[#5b2ee6] hover:bg-[#4520b8] shadow-[0_4px_30px_rgba(91, 46, 230, 0.5)]"
+                    : "bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-[0_0_35px_rgba(116, 72, 242, 0.5)]"
                 }`}
               >
                 REQUEST DATE & AVAILABILITY

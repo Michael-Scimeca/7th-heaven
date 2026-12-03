@@ -317,7 +317,7 @@ export function CalendarPicker({
             as="h3"
             title={
               <>
-                {label} {required && <span className="text-[#c27aff]">*</span>}
+                {label} {required && <span className="text-[#b5a0ff]">*</span>}
               </>
             }
             subtitle={
@@ -732,14 +732,14 @@ export function EventFormatPicker({
               aria-label={`${displayLabel} — ${displayDesc}`}
               onClick={() => onSelectType?.(type.id)}
               className={`group relative flex cursor-pointer flex-col justify-between rounded-[var(--radius-box)] border p-5 text-left transition-[background-color,border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${isSelected
-                ? "border-purple-500/60 bg-purple-950/30 shadow-[0_0_24px_rgba(168,85,247,0.18)] ring-1 ring-purple-500/50"
+                ? "border-purple-500/60 bg-purple-950/30 shadow-[0_0_24px_rgba(116, 72, 242, 0.18)] ring-1 ring-purple-500/50"
                 : "border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]"
                 }`}
             >
               <div className="flex w-full items-start justify-between gap-2">
                 <div
                   className={`flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-105 ${isSelected
-                    ? "bg-purple-600 text-white shadow-[0_0_16px_rgba(168,85,247,0.5)]"
+                    ? "bg-purple-600 text-white shadow-[0_0_16px_rgba(116, 72, 242, 0.5)]"
                     : "bg-white/10 text-white/70 group-hover:text-white"
                     }`}
                 >

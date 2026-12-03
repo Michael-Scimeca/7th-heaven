@@ -2,7 +2,7 @@
   position: relative;
   min-height: 100vh;
   overflow: hidden;
-  color: #fffbeb;
+  color: #ffffff;
   font-family: var(--font-body);
   background: transparent;
 }
@@ -12,7 +12,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: #f4561f;
+  background: #5b2ee6;
   z-index: 2;
 }
 
@@ -32,8 +32,8 @@
   transform: rotateX(62deg);
   transform-origin: 50% 0%;
   background-image:
-    linear-gradient(rgba(255, 251, 235, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 251, 235, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
   background-size: 80px 80px;
   mask-image: linear-gradient(to bottom, transparent, #000 40%);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
@@ -63,7 +63,7 @@
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #fb923c;
+  color: #7448f2;
   margin: 0 0 16px;
 }
 
@@ -97,7 +97,7 @@
   max-width: 340px;
   font-size: 16px;
   line-height: 1.5;
-  color: #e7d5c4;
+  color: #e7e0fd;
 }
 @media (max-width: 900px) {
   .slides { width: 100%; min-height: 240px; }
@@ -118,10 +118,10 @@
   border: 0;
   padding: 0;
   cursor: pointer;
-  background: rgba(255, 251, 235, 0.25);
+  background: rgba(255, 255, 255, 0.25);
   transition: background 0.4s ease;
 }
-.dotOn { background: #f4561f; }
+.dotOn { background: #5b2ee6; }
 .counter {
   margin-left: 8px;
   font-family: var(--font-heading);
@@ -153,7 +153,7 @@
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #fdba74;
+  color: #b5a0ff;
 }
 
 @media (prefers-reduced-motion: reduce) {

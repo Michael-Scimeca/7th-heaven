@@ -6,15 +6,16 @@ import { BACKGROUND_VIEW_PRESETS, type BackgroundViewPreset } from "./background
 import { Layers, Check, ChevronDown, ChevronUp, Sparkles, ExternalLink } from "lucide-react";
 import TransitionLink from "@/components/TransitionLink";
 
-export const BG_STORAGE_KEY = "7h_active_bg_view";
+export const BG_STORAGE_KEY = "7h_active_bg_view_v2";
 export const BG_EVENT_KEY = "7h_bg_view_changed";
+export const DEFAULT_BG_VIEW = "neuroform-purple";
 
 export function getActiveBgView(): string {
-  if (typeof window === "undefined") return "arena-concert";
+  if (typeof window === "undefined") return DEFAULT_BG_VIEW;
   try {
-    return localStorage.getItem(BG_STORAGE_KEY) || "arena-concert";
+    return localStorage.getItem(BG_STORAGE_KEY) || DEFAULT_BG_VIEW;
   } catch {
-    return "arena-concert";
+    return DEFAULT_BG_VIEW;
   }
 }
 
@@ -30,7 +31,7 @@ export function setActiveBgView(viewId: string) {
 
 export default function BackgroundViewsSwitcher() {
   const pathname = usePathname();
-  const [activeView, setActiveView] = useState("arena-concert");
+  const [activeView, setActiveView] = useState(DEFAULT_BG_VIEW);
   const [expanded, setExpanded] = useState(false);
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -65,7 +66,7 @@ export default function BackgroundViewsSwitcher() {
         <div className="mb-3 w-[92vw] max-w-[840px] rounded-2xl border border-white/15 bg-black/80 backdrop-blur-2xl p-4 shadow-[0_20px_60px_rgba(0,0,0,0.85)] animate-in fade-in slide-in-from-bottom-3 duration-200">
           <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#eeac1a]" />
+              <Sparkles className="w-4 h-4 text-[#5b2ee6]" />
               <span className="text-xs font-bold uppercase tracking-wider text-white">
                 5 Background Views (Site-Wide Preview)
               </span>
@@ -91,19 +92,19 @@ export default function BackgroundViewsSwitcher() {
                   }}
                   className={`flex flex-col text-left p-3 rounded-xl border transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? "border-[#eeac1a] bg-white/10 shadow-[0_0_20px_rgba(238,172,26,0.25)]"
+                      ? "border-[#5b2ee6] bg-white/10 shadow-[0_0_20px_rgba(91, 46, 230, 0.25)]"
                       : "border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/10"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <span
                       className={`text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full ${
-                        isSelected ? "bg-[#eeac1a] text-black" : "bg-white/10 text-white/70"
+                        isSelected ? "bg-[#5b2ee6] text-black" : "bg-white/10 text-white/70"
                       }`}
                     >
                       {preset.badge}
                     </span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#eeac1a]" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-[#5b2ee6]" />}
                   </div>
 
                   <span className="text-xs font-bold text-white line-clamp-1 mb-1">
@@ -137,9 +138,9 @@ export default function BackgroundViewsSwitcher() {
           onClick={() => setExpanded(!expanded)}
           className="flex items-center gap-2.5 text-xs text-white/90 hover:text-white cursor-pointer select-none"
         >
-          <Layers className="w-4 h-4 text-[#eeac1a]" />
+          <Layers className="w-4 h-4 text-[#5b2ee6]" />
           <span className="font-semibold text-white/90">
-            Background: <span className="text-[#eeac1a] font-bold">{currentPreset.name}</span>
+            Background: <span className="text-[#5b2ee6] font-bold">{currentPreset.name}</span>
           </span>
           {expanded ? (
             <ChevronDown className="w-4 h-4 text-white/60" />

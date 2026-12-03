@@ -93,12 +93,12 @@ const getCoordinates = (city: string): [number, number] => {
 
 const getColor = (city: string) => {
   const colors: Record<string, string> = {
-    "Chicago, IL": "#059669", // Emerald
-    "Nashville, TN": "#7c3aed", // Amber
-    "Los Angeles, CA": "#7c3aed", // Purple
-    "Dallas, TX": "#2563eb", // Blue
+    "Chicago, IL": "#311787", // Emerald
+    "Nashville, TN": "#5b2ee6", // Amber
+    "Los Angeles, CA": "#5b2ee6", // Purple
+    "Dallas, TX": "#5b2ee6", // Blue
   };
-  return colors[city] || "#ec4899"; // Pink default
+  return colors[city] || "#7448f2"; // Pink default
 };
 
 export default function AdminMap({

@@ -3,12 +3,15 @@
 /* eslint-disable react-doctor/effect-needs-cleanup */
 
 import React, { useEffect, useRef, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+
+const EXCLUDED_SHADER_ROUTES = new Set(["/theme-test", "/prism-gradient"]);
 
 const GRADIENT_SETTINGS = {
   colorMovePeriod: 12,
   colors: [
     {
-      color: "#151150",
+      color: "#1e0f52",
       enabled: true,
       posX: 15,
       posY: 20,
@@ -18,7 +21,7 @@ const GRADIENT_SETTINGS = {
       size: 50,
     },
     {
-      color: "#850FB7",
+      color: "#4520b8",
       enabled: true,
       posX: 35,
       posY: 45,
@@ -28,7 +31,7 @@ const GRADIENT_SETTINGS = {
       size: 50,
     },
     {
-      color: "#A43E17",
+      color: "#311787",
       enabled: true,
       posX: 55,
       posY: 30,
@@ -38,7 +41,7 @@ const GRADIENT_SETTINGS = {
       size: 50,
     },
     {
-      color: "#4A1B6F",
+      color: "#1e0f52",
       enabled: true,
       posX: 75,
       posY: 65,
@@ -48,7 +51,7 @@ const GRADIENT_SETTINGS = {
       size: 50,
     },
     {
-      color: "#611EBD",
+      color: "#4520b8",
       enabled: true,
       posX: 30,
       posY: 75,
@@ -58,7 +61,7 @@ const GRADIENT_SETTINGS = {
       size: 50,
     },
     {
-      color: "#600C7F",
+      color: "#1e0f52",
       enabled: true,
       posX: 70,
       posY: 85,
@@ -190,6 +193,8 @@ const mobileSnapshot = () =>
 const mobileServerSnapshot = () => false;
 
 function HomeShaderGradientComponent() {
+  const pathname = usePathname();
+  const isExcludedRoute = Boolean(pathname && EXCLUDED_SHADER_ROUTES.has(pathname));
   const isMobileOrTablet = useSyncExternalStore(
     mobileSubscribe,
     mobileSnapshot,
@@ -201,7 +206,7 @@ function HomeShaderGradientComponent() {
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!canvasRef.current) return;
+    if (isExcludedRoute || !canvasRef.current) return;
 
     // NOTE: a `canvasRef.current.__neatInitialized` DOM-attached guard used
     // to live here, added to stop React Strict Mode's dev-only double-invoke
@@ -523,7 +528,7 @@ function HomeShaderGradientComponent() {
 
     return cleanupWebGL;
     // eslint-disable-next-line react-doctor/exhaustive-deps
-  }, []);
+  }, [isExcludedRoute]);
 
   // Pause the gradient while a page transition is covering the screen
   useEffect(() => {
@@ -597,9 +602,9 @@ function HomeShaderGradientComponent() {
           neat.horizontalPressure = settings.hPressure;
         if (settings.vPressure !== undefined)
           neat.verticalPressure = settings.vPressure;
-        if (settings.bgColor && settings.bgColor !== "#003FFF")
+        if (settings.bgColor && settings.bgColor !== "#5b2ee6")
           neat.backgroundColor = settings.bgColor;
-        else neat.backgroundColor = "#05030a";
+        else neat.backgroundColor = "#0b0912";
       }
     };
 
@@ -617,6 +622,8 @@ function HomeShaderGradientComponent() {
     };
   }, []);
 
+  if (isExcludedRoute) return null;
+
   return (
     <>
       {/* Background Shader Canvas Container */}
@@ -630,7 +637,7 @@ function HomeShaderGradientComponent() {
         />
         <div
           ref={positionLayerRef}
-          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_20%_25%,rgba(133,15,183,0.35)_0%,transparent_55%),radial-gradient(circle_at_75%_65%,rgba(97,30,189,0.3)_0%,transparent_55%),radial-gradient(circle_at_50%_35%,rgba(164,62,23,0.2)_0%,transparent_50%)]"
+          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_20%_25%,rgba(69, 32, 184, 0.35)_0%,transparent_55%),radial-gradient(circle_at_75%_65%,rgba(69, 32, 184, 0.3)_0%,transparent_55%),radial-gradient(circle_at_50%_35%,rgba(49, 23, 135, 0.2)_0%,transparent_50%)]"
         />
       </div>
     </>

@@ -311,7 +311,7 @@ export default function CruiseVideoGallery() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="bg-[#e1e6ff29] aspect-video animate-pulse rounded-[var(--radius-box)]"
+                className="bg-[#ffffff29] aspect-video animate-pulse rounded-[var(--radius-box)]"
               />
             ))}
           </div>
@@ -341,7 +341,7 @@ export default function CruiseVideoGallery() {
                     alt={vid.title}
                     className="transition-opacity h-full w-full overflow-hidden object-cover opacity-90 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-[#0a0a14] via-black/30 to-transparent">
+                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-[#0b0912] via-black/30 to-transparent">
                     <GlassPlayButton size="lg" />
                   </div>
 

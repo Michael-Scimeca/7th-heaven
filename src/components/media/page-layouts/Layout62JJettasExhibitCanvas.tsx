@@ -49,7 +49,7 @@ export default function Layout62JJettasExhibitCanvas({
       {/* Subtle Pebbled Leather Radial Overlay on top of live background video blur */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_top,_rgba(88,28,135,0.18),_transparent_75%)] opacity-85"
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_top,_rgba(49, 23, 135, 0.18),_transparent_75%)] opacity-85"
       />
 
       {/* Cinematic Analog Noise & Film Grain Overlay over the text and page */}
@@ -88,8 +88,8 @@ export default function Layout62JJettasExhibitCanvas({
 
           {/* Top Left: Arena Helmet / Frontman Badge Card (Col 4) */}
           <div
-            className={`lg:col-span-4 rounded-[28px] sm:rounded-[36px] bg-[#120e1e]/90 hover:bg-[#161126] border border-white/10 p-6 flex flex-col justify-between relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 group cursor-pointer ${
-              activeCardId === "top-badge" ? "ring-2 ring-purple-500/80 shadow-[0_0_30px_rgba(168,85,247,0.3)]" : ""
+            className={`lg:col-span-4 rounded-[28px] sm:rounded-[36px] bg-[#0b0912]/90 hover:bg-[#0b0912] border border-white/10 p-6 flex flex-col justify-between relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 group cursor-pointer ${
+              activeCardId === "top-badge" ? "ring-2 ring-purple-500/80 shadow-[0_0_30px_rgba(116, 72, 242, 0.3)]" : ""
             }`}
             onClick={() => setActiveCardId("top-badge")}
           >
@@ -106,7 +106,7 @@ export default function Layout62JJettasExhibitCanvas({
             <div className="relative my-4 flex items-center justify-center">
               <span
                 data-no-text-anim="true"
-                className="font-[family-name:var(--font-anton)] text-7xl sm:text-8xl text-white/5 font-black absolute inset-0 flex items-center justify-center select-none"
+                className="font-[family-name:var(--font-heading)] text-7xl sm:text-8xl text-white/5 font-black absolute inset-0 flex items-center justify-center select-none"
               >
                 1985
               </span>
@@ -136,8 +136,8 @@ export default function Layout62JJettasExhibitCanvas({
 
           {/* Top Center: Origin Quote Narrative Card (Col 5) */}
           <div
-            className={`lg:col-span-5 rounded-[28px] sm:rounded-[36px] bg-[#0f0c18]/90 hover:bg-[#130f20] border border-white/10 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer ${
-              activeCardId === "quote-card" ? "ring-2 ring-purple-500/80 shadow-[0_0_30px_rgba(168,85,247,0.3)]" : ""
+            className={`lg:col-span-5 rounded-[28px] sm:rounded-[36px] bg-[#0b0912]/90 hover:bg-[#0b0912] border border-white/10 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer ${
+              activeCardId === "quote-card" ? "ring-2 ring-purple-500/80 shadow-[0_0_30px_rgba(116, 72, 242, 0.3)]" : ""
             }`}
             onClick={() => setActiveCardId("quote-card")}
           >
@@ -171,8 +171,8 @@ export default function Layout62JJettasExhibitCanvas({
 
           {/* Top Right: Stadium Field Horizon Card (Col 3) */}
           <div
-            className={`lg:col-span-3 rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#121c16]/90 to-[#0a110d]/90 border border-emerald-500/20 p-6 flex flex-col justify-between relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer ${
-              activeCardId === "stadium-field" ? "ring-2 ring-emerald-500/80 shadow-[0_0_30px_rgba(16,185,129,0.3)]" : ""
+            className={`lg:col-span-3 rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#0b0912]/90 to-[#0b0912]/90 border border-emerald-500/20 p-6 flex flex-col justify-between relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer ${
+              activeCardId === "stadium-field" ? "ring-2 ring-emerald-500/80 shadow-[0_0_30px_rgba(69, 32, 184, 0.3)]" : ""
             }`}
             onClick={() => setActiveCardId("stadium-field")}
           >
@@ -186,7 +186,7 @@ export default function Layout62JJettasExhibitCanvas({
             <div className="my-3">
               <p
                 data-no-text-anim="true"
-                className="font-[family-name:var(--font-anton)] text-4xl text-white font-normal uppercase tracking-tight leading-none"
+                className="font-[family-name:var(--font-heading)] text-4xl text-white font-normal uppercase tracking-tight leading-none"
               >
                 ON THE FIELD
               </p>
@@ -207,7 +207,7 @@ export default function Layout62JJettasExhibitCanvas({
 
           {/* Centerpiece Hero Card (Col 12 - Full Width Hero Display) */}
           <div
-            className={`lg:col-span-12 rounded-[32px] sm:rounded-[44px] bg-[#eae5dd] text-zinc-900 border border-stone-300/80 p-6 sm:p-10 lg:p-12 relative overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.85)] transition-all duration-300 ${
+            className={`lg:col-span-12 rounded-[32px] sm:rounded-[44px] bg-[#ffffff] text-zinc-900 border border-stone-300/80 p-6 sm:p-10 lg:p-12 relative overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.85)] transition-all duration-300 ${
               activeCardId === "hero-master" ? "ring-4 ring-purple-600/40" : ""
             }`}
             onClick={() => setActiveCardId("hero-master")}
@@ -219,7 +219,7 @@ export default function Layout62JJettasExhibitCanvas({
             >
               <span
                 data-no-text-anim="true"
-                className="font-[family-name:var(--font-anton)] text-[32vw] md:text-[22rem] lg:text-[26rem] leading-none text-[#cfc7b9] tracking-tighter"
+                className="font-[family-name:var(--font-heading)] text-[32vw] md:text-[22rem] lg:text-[26rem] leading-none text-[#b5a0ff] tracking-tighter"
               >
                 7TH
               </span>
@@ -250,7 +250,7 @@ export default function Layout62JJettasExhibitCanvas({
                   <span className="w-full h-0.5 bg-zinc-800 rounded-full" />
                   <span className="w-full h-0.5 bg-zinc-800 rounded-full" />
                 </div>
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(69, 32, 184, 0.8)]" />
               </div>
             </div>
 
@@ -298,7 +298,7 @@ export default function Layout62JJettasExhibitCanvas({
                 <div className="text-center mt-2 z-20">
                   <h2
                     data-no-text-anim="true"
-                    className="font-[family-name:var(--font-anton)] text-2xl sm:text-3xl text-zinc-900 uppercase tracking-tight"
+                    className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl text-zinc-900 uppercase tracking-tight"
                   >
                     ADAM • LEAD VOCALS
                   </h2>
@@ -312,7 +312,7 @@ export default function Layout62JJettasExhibitCanvas({
               <div className="lg:col-span-3 flex flex-col items-start lg:items-end gap-3 text-left lg:text-right">
                 {/* Authentic Purple Script Signature */}
                 <div className="text-right">
-                  <span className="font-serif italic font-black text-5xl sm:text-6xl text-[#6b21a8] select-none tracking-tight block">
+                  <span className="font-serif italic font-black text-5xl sm:text-6xl text-[#4520b8] select-none tracking-tight block">
                     7th Heaven
                   </span>
                   <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-purple-900/70 font-bold block -mt-1">
@@ -366,8 +366,8 @@ export default function Layout62JJettasExhibitCanvas({
 
           {/* Signature Moments Card (Col 8 - Matching Screenshot Bottom Card) */}
           <div
-            className={`lg:col-span-8 rounded-[32px] sm:rounded-[40px] bg-gradient-to-b from-[#180d2e] via-[#0d071a] to-[#080410] border border-purple-500/30 p-6 sm:p-8 relative overflow-hidden backdrop-blur-2xl shadow-2xl transition-all duration-300 cursor-pointer ${
-              activeCardId === "signature-moments" ? "ring-2 ring-purple-500/80 shadow-[0_0_35px_rgba(168,85,247,0.4)]" : ""
+            className={`lg:col-span-8 rounded-[32px] sm:rounded-[40px] bg-gradient-to-b from-[#16121f] via-[#0b0912] to-[#0b0912] border border-purple-500/30 p-6 sm:p-8 relative overflow-hidden backdrop-blur-2xl shadow-2xl transition-all duration-300 cursor-pointer ${
+              activeCardId === "signature-moments" ? "ring-2 ring-purple-500/80 shadow-[0_0_35px_rgba(116, 72, 242, 0.4)]" : ""
             }`}
             onClick={() => setActiveCardId("signature-moments")}
           >
@@ -375,7 +375,7 @@ export default function Layout62JJettasExhibitCanvas({
             <div className="w-full text-center overflow-hidden select-none pointer-events-none mb-2">
               <h3
                 data-no-text-anim="true"
-                className="font-[family-name:var(--font-anton)] text-[9vw] sm:text-[6vw] font-normal uppercase tracking-[-0.03em] leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#a855f7] via-[#581c87] to-transparent opacity-80 whitespace-nowrap"
+                className="font-[family-name:var(--font-heading)] text-[9vw] sm:text-[6vw] font-normal uppercase tracking-[-0.03em] leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#7448f2] via-[#311787] to-transparent opacity-80 whitespace-nowrap"
               >
                 SIGNATURE MOMENTS
               </h3>
@@ -403,7 +403,7 @@ export default function Layout62JJettasExhibitCanvas({
                       tilts[idx % tilts.length]
                     } ${
                       isSelected
-                        ? "ring-2 ring-amber-300 scale-105 shadow-[0_0_25px_rgba(245,158,11,0.6)]"
+                        ? "ring-2 ring-amber-300 scale-105 shadow-[0_0_25px_rgba(91, 46, 230, 0.6)]"
                         : "hover:scale-105"
                     }`}
                   >
@@ -438,8 +438,8 @@ export default function Layout62JJettasExhibitCanvas({
 
           {/* Accolades & Trophies Sculpture Card (Col 4 - Matching Bottom-Right) */}
           <div
-            className={`lg:col-span-4 rounded-[32px] sm:rounded-[40px] bg-gradient-to-br from-[#1c1408]/90 to-[#0e0a04]/90 border border-amber-500/30 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer ${
-              activeCardId === "trophy-card" ? "ring-2 ring-amber-400/80 shadow-[0_0_30px_rgba(245,158,11,0.3)]" : ""
+            className={`lg:col-span-4 rounded-[32px] sm:rounded-[40px] bg-gradient-to-br from-[#0b0912]/90 to-[#0b0912]/90 border border-amber-500/30 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 cursor-pointer ${
+              activeCardId === "trophy-card" ? "ring-2 ring-amber-400/80 shadow-[0_0_30px_rgba(91, 46, 230, 0.3)]" : ""
             }`}
             onClick={() => setActiveCardId("trophy-card")}
           >
@@ -641,7 +641,7 @@ export default function Layout62JJettasExhibitCanvas({
           <button
             type="button"
             onClick={togglePlay}
-            className="ml-1 px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-black font-extrabold text-xs font-mono flex items-center gap-1.5 shadow-[0_0_20px_rgba(245,158,11,0.5)] transition-all transform hover:scale-105 cursor-pointer"
+            className="ml-1 px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-black font-extrabold text-xs font-mono flex items-center gap-1.5 shadow-[0_0_20px_rgba(91, 46, 230, 0.5)] transition-all transform hover:scale-105 cursor-pointer"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-black" />}
             <span className="hidden sm:inline">{isPlaying ? "PAUSE STAGE" : "PLAY STAGE"}</span>

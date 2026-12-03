@@ -761,7 +761,7 @@ export default function SpacingInspector() {
           {/* MARGIN FILL (Orange) */}
           {metrics.marginTop > 0 && (
             <div
-              className="fixed bg-[rgba(249,115,22,0.35)] border-t border-b border-orange-500/60 pointer-events-none"
+              className="fixed bg-[rgba(91, 46, 230, 0.35)] border-t border-b border-orange-500/60 pointer-events-none"
               style={{
                 top: metrics.rect.top - metrics.marginTop,
                 left: metrics.rect.left - metrics.marginLeft,
@@ -776,7 +776,7 @@ export default function SpacingInspector() {
           )}
           {metrics.marginBottom > 0 && (
             <div
-              className="fixed bg-[rgba(249,115,22,0.35)] border-t border-b border-orange-500/60 pointer-events-none"
+              className="fixed bg-[rgba(91, 46, 230, 0.35)] border-t border-b border-orange-500/60 pointer-events-none"
               style={{
                 top: metrics.rect.bottom,
                 left: metrics.rect.left - metrics.marginLeft,
@@ -791,7 +791,7 @@ export default function SpacingInspector() {
           )}
           {metrics.marginLeft > 0 && (
             <div
-              className="fixed bg-[rgba(249,115,22,0.35)] border-l border-r border-orange-500/60 pointer-events-none"
+              className="fixed bg-[rgba(91, 46, 230, 0.35)] border-l border-r border-orange-500/60 pointer-events-none"
               style={{
                 top: metrics.rect.top,
                 left: metrics.rect.left - metrics.marginLeft,
@@ -802,7 +802,7 @@ export default function SpacingInspector() {
           )}
           {metrics.marginRight > 0 && (
             <div
-              className="fixed bg-[rgba(249,115,22,0.35)] border-l border-r border-orange-500/60 pointer-events-none"
+              className="fixed bg-[rgba(91, 46, 230, 0.35)] border-l border-r border-orange-500/60 pointer-events-none"
               style={{
                 top: metrics.rect.top,
                 left: metrics.rect.right,
@@ -815,7 +815,7 @@ export default function SpacingInspector() {
           {/* PADDING FILL (Green) */}
           {metrics.paddingTop > 0 && (
             <div
-              className="fixed bg-[rgba(34,197,94,0.35)] pointer-events-none"
+              className="fixed bg-[rgba(69, 32, 184, 0.35)] pointer-events-none"
               style={{
                 top: metrics.rect.top + metrics.borderTop,
                 left: metrics.rect.left + metrics.borderLeft,
@@ -830,7 +830,7 @@ export default function SpacingInspector() {
           )}
           {metrics.paddingBottom > 0 && (
             <div
-              className="fixed bg-[rgba(34,197,94,0.35)] pointer-events-none"
+              className="fixed bg-[rgba(69, 32, 184, 0.35)] pointer-events-none"
               style={{
                 top: metrics.rect.bottom - metrics.borderBottom - metrics.paddingBottom,
                 left: metrics.rect.left + metrics.borderLeft,
@@ -845,7 +845,7 @@ export default function SpacingInspector() {
           )}
           {metrics.paddingLeft > 0 && (
             <div
-              className="fixed bg-[rgba(34,197,94,0.35)] pointer-events-none"
+              className="fixed bg-[rgba(69, 32, 184, 0.35)] pointer-events-none"
               style={{
                 top: metrics.rect.top + metrics.borderTop + metrics.paddingTop,
                 left: metrics.rect.left + metrics.borderLeft,
@@ -856,7 +856,7 @@ export default function SpacingInspector() {
           )}
           {metrics.paddingRight > 0 && (
             <div
-              className="fixed bg-[rgba(34,197,94,0.35)] pointer-events-none"
+              className="fixed bg-[rgba(69, 32, 184, 0.35)] pointer-events-none"
               style={{
                 top: metrics.rect.top + metrics.borderTop + metrics.paddingTop,
                 left: metrics.rect.right - metrics.borderRight - metrics.paddingRight,
@@ -868,7 +868,7 @@ export default function SpacingInspector() {
 
           {/* CONTENT BOX FILL (Blue) */}
           <div
-            className="fixed bg-[rgba(59,130,246,0.25)] border border-blue-400/60 pointer-events-none flex items-center justify-center"
+            className="fixed bg-[rgba(116, 72, 242, 0.25)] border border-blue-400/60 pointer-events-none flex items-center justify-center"
             style={{
               top: metrics.rect.top + metrics.borderTop + metrics.paddingTop,
               left: metrics.rect.left + metrics.borderLeft + metrics.paddingLeft,
@@ -884,7 +884,7 @@ export default function SpacingInspector() {
           {/* GAP STRIPES (Purple) */}
           {metrics.isFlexOrGrid && (metrics.rowGap > 0 || metrics.columnGap > 0) && (
             <div
-              className="fixed pointer-events-none border border-purple-500/80 bg-[rgba(168,85,247,0.25)]"
+              className="fixed pointer-events-none border border-purple-500/80 bg-[rgba(116, 72, 242, 0.25)]"
               style={{
                 top: metrics.rect.top,
                 left: metrics.rect.left,
@@ -909,7 +909,7 @@ export default function SpacingInspector() {
               <>
                 {item.paddingTop > 0 && (
                   <div
-                    className="fixed bg-[rgba(34,197,94,0.35)] border-t border-b border-green-500/80 pointer-events-none flex items-center justify-center"
+                    className="fixed bg-[rgba(69, 32, 184, 0.35)] border-t border-b border-green-500/80 pointer-events-none flex items-center justify-center"
                     style={{
                       top: item.rect.top + item.borderTop,
                       left: item.rect.left + item.borderLeft,
@@ -924,7 +924,7 @@ export default function SpacingInspector() {
                 )}
                 {item.paddingBottom > 0 && (
                   <div
-                    className="fixed bg-[rgba(34,197,94,0.35)] border-t border-b border-green-500/80 pointer-events-none flex items-center justify-center"
+                    className="fixed bg-[rgba(69, 32, 184, 0.35)] border-t border-b border-green-500/80 pointer-events-none flex items-center justify-center"
                     style={{
                       top: item.rect.bottom - item.borderBottom - item.paddingBottom,
                       left: item.rect.left + item.borderLeft,
@@ -939,7 +939,7 @@ export default function SpacingInspector() {
                 )}
                 {item.paddingLeft > 0 && (
                   <div
-                    className="fixed bg-[rgba(34,197,94,0.35)] border-l border-r border-green-500/80 pointer-events-none flex items-center justify-center"
+                    className="fixed bg-[rgba(69, 32, 184, 0.35)] border-l border-r border-green-500/80 pointer-events-none flex items-center justify-center"
                     style={{
                       top: item.rect.top + item.borderTop + item.paddingTop,
                       left: item.rect.left + item.borderLeft,
@@ -950,7 +950,7 @@ export default function SpacingInspector() {
                 )}
                 {item.paddingRight > 0 && (
                   <div
-                    className="fixed bg-[rgba(34,197,94,0.35)] border-l border-r border-green-500/80 pointer-events-none flex items-center justify-center"
+                    className="fixed bg-[rgba(69, 32, 184, 0.35)] border-l border-r border-green-500/80 pointer-events-none flex items-center justify-center"
                     style={{
                       top: item.rect.top + item.borderTop + item.paddingTop,
                       left: item.rect.right - item.borderRight - item.paddingRight,
@@ -967,7 +967,7 @@ export default function SpacingInspector() {
               <>
                 {item.marginTop > 0 && (
                   <div
-                    className="fixed bg-[rgba(249,115,22,0.35)] border-t border-b border-orange-500/80 pointer-events-none flex items-center justify-center"
+                    className="fixed bg-[rgba(91, 46, 230, 0.35)] border-t border-b border-orange-500/80 pointer-events-none flex items-center justify-center"
                     style={{
                       top: item.rect.top - item.marginTop,
                       left: item.rect.left,
@@ -982,7 +982,7 @@ export default function SpacingInspector() {
                 )}
                 {item.marginBottom > 0 && (
                   <div
-                    className="fixed bg-[rgba(249,115,22,0.35)] border-t border-b border-orange-500/80 pointer-events-none flex items-center justify-center"
+                    className="fixed bg-[rgba(91, 46, 230, 0.35)] border-t border-b border-orange-500/80 pointer-events-none flex items-center justify-center"
                     style={{
                       top: item.rect.bottom,
                       left: item.rect.left,
@@ -997,7 +997,7 @@ export default function SpacingInspector() {
                 )}
                 {item.marginLeft > 0 && (
                   <div
-                    className="fixed bg-[rgba(249,115,22,0.35)] border-l border-r border-orange-500/80 pointer-events-none flex items-center justify-center"
+                    className="fixed bg-[rgba(91, 46, 230, 0.35)] border-l border-r border-orange-500/80 pointer-events-none flex items-center justify-center"
                     style={{
                       top: item.rect.top,
                       left: item.rect.left - item.marginLeft,
@@ -1008,7 +1008,7 @@ export default function SpacingInspector() {
                 )}
                 {item.marginRight > 0 && (
                   <div
-                    className="fixed bg-[rgba(249,115,22,0.35)] border-l border-r border-orange-500/80 pointer-events-none flex items-center justify-center"
+                    className="fixed bg-[rgba(91, 46, 230, 0.35)] border-l border-r border-orange-500/80 pointer-events-none flex items-center justify-center"
                     style={{
                       top: item.rect.top,
                       left: item.rect.right,
@@ -1050,7 +1050,7 @@ export default function SpacingInspector() {
           {offScaleItems.map((item) => (
             <div
               key={`offscale-${item.tagName}-${item.rect.top}-${item.rect.left}-${item.rect.width}-${item.rect.height}`}
-              className="fixed border-2 border-red-500 bg-red-500/10 pointer-events-none shadow-[0_0_8px_rgba(239,68,68,0.5)]"
+              className="fixed border-2 border-red-500 bg-red-500/10 pointer-events-none shadow-[0_0_8px_rgba(116, 72, 242, 0.5)]"
               style={{
                 top: item.rect.top,
                 left: item.rect.left,

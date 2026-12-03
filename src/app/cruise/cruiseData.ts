@@ -689,14 +689,14 @@ export const ITINERARY_2028 = [
 
 export function mapToSnakeItinerary(itinData: typeof ITINERARY_2027) {
   const COLOR_THEMES = [
-    "#06b6d4",
-    "#3b82f6",
-    "#a855f7",
-    "#10b981",
-    "#9333ea",
-    "#ec4899",
-    "#8b5cf6",
-    "#64748b",
+    "#4520b8",
+    "#7448f2",
+    "#7448f2",
+    "#4520b8",
+    "#5b2ee6",
+    "#7448f2",
+    "#7448f2",
+    "#4520b8",
   ];
   return itinData.map((day, i) => ({
     id: `day-${day.day}`,
