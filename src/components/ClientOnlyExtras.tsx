@@ -6,12 +6,49 @@ import {
   type ComponentType,
 } from "react";
 import { usePathname } from "next/navigation";
+import { useMember } from "@/context/MemberContext";
 
 // Sections that render CruiseChat for fans: /cruise/[username], /fans/[username], /live/*
 const CHAT_SECTION_RE = /^\/(cruise|fans|live)(\/|$)/;
 
+// localStorage keys written by the design tuners. These tools are only for the
+// site owner, so regular visitors (who have none of these) never download them.
+const TUNER_STORAGE_KEYS = [
+  "7h_atmosphere_v1",
+  "7h-scrollbar-settings-v3",
+  "7h_film_overlay_v3",
+];
+
+function shouldLoadTuners(): boolean {
+  const q = window.location.search;
+  if (
+    q.includes("tuner=true") ||
+    q.includes("tune=true") ||
+    q.includes("dev=true")
+  ) {
+    return true;
+  }
+  try {
+    return TUNER_STORAGE_KEYS.some((k) => localStorage.getItem(k) !== null);
+  } catch {
+    return false;
+  }
+}
+
+// Same admin signals StickyNotesOverlay uses, checked up front so the overlay
+// (and its Supabase realtime socket) is never loaded for ordinary visitors.
+function hasAdminSignal(role: string | undefined, pathname: string): boolean {
+  if (role === "admin" || pathname.startsWith("/admin")) return true;
+  if (typeof window === "undefined") return false;
+  return (
+    document.cookie.includes("admin_authenticated=true") ||
+    window.location.search.includes("admin=true")
+  );
+}
+
 export default function ClientOnlyExtras() {
   const pathname = usePathname();
+  const { member } = useMember();
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -71,29 +108,19 @@ export default function ClientOnlyExtras() {
         .then((m) => setVitals(() => m.default))
         .catch(() => {});
 
-      import("@/components/GradientAtmosphereTuner")
-        .then((m) => setAtmosphereTuner(() => m.default))
-        .catch(() => {});
-
-      import("@/components/ScrollbarTuner")
-        .then((m) => setScrollbarTuner(() => m.default))
-        .catch(() => {});
-
-      import("@/components/background/FilmOverlayTuner")
-        .then((m) => setFilmOverlayTuner(() => m.default))
-        .catch(() => {});
-
-      // Defer internal annotation overlay to browser idle time
-      const scheduleIdle =
-        typeof window !== "undefined" && "requestIdleCallback" in window
-          ? (window as any).requestIdleCallback
-          : (cb: () => void) => setTimeout(cb, 4000);
-
-      scheduleIdle(() => {
-        import("@/components/StickyNotesOverlay")
-          .then((m) => setStickyNotes(() => m.default))
+      if (shouldLoadTuners()) {
+        import("@/components/GradientAtmosphereTuner")
+          .then((m) => setAtmosphereTuner(() => m.default))
           .catch(() => {});
-      });
+
+        import("@/components/ScrollbarTuner")
+          .then((m) => setScrollbarTuner(() => m.default))
+          .catch(() => {});
+
+        import("@/components/background/FilmOverlayTuner")
+          .then((m) => setFilmOverlayTuner(() => m.default))
+          .catch(() => {});
+      }
 
       if (
         window.location.pathname.includes("/member") ||
@@ -105,13 +132,7 @@ export default function ClientOnlyExtras() {
       }
     };
 
-    // In development mode, load extras immediately so dev tools are instantly ready
-    if (process.env.NODE_ENV === "development") {
-      loadExtras();
-      return () => {};
-    }
-
-    // Load extra scripts during browser idle time (or 8s max timeout) instead of stealing CPU on first scroll/touch
+    // Load extra scripts during browser idle time instead of stealing CPU during initial hydration
     if (typeof window !== "undefined" && "requestIdleCallback" in window) {
       const idleId = (window as any).requestIdleCallback(loadExtras, {
         timeout: 8000,
@@ -122,6 +143,34 @@ export default function ClientOnlyExtras() {
       return () => clearTimeout(timerId);
     }
   }, []);
+
+  // Internal annotation overlay: admin-only, so only fetch it once we know the
+  // visitor is an admin (role resolves after the member context loads).
+  const isAdminVisitor = hasAdminSignal(member?.role, pathname ?? "");
+  useEffect(() => {
+    if (!isAdminVisitor || StickyNotes) return;
+    let cancelled = false;
+    const load = () => {
+      if (cancelled) return;
+      import("@/components/StickyNotesOverlay")
+        .then((m) => {
+          if (!cancelled) setStickyNotes(() => m.default);
+        })
+        .catch(() => {});
+    };
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(load);
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const timer = setTimeout(load, 4000);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [isAdminVisitor, StickyNotes]);
 
   // Live cursors + "N here": only on pages with the fan chat (CruiseChat).
   // Loaded on first visit to one of those sections; unmounting on other pages

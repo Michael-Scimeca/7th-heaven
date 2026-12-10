@@ -6,6 +6,15 @@ export async function POST(request: Request) {
   try {
     const { error, digest, path, userAgent } = await request.json();
 
+    if (process.env.NODE_ENV !== "production") {
+      console.error("[dev] /api/report-error (email skipped):", {
+        path,
+        digest,
+        error,
+      });
+      return NextResponse.json({ success: true, skippedInDev: true });
+    }
+
     const emailHtml = `
       <div style="font-family: sans-serif; padding: 20px; color: #111;">
         <h2 style="color: #e11d48; margin-top: 0;">🚨 7th Heaven Application Error Alert</h2>

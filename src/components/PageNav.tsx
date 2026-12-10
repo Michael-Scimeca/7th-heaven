@@ -74,7 +74,6 @@ const CATEGORIES = [
       { path: "/tabs-preview", label: "Segmented Tabs Preview" },
       { path: "/threeslider", label: "Three.js 3D Image Slider" },
       { path: "/transition-test", label: "WebGL Page Transitions" },
-      { path: "/media-v2", label: "Media V2 (House of Yellow)" },
       { path: "/band-preview", label: "Band Stage Hero Preview" },
       { path: "/firecanvas", label: "Canvas Fire Effects" },
       { path: "/hambuger", label: "Hamburger Morph Animation" },

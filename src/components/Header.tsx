@@ -19,11 +19,11 @@ import { useMember } from "@/context/MemberContext";
 import Logo from "@/components/Logo";
 import CruiseWaveAnimation from "@/components/CruiseWaveAnimation";
 import { useTransition } from "@/context/TransitionContext";
-import SeventhButton from "@/components/SeventhButton";
 import ProgressiveBlur from "@/components/ProgressiveBlur";
 import Avatar from "@/components/Avatar";
 import { useScrollLock } from "@/lib/useScrollLock";
 import { useSettings } from "@/lib/useSettings";
+import HeaderBackdropTuner from "@/components/HeaderBackdropTuner";
 import {
   normalizeSocialLinks,
   SocialPlatformIcon,
@@ -662,9 +662,50 @@ export function Header() {
                 <Logo className="pointer-events-auto text-current" />
               </div>
             </TransitionLink>
-            {/* ── RIGHT NAV & ACTIONS GROUP ── */}
+            {/* ── DESKTOP INLINE PAGE LINKS (hidden below lg / tablet, aligned right next to SIGN IN) ── */}
             <nav
-              className={`pointer-events-auto relative ml-auto flex shrink-0 items-center justify-end gap-2 sm:gap-3 lg:gap-4 ${mobileOpen ? "z-[10001]" : "z-50"}`}
+              aria-label="Desktop Navigation"
+              className="pointer-events-auto relative z-50 ml-auto hidden items-center gap-5 lg:flex xl:gap-7"
+            >
+              {[
+                { href: "/", label: "HOME" },
+                { href: "/media", label: "MEDIA" },
+                { href: "/fan-media", label: "FAN MEDIA" },
+                { href: "/rock-and-roll-kids", label: "ROCK & ROLL KIDS" },
+                ...(isLiveNow ? [{ href: "/live", label: "LIVE" }] : []),
+                { href: "/cruise", label: "CRUISE" },
+                { href: "/contact", label: "CONTACT" },
+                ...(showUserAuth ? [{ href: studioHref, label: "STUDIO" }] : []),
+              ].map((link) => {
+                const isActive =
+                  effectivePathname === link.href ||
+                  (link.href === studioHref && effectivePathname.startsWith("/studio"));
+
+                return (
+                  <TransitionLink
+                    key={link.href}
+                    href={link.href}
+                    className={`relative whitespace-nowrap font-body text-xs font-bold uppercase tracking-wide transition-colors xl:text-sm ${
+                      isActive
+                        ? "text-[#FFE11A]"
+                        : "text-[#F6F3FC]/85 hover:text-[#9B7DFF]"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-1.5 h-0.5 bg-[#FFE11A]"
+                      />
+                    )}
+                  </TransitionLink>
+                );
+              })}
+            </nav>
+
+            {/* ── RIGHT NAV & ACTIONS GROUP ── */}
+            <div
+              className={`pointer-events-auto relative flex shrink-0 items-center justify-end gap-2 sm:gap-3 lg:gap-4 ${mobileOpen ? "z-[10001]" : "z-50"}`}
             >
               {/* Cart Icon — only shown if something is in cart */}
               {cartCount > 0 && (
@@ -752,23 +793,24 @@ export function Header() {
                     </button>
                   </div>
                 ) : (
-                  <SeventhButton
-                    icon={false}
+                  <button
+                    type="button"
                     onClick={() => openModal("login")}
-                    className="flex shrink-0 items-center"
+                    className="header-signin-brush-btn shrink-0"
                     id="header-sign-in"
                   >
                     <span>SIGN IN</span>
                     {isModalOpen && (
-                      <span className="ml-0.5 h-4.5 w-4.5 shrink-0 animate-spin rounded-full border-[3.5px] border-[#7448f2] border-t-transparent shadow-[0_0_10px_rgba(116, 72, 242, 0.9)]" />
+                      <span className="ml-0.5 h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent" />
                     )}
-                  </SeventhButton>
+                  </button>
                 )}
               </div>{/* end auth min-w wrapper */}
 
-              {/* Menu Toggle Button — visible on EVERY window size */}
+              {/* Menu Toggle Button — only shown on tablet & mobile (< lg) */}
               <button
-                className="group transition-colors relative flex h-10 max-w-[80px]  shrink-0 cursor-pointer items-center justify-center  hover:text-[var(--color-accent)] "
+                type="button"
+                className="group transition-colors relative flex h-10 max-w-[80px] shrink-0 cursor-pointer items-center justify-center hover:text-[var(--color-accent)] lg:hidden"
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileOpen}
@@ -777,7 +819,7 @@ export function Header() {
               >
                 <SoundBarsIcon open={mobileOpen} />
               </button>
-            </nav>
+            </div>
 
             {/* ── MOBILE OVERLAY DRAWER ──
               Restyled after exoape.com's fullscreen menu: logo top-left +
@@ -1024,6 +1066,7 @@ export function Header() {
           </TransitionLink>
         </aside>
       )}
+      <HeaderBackdropTuner />
     </>
   );
 }

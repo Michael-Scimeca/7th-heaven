@@ -1,10 +1,39 @@
 "use client";
 
-import { useEffect } from "react";
-import { MemberProvider } from "@/context/MemberContext";
+import { useSyncExternalStore } from "react";
+import { MemberProvider, useMember } from "@/context/MemberContext";
 import { AuthProvider } from "@/context/AuthContext";
-import LoginModal from "@/components/LoginModal";
-import EditProfileModal from "@/components/EditProfileModal";
+import dynamic from "next/dynamic";
+
+// Both modals (~3,000 lines combined) are only mounted—and their JS chunks only
+// downloaded—when actually opened via context (or ?showLogin=true).
+const LoginModal = dynamic(() => import("@/components/LoginModal"), {
+  ssr: false,
+});
+const EditProfileModal = dynamic(
+  () => import("@/components/EditProfileModal"),
+  { ssr: false },
+);
+
+const emptySubscribe = () => () => {};
+const getShowLoginParam = () =>
+  typeof window !== "undefined" &&
+  window.location.search.includes("showLogin=true");
+
+function LazyModals() {
+  const { isModalOpen, isProfileModalOpen } = useMember();
+  const hasShowLoginParam = useSyncExternalStore(
+    emptySubscribe,
+    getShowLoginParam,
+    () => false,
+  );
+  return (
+    <>
+      {(isModalOpen || hasShowLoginParam) && <LoginModal />}
+      {isProfileModalOpen && <EditProfileModal />}
+    </>
+  );
+}
 
 if (typeof window !== "undefined") {
   // Patch exactly once — idempotency guard prevents double-wrap on Strict Mode remount
@@ -35,8 +64,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <MemberProvider>
         <>
           {children}
-          <LoginModal />
-          <EditProfileModal />
+          <LazyModals />
         </>
       </MemberProvider>
     </AuthProvider>

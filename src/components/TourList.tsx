@@ -27,13 +27,12 @@ import {
   Mail,
   ParkingCircle,
   ParkingSquare,
-  Search,
 } from "lucide-react";
 import gsap from "gsap";
-import GlowInput from "@/components/GlowInput";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CarIcon from "./CarIcon";
 import LocationPinIcon from "./LocationPinIcon";
+import BrushHeadline from "@/components/BrushHeadline";
 import { SanityTourDate } from "@/lib/sanity";
 import dynamic from "next/dynamic";
 const TourMap = dynamic(() => import("./TourMap"), { ssr: false });
@@ -56,16 +55,33 @@ import LazyHeavy from "@/components/LazyHeavy";
 import SeventhButton from "@/components/SeventhButton";
 import { SectionBadge } from "@/components/SectionBadge";
 import AddCmsButton from "./AddCmsButton";
-import { AdminTourDateModal } from "@/components/AdminTourDateModal";
+const AdminTourDateModal = dynamic(
+  () =>
+    import("@/components/AdminTourDateModal").then((m) => m.AdminTourDateModal),
+  { ssr: false },
+);
 import { VENUE_LINKS } from "@/lib/venue-links";
 
-// ─── Wavy canvas divider ─────────────────────────────────────────────────────
-function WavyRowDivider({ active }: { seed?: number; active?: boolean }) {
+// ─── Thin Grunge Brush Row Divider ───────
+function WavyRowDivider({
+  seed = 0,
+  active,
+}: {
+  seed?: number;
+  active?: boolean;
+}) {
+  const variant =
+    seed % 3 === 0
+      ? "tour-row-brush-v0"
+      : seed % 3 === 1
+        ? "tour-row-brush-v1"
+        : "tour-row-brush-v2";
   return (
-    <div
-      className={`h-[1px] w-full ${active ? "bg-gradient-to-r from-transparent via-purple-500 to-transparent" : "bg-white/10"}`}
-      aria-hidden="true"
-    />
+    <div className="tour-row-brush-wrap" aria-hidden="true">
+      <div
+        className={`tour-row-brush-divider ${variant} ${active ? "tour-row-brush-divider-active" : ""}`}
+      />
+    </div>
   );
 }
 
@@ -783,7 +799,6 @@ export default function TourList({
   const [activeMonth, setActiveMonth] = useState("All");
   const [activeType, setActiveType] = useState("All");
   const [activeCity, setActiveCity] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
   const [activeCalDropdownId, setActiveCalDropdownId] = useState<string | null>(
@@ -1196,7 +1211,6 @@ export default function TourList({
     setActiveMonth("All");
     setActiveType("All");
     setActiveCity("All");
-    setSearchQuery("");
     const prefix = `tour-${venue}-${date}`.replace(/\s+/g, "-").toLowerCase();
     // Delay to let filters clear and DOM update
     setTimeout(() => {
@@ -1215,23 +1229,15 @@ export default function TourList({
   }, []);
 
   const filtered = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
     return activeShowsByTime.filter((s) => {
       if (activeMonth !== "All" && !s.date.startsWith(activeMonth))
         return false;
       if (activeType !== "All" && !new Set(getShowTags(s)).has(activeType))
         return false;
       if (activeCity !== "All" && s.city !== activeCity) return false;
-      if (
-        q &&
-        !s.venue.toLowerCase().includes(q) &&
-        !s.city.toLowerCase().includes(q) &&
-        !s.info.toLowerCase().includes(q)
-      )
-        return false;
       return true;
     });
-  }, [activeShowsByTime, activeMonth, activeType, activeCity, searchQuery]);
+  }, [activeShowsByTime, activeMonth, activeType, activeCity]);
 
   const subscribedShowIdsSet = useMemo(
     () => new Set(subscribedShowIds),
@@ -1241,14 +1247,12 @@ export default function TourList({
   const hasActiveFilters =
     activeMonth !== "All" ||
     activeType !== "All" ||
-    activeCity !== "All" ||
-    searchQuery !== "";
+    activeCity !== "All";
 
   const clearAll = () => {
     setActiveMonth("All");
     setActiveType("All");
     setActiveCity("All");
-    setSearchQuery("");
   };
 
   const showCount = filtered.length;
@@ -1266,7 +1270,6 @@ export default function TourList({
   if (activeMonth !== "All") activeLabels.push(activeMonth);
   if (activeType !== "All") activeLabels.push(activeType);
   if (activeCity !== "All") activeLabels.push(activeCity);
-  if (searchQuery) activeLabels.push(`"${searchQuery}"`);
 
   // Find the next upcoming show
 
@@ -1373,13 +1376,16 @@ export default function TourList({
           <div className="site-container relative w-full pb-8 sm:pb-12">
             <div
               ref={headerParallaxRef}
-              className="title-group title-group--section pointer-events-none z-30 mx-auto items-center text-center gap-3 sm:gap-4"
+              className="title-group title-group--section pointer-events-none z-30 mx-auto max-w-5xl items-center gap-3 text-center sm:gap-4"
             >
-              <h2 id="tour-heading" className="text-amber-50">Upcoming Tour Dates</h2>
-              <p className="text-zinc-300">
-                Catch 7th Heaven live on stage! Explore all upcoming show dates,
-                venues, directions, and sync concerts directly to your calendar.
-              </p>
+              <BrushHeadline
+                id="tour-heading"
+                lead="UPCOMING"
+                accent="TOUR DATES"
+                layout="stacked"
+                accentTone="gold"
+                brush="stroke-2"
+              />
             </div>
           </div>
         )}
@@ -1390,20 +1396,23 @@ export default function TourList({
               ref={mapParallaxRef}
               className="relative right-1/2 left-1/2 -mr-[50vw] -ml-[50vw] w-screen overflow-x-clip"
             >
-              {/* Section Headline & Paragraph positioned ON TOP of the feathered map */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-20 pt-8 pb-16 sm:pt-14 sm:pb-24 md:pt-18 lg:pt-20">
+              {/* Full-width brush stroke straddling the Hero Video / Tour Map seam */}
+              <div aria-hidden="true" className="tour-seam-brush">
+                <span className="tour-seam-brush-tint" />
+              </div>
+
+              {/* Section Headline positioned ON TOP of the feathered map */}
+              <div className="tour-map-header-overlay pointer-events-none absolute inset-x-0 top-0 z-20 pb-16 sm:pb-24">
                 <div className="site-container">
-                  <div className="title-group title-group--section mx-auto items-center text-center gap-2 sm:gap-3 max-w-3xl">
-                    <h2
+                  <div className="tour-map-header-group title-group title-group--section mx-auto flex max-w-5xl flex-col items-center text-center">
+                    <BrushHeadline
                       id="tour-heading"
-                      className="text-amber-50 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
-                    >
-                      Upcoming Tour Dates
-                    </h2>
-                    <p className="text-zinc-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] max-w-2xl mx-auto text-sm sm:text-base font-medium">
-                      Catch 7th Heaven live on stage! Explore all upcoming show dates,
-                      venues, directions, and sync concerts directly to your calendar.
-                    </p>
+                      lead="UPCOMING"
+                      accent="TOUR DATES"
+                      layout="stacked"
+                      accentTone="gold"
+                      brush="stroke-2"
+                    />
                   </div>
                 </div>
               </div>
@@ -1463,50 +1472,20 @@ export default function TourList({
             }}
             className="relative sticky z-[40] flex w-full flex-col border-0 [&.is-stuck_.sort-bar-bg]:opacity-100 sm:mb-6 mb-6 "
           >
-            <div className="sort-bar-bg pointer-events-none absolute -top-5 right-1/2 -bottom-4 left-1/2 -z-10 -mr-[50vw] -ml-[50vw] w-screen opacity-0 transition-opacity backdrop-blur-[24px] " />
-            <div className="my-2 flex flex-wrap items-center justify-between gap-3">
-              <div className="relative w-full max-w-[280px] shrink-0">
-                <Search className="pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2 text-white/50" />
-                <GlowInput
-                  aria-label="Search"
-                  type="text"
-                  placeholder="Search..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="no-bg-icon pl-9 pr-5 text-white/50"
-                  id="tour-search"
-                  rounded="rounded-lg"
-                />
-                {searchQuery && (
-                  <button
-                    aria-label="Clear search"
-                    onClick={() => setSearchQuery("")}
-                    className="transition-colors absolute top-1/2 right-2.5 z-10 -translate-y-1/2 cursor-pointer text-[1.08rem] hover:text-white"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
-              </div>
-            </div>
+            <div className="sort-bar-bg pointer-events-none absolute -top-[120px] right-1/2 -bottom-4 left-1/2 -z-10 -mr-[50vw] -ml-[50vw] w-screen opacity-0 transition-opacity" />
 
-            {/* 7-Column Header Grid (Aligned 1:1 with tour data rows) */}
+            {/* Header Grid (Aligned 1:1 with tour data rows; DAY + DATES merged under DATES) */}
             <div
               className={`flex flex-wrap lg:grid ${gridClass} w-full items-center gap-3 sm:gap-4 lg:gap-8 font-bold text-white`}
             >
-              {/* Column 1: DAY */}
-              <span className="tour-header-col hidden lg:inline-block">
-                Day
-              </span>
-
-              {/* Column 2: DATES Filter */}
-              <div className="relative flex w-full shrink-0 items-center">
+              {/* Columns 1–2 Merged: DATES Filter (spans DAY + DATE columns) */}
+              <div className="relative flex w-full shrink-0 items-center lg:col-span-2">
                 <GooeyMessagesDropdown
-                  fullWidth
                   showAllOption
                   layout="spotlight"
                   allOptionLabel="DATES"
                   placeholder="DATES"
-                  buttonClassName="tour-header-dropdown-trigger"
+                  buttonClassName="tour-header-dropdown-trigger tour-header-brush-stamp tour-header-brush-violet tour-header-brush-2"
                   selected={activeMonth}
                   defaultSelectedId={activeMonth}
                   customers={months.map((m) => ({ id: m, name: m.toUpperCase() }))}
@@ -1515,19 +1494,20 @@ export default function TourList({
               </div>
 
               {/* Column 3: PLACE / VENUE */}
-              <span className="tour-header-col hidden lg:inline-block">
-                Place
-              </span>
+              <div className="hidden lg:flex items-center">
+                <span className="tour-header-col tour-header-brush-stamp tour-header-brush-3">
+                  Place
+                </span>
+              </div>
 
               {/* Column 4: LOCATION Filter */}
               <div className="relative flex w-full shrink-0 items-center">
                 <GooeyMessagesDropdown
-                  fullWidth
                   showAllOption
                   layout="spotlight"
                   allOptionLabel="LOCATION"
                   placeholder="LOCATION"
-                  buttonClassName="tour-header-dropdown-trigger"
+                  buttonClassName="tour-header-dropdown-trigger tour-header-brush-stamp tour-header-brush-violet tour-header-brush-4"
                   selected={activeCity}
                   defaultSelectedId={activeCity}
                   customers={locationOptions.map(({ city, count }) => ({
@@ -1540,19 +1520,25 @@ export default function TourList({
               </div>
 
               {/* Column 5: TIME */}
-              <span className="tour-header-col hidden whitespace-nowrap lg:inline-block">
-                Time
-              </span>
+              <div className="hidden lg:flex items-center">
+                <span className="tour-header-col tour-header-brush-stamp tour-header-brush-5 whitespace-nowrap">
+                  Time
+                </span>
+              </div>
 
               {/* Column 6: MAP & ALERTS / CAL */}
-              <span className="tour-header-col hidden text-center whitespace-nowrap lg:inline-block">
-                Map & Alerts
-              </span>
+              <div className="hidden lg:flex items-center justify-center">
+                <span className="tour-header-col tour-header-brush-stamp tour-header-brush-6 whitespace-nowrap">
+                  Map & Alerts
+                </span>
+              </div>
 
               {/* Column 7: WEBSITE */}
-              <span className="tour-header-col hidden text-right whitespace-nowrap lg:inline-block">
-                Website
-              </span>
+              <div className="hidden lg:flex items-center justify-end">
+                <span className="tour-header-col tour-header-brush-stamp tour-header-brush-2 whitespace-nowrap">
+                  Website
+                </span>
+              </div>
             </div>
           </div>
 
@@ -1612,38 +1598,54 @@ export default function TourList({
                 // eslint-disable-next-line react-doctor/no-array-index-as-key
                 <div
                   key={`tour_row_${i}_${show.id || rowId}`}
-                  className="group overflow-visible mb-6"
+                  className={`group relative overflow-visible mb-6 ${
+                    activeCalDropdownId === rowId ||
+                    activeCalDropdownId === `${rowId}-mobile`
+                      ? "z-50"
+                      : "z-0"
+                  }`}
                 >
+                  {showSupabaseId && (
+                    <Link
+                      href={`/shows/${showSupabaseId}`}
+                      aria-label={`View ${show.venue} concert details & RSVP`}
+                      title={`View ${show.venue} concert details & RSVP`}
+                      className="!absolute inset-0 z-0 hidden cursor-pointer lg:block"
+                    />
+                  )}
                   {/* Desktop Row Layout */}
                   <div
-                    className={`tour-row-item relative hidden lg:grid ${gridClass} items-center gap-8 py-3.5  ${isHighlighted ? "" : " "} ${!show.city ? "opacity-50" : ""} ${isPast && !isHighlighted ? "opacity-65" : ""}`}
+                    className={`tour-row-item relative hidden lg:grid ${gridClass} items-center gap-8 py-3.5 ${showSupabaseId ? "cursor-pointer" : ""} ${isHighlighted ? "" : " "} ${!show.city ? "opacity-50" : ""} ${isPast && !isHighlighted ? "opacity-65" : ""}`}
                     id={rowId}
                   >
-                    <span className="text-[clamp(14px,1.3vw,21px)] text-muted whitespace-nowrap">
+                    <span className="tour-row-day pointer-events-none relative z-[1] font-mono font-extrabold tracking-wider text-[#FFE11A] uppercase whitespace-nowrap">
                       {show.day}
                     </span>
-                    <span className="text-[clamp(14px,1.3vw,21px)] text-muted whitespace-nowrap">
+                    <span className="tour-row-date pointer-events-none relative z-[1] font-body font-semibold text-[#F6F3FC] whitespace-nowrap">
                       {show.date}
                     </span>
-                    {showSupabaseId ? (
-                      <Link
-                        href={`/shows/${showSupabaseId}`}
-                        className="text-[clamp(14px,1.3vw,21px)] font-bold text-white whitespace-nowrap transition-colors hover:text-purple-400"
-                        title={`View ${show.venue} concert details & RSVP`}
+                    <div className="pointer-events-none relative z-[1] flex items-center gap-2.5 min-w-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/images/tour/show-type-${getShowType(show.info || "")}.png?v=3`}
+                        alt=""
+                        aria-hidden="true"
+                        width={24}
+                        height={24}
+                        className="tour-row-type-icon shrink-0 object-contain"
+                      />
+                      <span
+                        className={`tour-row-venue truncate font-display font-extrabold tracking-wide text-[#9B7DFF] uppercase transition-colors ${showSupabaseId ? "group-hover:text-[#FFE11A]" : ""}`}
                       >
                         {show.venue}
-                      </Link>
-                    ) : (
-                      <span className="text-[clamp(14px,1.3vw,21px)] font-bold text-white whitespace-nowrap">
-                        {show.venue}
                       </span>
-                    )}
-                    <span className="text-[clamp(14px,1.3vw,21px)] text-secondary whitespace-nowrap text-left">
+                    </div>
+                    <span className="tour-row-location pointer-events-none relative z-[1] font-body text-[#F6F3FC]/80 whitespace-nowrap text-left">
                       {show.city
                         ? `${show.city}${show.state ? `, ${show.state}` : ""}`
                         : ""}
                     </span>
-                    <span className="flex flex-wrap items-center gap-2 text-left text-[clamp(14px,1.3vw,21px)]">
+                    <span className="tour-row-time pointer-events-none relative z-[1] flex flex-wrap items-center gap-2 text-left">
                       {(() => {
                         const { doorsTime, playTime, time } =
                           getShowDisplayTimes(show);
@@ -1666,7 +1668,7 @@ export default function TourList({
                                 </span>
                               )}
                               {!doorsTime && !playTime && time && (
-                                <span className="text-[clamp(14px,1.3vw,21px)] whitespace-nowrap">
+                                <span className="whitespace-nowrap">
                                   {time}
                                 </span>
                               )}
@@ -1674,7 +1676,7 @@ export default function TourList({
                           );
                         }
                         return (
-                          <span className="text-[clamp(13px,1.1vw,18px)] whitespace-nowrap text-white/40">
+                          <span className="whitespace-nowrap text-white/40">
                             TBA
                           </span>
                         );
@@ -1688,7 +1690,7 @@ export default function TourList({
                         </span>
                       )}
                     </span>
-                    <span className="flex items-center justify-center gap-2">
+                    <span className="relative z-10 flex items-center justify-center gap-2">
                       {!isPrivate && (
                         <>
                           {show._id && isFan && (
@@ -1796,51 +1798,59 @@ export default function TourList({
                               <CalendarDays className="h-5.5 w-5.5" />
                             </button>
                             {activeCalDropdownId === rowId && (
-                              <div className="absolute right-0 z-50 mt-2 min-w-[165px] rounded-[var(--radius-box)] border border-purple-400/30 bg-[#0b0912]/95 py-1.5 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
-                                <a
-                                  href={getGoogleCalendarUrl(show)}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={() => setActiveCalDropdownId(null)}
-                                  className="transition-colors flex w-full items-center gap-2 px-4 py-2 text-left hover:bg-[var(--color-accent)]/20 hover:text-white"
-                                >
-                                  Google Cal
-                                </a>
-                                <a
-                                  href={getICSFileUrl(show)}
-                                  download={`${show.venue.replace(/\s+/g, "_")}_show.ics`}
-                                  onClick={() => setActiveCalDropdownId(null)}
-                                  className="transition-colors flex w-full items-center gap-2 px-4 py-2 text-left hover:bg-[var(--color-accent)]/20 hover:text-white"
-                                >
-                                  iCal / Apple
-                                </a>
-                                <a
-                                  href={getICSFileUrl(show)}
-                                  download={`${show.venue.replace(/\s+/g, "_")}_show.ics`}
-                                  onClick={() => setActiveCalDropdownId(null)}
-                                  className="transition-colors flex w-full items-center gap-2 px-4 py-2 text-left hover:bg-[var(--color-accent)]/20 hover:text-white"
-                                >
-                                  Outlook
-                                </a>
-                                <button
-                                  onClick={() => {
-                                    setActiveCalDropdownId(null);
-                                    document
-                                      .getElementById("proximity-notify")
-                                      ?.scrollIntoView({ behavior: "smooth" });
-                                  }}
-                                  className="transition-colors flex w-full cursor-pointer items-center gap-2 border-t border-white/10 px-4 py-2 pt-2 text-left hover:bg-[var(--color-accent)]/20 hover:text-white"
-                                >
-                                  <MessageSquare className="h-3.5 w-3.5 shrink-0 text-purple-400" />{" "}
-                                  SMS / Text Alerts
-                                </button>
+                              <div className="tour-cal-tape-wrap absolute right-0 z-[80] mt-2.5 min-w-[218px]">
+                                <div className="tour-cal-tape-box px-3.5 py-3">
+                                  <div className="relative z-10 flex flex-col font-display text-xs font-extrabold tracking-wider uppercase">
+                                    <a
+                                      href={getGoogleCalendarUrl(show)}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      onClick={() => setActiveCalDropdownId(null)}
+                                      className="tour-cal-brush-item text-[#F6F3FC]"
+                                    >
+                                      Google Cal
+                                    </a>
+                                    <div className="tour-alerts-chalk-line" aria-hidden="true" />
+                                    <a
+                                      href={getICSFileUrl(show)}
+                                      download={`${show.venue.replace(/\s+/g, "_")}_show.ics`}
+                                      onClick={() => setActiveCalDropdownId(null)}
+                                      className="tour-cal-brush-item text-[#F6F3FC]"
+                                    >
+                                      iCal / Apple
+                                    </a>
+                                    <div className="tour-alerts-chalk-line" aria-hidden="true" />
+                                    <a
+                                      href={getICSFileUrl(show)}
+                                      download={`${show.venue.replace(/\s+/g, "_")}_show.ics`}
+                                      onClick={() => setActiveCalDropdownId(null)}
+                                      className="tour-cal-brush-item text-[#F6F3FC]"
+                                    >
+                                      Outlook
+                                    </a>
+                                    <div className="tour-alerts-chalk-line" aria-hidden="true" />
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setActiveCalDropdownId(null);
+                                        document
+                                          .getElementById("proximity-notify")
+                                          ?.scrollIntoView({ behavior: "smooth" });
+                                      }}
+                                      className="tour-cal-brush-item tour-cal-brush-item-gold text-[#FFE11A]"
+                                    >
+                                      <MessageSquare className="h-3.5 w-3.5 shrink-0" />
+                                      <span>SMS / Text Alerts</span>
+                                    </button>
+                                  </div>
+                                </div>
                               </div>
                             )}
                           </div>
                         </>
                       )}
                     </span>
-                    <span className="flex items-center justify-end gap-2 text-right">
+                    <span className="relative z-10 flex items-center justify-end gap-2 text-right">
                       {!isPrivate && (
                         <a
                           href={
@@ -1854,7 +1864,7 @@ export default function TourList({
                               ? "Official Venue Website"
                               : "Search Venue Info"
                           }
-                          className="transition-opacity a-btn inline-flex cursor-pointer items-center justify-center whitespace-nowrap hover:opacity-80"
+                          className="tour-t10-website-btn cursor-pointer"
                         >
                           Website
                         </a>
@@ -2090,44 +2100,52 @@ export default function TourList({
                               <CalendarDays className="h-4 w-4" />
                             </button>
                             {activeCalDropdownId === `${rowId}-mobile` && (
-                              <div className="absolute right-0 z-50 mt-2 min-w-[165px] rounded-[var(--radius-box)] border border-purple-400/30 bg-[#0b0912]/95 py-1.5 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
-                                <a
-                                  href={getGoogleCalendarUrl(show)}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={() => setActiveCalDropdownId(null)}
-                                  className="transition-colors flex w-full items-center gap-2 px-4 py-2 text-left hover:bg-[var(--color-accent)]/20 hover:text-white"
-                                >
-                                  Google Cal
-                                </a>
-                                <a
-                                  href={getICSFileUrl(show)}
-                                  download={`${show.venue.replace(/\s+/g, "_")}_show.ics`}
-                                  onClick={() => setActiveCalDropdownId(null)}
-                                  className="transition-colors flex w-full items-center gap-2 px-4 py-2 text-left hover:bg-[var(--color-accent)]/20 hover:text-white"
-                                >
-                                  iCal / Apple
-                                </a>
-                                <a
-                                  href={getICSFileUrl(show)}
-                                  download={`${show.venue.replace(/\s+/g, "_")}_show.ics`}
-                                  onClick={() => setActiveCalDropdownId(null)}
-                                  className="transition-colors flex w-full items-center gap-2 px-4 py-2 text-left hover:bg-[var(--color-accent)]/20 hover:text-white"
-                                >
-                                  Outlook
-                                </a>
-                                <button
-                                  onClick={() => {
-                                    setActiveCalDropdownId(null);
-                                    document
-                                      .getElementById("proximity-notify")
-                                      ?.scrollIntoView({ behavior: "smooth" });
-                                  }}
-                                  className="transition-colors flex w-full cursor-pointer items-center gap-2 border-t border-white/10 px-4 py-2 pt-2 text-left hover:bg-[var(--color-accent)]/20 hover:text-white"
-                                >
-                                  <MessageSquare className="h-3.5 w-3.5 shrink-0 text-purple-400" />{" "}
-                                  SMS / Text Alerts
-                                </button>
+                              <div className="tour-cal-tape-wrap absolute right-0 z-[80] mt-2.5 min-w-[218px]">
+                                <div className="tour-cal-tape-box px-3.5 py-3">
+                                  <div className="relative z-10 flex flex-col font-display text-xs font-extrabold tracking-wider uppercase">
+                                    <a
+                                      href={getGoogleCalendarUrl(show)}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      onClick={() => setActiveCalDropdownId(null)}
+                                      className="tour-cal-brush-item text-[#F6F3FC]"
+                                    >
+                                      Google Cal
+                                    </a>
+                                    <div className="tour-alerts-chalk-line" aria-hidden="true" />
+                                    <a
+                                      href={getICSFileUrl(show)}
+                                      download={`${show.venue.replace(/\s+/g, "_")}_show.ics`}
+                                      onClick={() => setActiveCalDropdownId(null)}
+                                      className="tour-cal-brush-item text-[#F6F3FC]"
+                                    >
+                                      iCal / Apple
+                                    </a>
+                                    <div className="tour-alerts-chalk-line" aria-hidden="true" />
+                                    <a
+                                      href={getICSFileUrl(show)}
+                                      download={`${show.venue.replace(/\s+/g, "_")}_show.ics`}
+                                      onClick={() => setActiveCalDropdownId(null)}
+                                      className="tour-cal-brush-item text-[#F6F3FC]"
+                                    >
+                                      Outlook
+                                    </a>
+                                    <div className="tour-alerts-chalk-line" aria-hidden="true" />
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setActiveCalDropdownId(null);
+                                        document
+                                          .getElementById("proximity-notify")
+                                          ?.scrollIntoView({ behavior: "smooth" });
+                                      }}
+                                      className="tour-cal-brush-item tour-cal-brush-item-gold text-[#FFE11A]"
+                                    >
+                                      <MessageSquare className="h-3.5 w-3.5 shrink-0" />
+                                      <span>SMS / Text Alerts</span>
+                                    </button>
+                                  </div>
+                                </div>
                               </div>
                             )}
                           </div>
@@ -2193,39 +2211,47 @@ export default function TourList({
       {notifyPopupShow &&
         typeof window !== "undefined" &&
         createPortal(
-          <div
-            className="fixed inset-0 z-[99999] flex cursor-default items-center justify-center bg-black/80 backdrop-blur-sm"
-            onClick={() => setNotifyPopupShow(null)}
+          <dialog
+            open
+            aria-modal="true"
+            aria-labelledby="tour-alerts-modal-title"
+            className="fixed inset-0 z-[150000] m-0 flex h-full w-full max-w-none cursor-default items-center justify-center border-0 bg-[#0B0912]/85 p-4 backdrop-blur-md"
           >
-            <div
-              className="relative mx-4 w-full max-w-sm animate-[fadeIn_0.2s_ease] cursor-auto overflow-hidden rounded-[var(--radius-box)] border border-white/10 bg-[var(--color-bg-surface)] text-left"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Accent bar */}
-              <div className="h-1 bg-gradient-to-r from-[var(--color-accent)] via-[#5b2ee6] to-[var(--color-accent)]" />
-
-              <div className="p-6">
+            <button
+              type="button"
+              aria-label="Close alerts dialog"
+              onClick={() => setNotifyPopupShow(null)}
+              className="fixed inset-0 cursor-default bg-transparent"
+            />
+            <div className="tour-alerts-tape-wrap relative z-10 w-full max-w-md cursor-auto text-left">
+              <div className="tour-alerts-tape-box flex max-h-[88vh] flex-col overflow-y-auto px-7 py-7">
                 {/* Header */}
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-box)] border border-[var(--color-accent)]/40 bg-[var(--color-accent)]/20">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-[var(--color-accent)]"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
+                <div className="relative z-10 mb-5 flex items-start justify-between gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <div className="tour-alerts-brush-title">
+                      <Bell className="h-4 w-4 text-[#0B0912]" aria-hidden="true" />
+                      <h3
+                        id="tour-alerts-modal-title"
+                        className="m-0 font-display text-xl leading-none font-black tracking-wide text-[#0B0912] uppercase"
                       >
-                        <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
-                      </svg>
+                        Set Up Alerts
+                      </h3>
                     </div>
-                    <div>
-                      <h3>Set Up Alerts</h3>
-                      <p>{notifyPopupShow.venue}</p>
-                    </div>
+                    <p className="m-0 mt-1.5 font-display text-base font-extrabold tracking-wide text-[#9B7DFF] uppercase">
+                      {notifyPopupShow.venue}
+                    </p>
+                    <p className="m-0 font-condensed text-xs font-bold tracking-widest text-[#F6F3FC]/65 uppercase">
+                      {notifyPopupShow.city}
+                      {notifyPopupShow.state ? `, ${notifyPopupShow.state}` : ""} ·{" "}
+                      {notifyPopupShow.date}
+                      {notifyPopupShow.time ? ` · ${notifyPopupShow.time}` : ""}
+                    </p>
                   </div>
                   <button
+                    type="button"
                     onClick={() => setNotifyPopupShow(null)}
-                    className="transition-colors flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-[#00000029] text-white/40 hover:bg-white/10 hover:text-white"
+                    aria-label="Close alerts dialog"
+                    className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[#9B7DFF]/35 bg-[#0B0912] text-[#F6F3FC]/75 transition-colors hover:border-[#FFE11A] hover:text-[#FFE11A]"
                   >
                     <svg
                       width="12"
@@ -2235,133 +2261,140 @@ export default function TourList({
                       stroke="currentColor"
                       strokeWidth="2.5"
                       strokeLinecap="round"
+                      aria-hidden="true"
                     >
                       <path d="M18 6L6 18M6 6l12 12" />
                     </svg>
                   </button>
                 </div>
 
-                {/* Show info */}
-                <div className="mb-6 rounded-[var(--radius-box)] border border-white/10 bg-white/[0.03] px-3 py-2.5">
-                  <p>
-                    {notifyPopupShow.venue} — {notifyPopupShow.city},{" "}
-                    {notifyPopupShow.state}
-                  </p>
-                  <p className="mt-0.5">
-                    {notifyPopupShow.date} · {notifyPopupShow.time}
-                  </p>
-                </div>
+                <div className="tour-alerts-chalk-line relative z-10 mb-2" aria-hidden="true" />
 
-                {/* What would you like? */}
-                <p className="mb-2">
-                  What would you like to be notified about?
-                </p>
-
-                <div className="flex flex-col gap-2">
-                  {/* This show */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setNotifyPrefs((p) => ({ ...p, thisShow: !p.thisShow }))
-                    }
-                    className={`flex w-full cursor-pointer items-center gap-3 rounded-[var(--radius-box)] border px-3 py-2.5 ${notifyPrefs.thisShow ? "border-[var(--color-accent)]/40 bg-[var(--color-accent)]/10" : "border-white/10 bg-white/[0.02]"}`}
-                  >
-                    <span
-                      className={`relative h-4 w-8 flex-shrink-0 rounded-full ${notifyPrefs.thisShow ? "bg-[var(--color-accent)]" : "bg-white/10"}`}
-                    >
-                      <span
-                        className={`absolute top-0.5 h-3 w-3 rounded-full bg-white ${notifyPrefs.thisShow ? "left-[14px]" : "left-0.5"}`}
-                      />
-                    </span>
-                    <div className="text-left">
-                      <p className="flex items-center gap-1.5">
-                        <Mic className="h-3.5 w-3.5" /> This specific show
-                      </p>
-                      <p className="mt-0">
-                        Reminders & updates for {notifyPopupShow.venue}
-                      </p>
+                {/* Notification preferences — open unboxed rows with chalk rules & unified <Toggle> */}
+                <div className="relative z-10 flex flex-col">
+                  <div className="flex items-center justify-between gap-4 py-3.5">
+                    <div className="flex items-start gap-3">
+                      <Mic className="mt-0.5 h-4 w-4 shrink-0 text-[#FFE11A]" aria-hidden="true" />
+                      <div className="flex flex-col gap-0.5">
+                        <span
+                          id="alert-opt-show"
+                          className="font-body text-sm font-bold text-[#F6F3FC]"
+                        >
+                          This specific show
+                        </span>
+                        <span className="font-body text-xs text-[#F6F3FC]/60">
+                          Reminders &amp; updates for {notifyPopupShow.venue}
+                        </span>
+                      </div>
                     </div>
-                  </button>
-
-                  {/* Proximity shows */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setNotifyPrefs((p) => ({ ...p, proximity: !p.proximity }))
-                    }
-                    className={`flex w-full cursor-pointer items-center gap-3 rounded-[var(--radius-box)] border px-3 py-2.5 ${notifyPrefs.proximity ? "border-[var(--color-accent)]/40 bg-[var(--color-accent)]/10" : "border-white/10 bg-white/[0.02]"}`}
-                  >
-                    <span
-                      className={`relative h-4 w-8 flex-shrink-0 rounded-full ${notifyPrefs.proximity ? "bg-[var(--color-accent)]" : "bg-white/10"}`}
-                    >
-                      <span
-                        className={`absolute top-0.5 h-3 w-3 rounded-full bg-white ${notifyPrefs.proximity ? "left-[14px]" : "left-0.5"}`}
-                      />
-                    </span>
-                    <div className="text-left">
-                      <p className="flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5" /> Shows near me
-                      </p>
-                      <p className="mt-0">
-                        Get emailed when we book near your area
-                      </p>
-                    </div>
-                  </button>
-
-                  {/* Newsletter */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setNotifyPrefs((p) => ({
-                        ...p,
-                        newsletter: !p.newsletter,
-                      }))
-                    }
-                    className={`flex w-full cursor-pointer items-center gap-3 rounded-[var(--radius-box)] border px-3 py-2.5 ${notifyPrefs.newsletter ? "border-[var(--color-accent)]/40 bg-[var(--color-accent)]/10" : "border-white/10 bg-white/[0.02]"}`}
-                  >
-                    <span
-                      className={`relative h-4 w-8 flex-shrink-0 rounded-full ${notifyPrefs.newsletter ? "bg-[var(--color-accent)]" : "bg-white/10"}`}
-                    >
-                      <span
-                        className={`absolute top-0.5 h-3 w-3 rounded-full bg-white ${notifyPrefs.newsletter ? "left-[14px]" : "left-0.5"}`}
-                      />
-                    </span>
-                    <div className="text-left">
-                      <p className="flex items-center gap-1.5">
-                        <Mail className="h-3.5 w-3.5" /> Newsletter & exclusives
-                      </p>
-                      <p className="mt-0">News, drops & merch updates</p>
-                    </div>
-                  </button>
-                </div>
-
-                {/* Sending to email */}
-                {member?.email ? (
-                  <p className="mt-3 text-center text-white/60">
-                    Notifications will be sent to <span>{member.email}</span>
-                  </p>
-                ) : (
-                  <div className="mt-3">
-                    <label className="block">Your Email Address</label>
-                    <input
-                      type="email"
-                      placeholder="fan@example.com"
-                      value={notifyEmail}
-                      onChange={(e) => setNotifyEmail(e.target.value)}
-                      className="focus-ring w-full rounded-[var(--radius-box)] border border-white/15 bg-white/5 px-3 py-2"
+                    <Toggle
+                      checked={notifyPrefs.thisShow}
+                      onChange={(checked) =>
+                        setNotifyPrefs((p) => ({ ...p, thisShow: checked }))
+                      }
+                      size="sm"
+                      hideLabel
+                      aria-labelledby="alert-opt-show"
                     />
                   </div>
-                )}
+
+                  <div className="tour-alerts-chalk-line" aria-hidden="true" />
+
+                  <div className="flex items-center justify-between gap-4 py-3.5">
+                    <div className="flex items-start gap-3">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9B7DFF]" aria-hidden="true" />
+                      <div className="flex flex-col gap-0.5">
+                        <span
+                          id="alert-opt-nearby"
+                          className="font-body text-sm font-bold text-[#F6F3FC]"
+                        >
+                          Shows near me
+                        </span>
+                        <span className="font-body text-xs text-[#F6F3FC]/60">
+                          Get emailed when we book near your area
+                        </span>
+                      </div>
+                    </div>
+                    <Toggle
+                      checked={notifyPrefs.proximity}
+                      onChange={(checked) =>
+                        setNotifyPrefs((p) => ({ ...p, proximity: checked }))
+                      }
+                      size="sm"
+                      hideLabel
+                      aria-labelledby="alert-opt-nearby"
+                    />
+                  </div>
+
+                  <div className="tour-alerts-chalk-line" aria-hidden="true" />
+
+                  <div className="flex items-center justify-between gap-4 py-3.5">
+                    <div className="flex items-start gap-3">
+                      <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#9B7DFF]" aria-hidden="true" />
+                      <div className="flex flex-col gap-0.5">
+                        <span
+                          id="alert-opt-news"
+                          className="font-body text-sm font-bold text-[#F6F3FC]"
+                        >
+                          Newsletter &amp; exclusives
+                        </span>
+                        <span className="font-body text-xs text-[#F6F3FC]/60">
+                          News, drops &amp; merch updates
+                        </span>
+                      </div>
+                    </div>
+                    <Toggle
+                      checked={notifyPrefs.newsletter}
+                      onChange={(checked) =>
+                        setNotifyPrefs((p) => ({ ...p, newsletter: checked }))
+                      }
+                      size="sm"
+                      hideLabel
+                      aria-labelledby="alert-opt-news"
+                    />
+                  </div>
+                </div>
+
+                <div className="tour-alerts-chalk-line relative z-10 my-3" aria-hidden="true" />
+
+                {/* Email destination */}
+                <div className="relative z-10 mt-1">
+                  {member?.email ? (
+                    <p className="m-0 font-condensed text-xs font-bold tracking-wider text-[#F6F3FC]/70 uppercase">
+                      Sending alerts to{" "}
+                      <span className="font-extrabold text-[#FFE11A]">{member.email}</span>
+                    </p>
+                  ) : (
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="tour-alert-email"
+                        className="font-condensed text-xs font-bold tracking-widest text-[#F6F3FC]/80 uppercase"
+                      >
+                        Your Email Address
+                      </label>
+                      <input
+                        id="tour-alert-email"
+                        type="email"
+                        placeholder="fan@example.com"
+                        value={notifyEmail}
+                        onChange={(e) => setNotifyEmail(e.target.value)}
+                        className="w-full border border-[#9B7DFF]/35 bg-[#0B0912] px-3.5 py-2.5 font-body text-sm text-[#F6F3FC] placeholder:text-[#F6F3FC]/35 focus:border-[#FFE11A] focus:outline-none"
+                      />
+                    </div>
+                  )}
+                </div>
 
                 {/* Actions */}
-                <div className="mt-4 flex gap-2">
+                <div className="relative z-10 mt-6 flex items-center justify-between gap-4">
                   <button
+                    type="button"
                     onClick={() => setNotifyPopupShow(null)}
-                    className="transition-colors flex-1 cursor-pointer rounded-[var(--radius-box)] bg-[#00000029] py-2.5 hover:bg-white/10"
+                    className="cursor-pointer font-condensed text-xs font-bold tracking-widest text-[#F6F3FC]/65 uppercase transition-colors hover:text-[#F6F3FC]"
                   >
                     Cancel
                   </button>
                   <button
+                    type="button"
                     onClick={handleNotifyConfirm}
                     disabled={
                       (!member?.email && !notifyEmail.trim()) ||
@@ -2369,20 +2402,20 @@ export default function TourList({
                         !notifyPrefs.proximity &&
                         !notifyPrefs.newsletter)
                     }
-                    className="transition-[filter] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-box)] bg-[var(--color-accent)] py-2.5 shadow-[0_0_15px_rgba(91, 46, 230, 0.3)] hover:brightness-110 disabled:opacity-40"
+                    className="tour-alerts-brush-cta font-display text-sm font-black tracking-wider uppercase"
                   >
                     {subscribingId ? (
                       "Saving..."
                     ) : (
                       <>
-                        <Bell className="h-3.5 w-3.5" /> Enable Alerts
+                        <Bell className="h-4 w-4" aria-hidden="true" /> Enable Alerts
                       </>
                     )}
                   </button>
                 </div>
               </div>
             </div>
-          </div>,
+          </dialog>,
           document.body,
         )}
       {/* ── Font Customizer Modal/Panel ── */}

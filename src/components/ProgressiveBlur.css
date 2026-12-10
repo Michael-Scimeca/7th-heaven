@@ -30,11 +30,37 @@
 }
 
 .progressive-blur.is-top {
-  --pb-height: calc(var(--header-height, 70px) * var(--pb-scale) + 30px);
+  --pb-height: var(--hdr-grad-h, 130px);
   top: -1px;
   bottom: auto;
+  z-index: 30;
   height: calc(var(--pb-height) + env(safe-area-inset-top, 0px));
-  transform: rotate(180deg) translateZ(0);
+  overflow: visible;
+  transform: translateZ(0);
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--hdr-grad-rgb, 0, 0, 0), var(--hdr-top-alpha, 0.96)) 0%,
+    rgba(var(--hdr-grad-rgb, 0, 0, 0), var(--hdr-mid-alpha, 0.78)) var(--hdr-mid-stop, 55%),
+    rgba(var(--hdr-grad-rgb, 0, 0, 0), 0) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--hdr-blur, 0px));
+  backdrop-filter: blur(var(--hdr-blur, 0px));
+  transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.tour-sort-stuck .progressive-blur.is-top {
+  --pb-height: var(--hdr-stuck-h, 235px);
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--hdr-grad-rgb, 0, 0, 0), var(--hdr-top-alpha, 0.96)) 0%,
+    rgba(var(--hdr-grad-rgb, 0, 0, 0), var(--hdr-mid-alpha, 0.85)) var(--hdr-stuck-mid-stop, 68%),
+    rgba(var(--hdr-grad-rgb, 0, 0, 0), 0) 100%
+  );
+}
+
+.progressive-blur.is-top .progressive-blur__layer,
+.progressive-blur.is-top::after {
+  display: none;
 }
 
 .progressive-blur__layer {

@@ -1,30 +1,5 @@
-/* Rock 'n' Roll Kids — dogelonmars.com layout (RnrMissionClient.tsx)
-   Typography: Falcon Punch (display), Avengeance Mightiest Avenger (comic accents/ribbons),
-   and Roboto Flex (body copy). */
-
-@font-face {
-  font-family: "Falcon Punch";
-  src: url("/fonts/FalconPunch.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Avengeance Mightiest Avenger";
-  src: url("/fonts/AvengeanceMightiestAvenger.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Roboto Flex";
-  src: url("/fonts/RobotoFlex.woff2") format("woff2");
-  font-weight: 100 1000;
-  font-style: normal;
-  font-display: swap;
-}
+/* Rock 'n' Roll Kids — layout (RnrMissionClient.tsx)
+   Typography: Godthem (display), Magnificient (accents), Switzer (body copy). */
 
 .rnrm,
 .rnrm-tabs {
@@ -35,9 +10,9 @@
   --gold: #7448f2;
   --purple: #7448f2;
   --plum: #1e0f52;
-  --font-falcon: "Falcon Punch", var(--font-anton), sans-serif;
-  --font-avengeance: "Avengeance Mightiest Avenger", var(--font-ltlemon), cursive, sans-serif;
-  --font-roboto-flex: "Roboto Flex", var(--font-inter), sans-serif;
+  --font-falcon: var(--font-godthem), "Godthem", sans-serif;
+  --font-avengeance: var(--font-magnificient), "Magnificient", sans-serif;
+  --font-roboto-flex: var(--font-switzer), "Switzer", sans-serif;
   --display: var(--font-falcon);
   --lemon: var(--font-avengeance);
   --body: var(--font-roboto-flex);

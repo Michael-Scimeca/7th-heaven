@@ -8,6 +8,7 @@ interface CountdownTimerProps {
   targetTime?: string;
   compact?: boolean;
   className?: string;
+  colorOverride?: string;
 }
 
 export default function CountdownTimer({
@@ -15,6 +16,7 @@ export default function CountdownTimer({
   targetTime,
   compact = false,
   className = "",
+  colorOverride,
 }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = useState(() => {
     const now = new Date().getTime();
@@ -108,11 +110,9 @@ export default function CountdownTimer({
   }, [targetDate, targetTime]);
 
   const urgency = Math.max(0, Math.min(1, 1 - timeLeft.totalDays / 14));
-  const numberColor = isHappening
-    ? "#5b2ee6"
-    : urgency > 0.5
-      ? "#7448f2"
-      : "#ffffff";
+  const numberColor =
+    colorOverride ||
+    (isHappening ? "#5b2ee6" : urgency > 0.5 ? "#7448f2" : "#ffffff");
 
   const units = [
     { label: "Days", value: timeLeft.days },

@@ -1,0 +1,378 @@
+/* ============================================================
+   7th Heaven — grunge / brush asset kit
+   Drop this in once (e.g. imported from app/layout.tsx).
+   Everything is driven by CSS variables so it inherits the
+   site theme instead of hard-coding colours or fonts.
+   ============================================================ */
+
+:root {
+  /* where the texture files live under /public */
+  --sh-assets: "/grunge";
+
+  /* 7th Heaven tokens — these mirror the 6-colour palette.
+     If the site tokens move, point these at them instead of editing hex here. */
+  --sh-ink: var(--color-ground, #0b0912);
+  --sh-card: var(--color-card, #16121f);
+  --sh-purple: var(--color-violet-brand, #5b2ee6);
+  --sh-lilac: var(--color-light-violet, #9b7dff);
+  --sh-yellow: var(--color-gold, #ffe11a);
+  --sh-paper: var(--color-white-ink, #f6f3fc);
+  --sh-white: var(--color-white-ink, #f6f3fc);
+
+  /* motion */
+  --sh-ease-paint: cubic-bezier(0.22, 1, 0.36, 1);
+  --sh-paint-dur: 620ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --sh-paint-dur: 1ms; }
+}
+
+/* ---------- shared mask helper ---------- */
+.sh-mask {
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* ============================================================
+   Brush highlight — painted block behind a headline
+   ============================================================ */
+.sh-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.sh-highlight__paint {
+  position: absolute;
+  z-index: -1;
+  left: var(--sh-hl-inset-x, -0.42em);
+  right: var(--sh-hl-inset-x, -0.42em);
+  top: var(--sh-hl-inset-y, -0.16em);
+  bottom: var(--sh-hl-inset-y, -0.16em);
+  background-color: var(--sh-hl-color, var(--sh-purple));
+  transform: rotate(var(--sh-hl-rotate, 0deg));
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.sh-highlight__text {
+  position: relative;
+  color: var(--sh-hl-text, inherit);
+}
+
+/* Paint-on reveal.
+   Hidden ONLY once the client has armed it — the server-rendered state is fully
+   painted, so no-JS and failed-hydration both degrade to "visible, no animation"
+   rather than to invisible text. */
+.sh-highlight[data-armed="true"][data-animate="true"] .sh-highlight__paint {
+  clip-path: inset(0 100% 0 0);
+}
+.sh-highlight[data-armed="true"][data-from="right"][data-animate="true"] .sh-highlight__paint {
+  clip-path: inset(0 0 0 100%);
+}
+.sh-highlight[data-armed="true"][data-animate="true"][data-in="true"] .sh-highlight__paint {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--sh-paint-dur) var(--sh-ease-paint);
+  transition-delay: var(--sh-hl-delay, 0ms);
+}
+
+/* ============================================================
+   Brush underline / swipe under a heading
+   ============================================================ */
+.sh-underline {
+  display: block;
+  width: 100%;
+  height: var(--sh-ul-height, 0.38em);
+  background-color: var(--sh-ul-color, var(--sh-yellow));
+  transform: rotate(var(--sh-ul-rotate, -0.8deg));
+}
+.sh-underline[data-armed="true"][data-animate="true"] { clip-path: inset(0 100% 0 0); }
+.sh-underline[data-armed="true"][data-animate="true"][data-in="true"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--sh-paint-dur) var(--sh-ease-paint) var(--sh-ul-delay, 0ms);
+}
+
+/* ============================================================
+   Full-screen brush wipe (page transition / preloader)
+   ============================================================ */
+.sh-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sh-wipe-z, 9999);
+  pointer-events: none;
+  overflow: hidden;
+}
+.sh-wipe[data-interactive="true"] { pointer-events: all; }
+
+.sh-wipe__stroke {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: var(--sh-stroke-h, 42%);
+  background-color: var(--sh-stroke-color);
+  will-change: transform;
+  transform: translate3d(var(--sh-stroke-from, -130%), 0, 0) rotate(var(--sh-stroke-rot, 0deg));
+}
+.sh-wipe[data-play="in"] .sh-wipe__stroke {
+  animation: sh-stroke-in var(--sh-stroke-dur, 760ms) var(--sh-ease-paint) forwards;
+  animation-delay: var(--sh-stroke-delay, 0ms);
+}
+.sh-wipe[data-play="out"] .sh-wipe__stroke {
+  animation: sh-stroke-out var(--sh-stroke-dur, 760ms) var(--sh-ease-paint) forwards;
+  animation-delay: var(--sh-stroke-delay, 0ms);
+}
+@keyframes sh-stroke-in {
+  to { transform: translate3d(0, 0, 0) rotate(var(--sh-stroke-rot, 0deg)); }
+}
+@keyframes sh-stroke-out {
+  from { transform: translate3d(0, 0, 0) rotate(var(--sh-stroke-rot, 0deg)); }
+  to   { transform: translate3d(var(--sh-stroke-to, 130%), 0, 0) rotate(var(--sh-stroke-rot, 0deg)); }
+}
+
+/* ============================================================
+   Torn paper divider
+   ============================================================ */
+.sh-torn {
+  display: block;
+  width: 100%;
+  height: var(--sh-torn-height, 48px);
+  color: var(--sh-torn-color, var(--sh-ink));
+  line-height: 0;
+}
+.sh-torn svg { display: block; width: 100%; height: 100%; }
+
+/* ============================================================
+   Taped photo card
+   ============================================================ */
+.sh-taped {
+  position: relative;
+  display: inline-block;
+  transform: rotate(var(--sh-taped-rotate, -2deg));
+  padding: var(--sh-taped-pad, 14px);
+  background: var(--sh-taped-bg, var(--sh-paper));
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.55);
+}
+.sh-taped--torn {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+.sh-taped--torn .sh-taped__inner {
+  padding: var(--sh-taped-pad, 14px);
+  background: var(--sh-taped-bg, var(--sh-paper));
+}
+.sh-taped__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: var(--sh-taped-filter, grayscale(1) contrast(1.18));
+}
+.sh-taped__caption {
+  display: block;
+  margin-top: 10px;
+  color: var(--sh-ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sh-tape {
+  position: absolute;
+  width: var(--sh-tape-w, 132px);
+  height: var(--sh-tape-h, 34px);
+  background-color: var(--sh-tape-color, rgb(255 255 255 / 0.62));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ============================================================
+   Stacked repeating type
+   ============================================================ */
+.sh-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sh-stack-gap, 0.02em);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.sh-stack__row {
+  color: var(--sh-stack-color, var(--sh-purple));
+  opacity: var(--sh-row-opacity, 1);
+  transform: translate3d(var(--sh-row-x, 0), 0, 0);
+}
+.sh-stack[data-armed="true"][data-animate="true"] .sh-stack__row {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0);
+}
+.sh-stack[data-armed="true"][data-animate="true"][data-in="true"] .sh-stack__row {
+  opacity: var(--sh-row-opacity, 1);
+  transform: translate3d(var(--sh-row-x, 0), 0, 0);
+  transition: opacity 420ms ease-out, transform 520ms var(--sh-ease-paint);
+  transition-delay: var(--sh-row-delay, 0ms);
+}
+
+/* ============================================================
+   Knockout text filled with video / image
+   ============================================================ */
+.sh-knockout {
+  position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+  line-height: 0.84;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-size: cover;
+  background-position: center;
+}
+.sh-knockout__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+/* video fill needs the text as a mask over the media */
+.sh-knockout-wrap {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.sh-knockout-wrap__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sh-knockout-wrap__mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--sh-knockout-bg, var(--sh-ink));
+  mix-blend-mode: var(--sh-knockout-blend, screen);
+  color: #000;
+  text-transform: uppercase;
+  line-height: 0.84;
+}
+
+/* ============================================================
+   Slanted marquee strip
+   ============================================================ */
+.sh-marquee {
+  --sh-mq-rotate: -3deg;
+  position: relative;
+  width: 108%;
+  left: -4%;
+  overflow: hidden;
+  transform: rotate(var(--sh-mq-rotate));
+  background: var(--sh-mq-bg, var(--sh-purple));
+  color: var(--sh-mq-color, var(--sh-ink));
+  padding: var(--sh-mq-pad, 0.34em 0);
+  white-space: nowrap;
+}
+.sh-marquee__track {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sh-mq-gap, 1.2em);
+  will-change: transform;
+  animation: sh-marquee var(--sh-mq-dur, 22s) linear infinite;
+}
+.sh-marquee[data-direction="right"] .sh-marquee__track {
+  animation-direction: reverse;
+}
+.sh-marquee__item {
+  text-transform: uppercase;
+  letter-spacing: var(--sh-mq-tracking, 0.04em);
+}
+@keyframes sh-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-marquee__track { animation: none; }
+}
+
+/* ============================================================
+   Grit overlay
+   ============================================================ */
+.sh-grit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--sh-grit-z, 40);
+}
+.sh-grit__layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  mix-blend-mode: var(--sh-grit-blend, soft-light);
+}
+.sh-grit__layer--grain     { opacity: var(--sh-grain-opacity, 0.5); background-size: 340px; }
+.sh-grit__layer--halftone  { opacity: var(--sh-halftone-opacity, 0.12); background-size: 160px; }
+.sh-grit__layer--weave     { opacity: var(--sh-weave-opacity, 0.16); background-size: 220px; }
+.sh-grit__layer--photocopy { opacity: var(--sh-photocopy-opacity, 0.18); background-size: 620px; }
+.sh-grit__layer--dust {
+  opacity: var(--sh-dust-opacity, 0.5);
+  background-size: cover;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+}
+.sh-grit--animated .sh-grit__layer--grain {
+  animation: sh-grain-shift 680ms steps(3) infinite;
+}
+@keyframes sh-grain-shift {
+  0%   { transform: translate3d(0, 0, 0); }
+  33%  { transform: translate3d(-2%, 1%, 0); }
+  66%  { transform: translate3d(1%, -2%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-grit--animated .sh-grit__layer--grain { animation: none; }
+}
+
+/* ============================================================
+   Mark (scribbles, arrows, stars…)
+   ============================================================ */
+.sh-mark {
+  display: inline-block;
+  color: var(--sh-mark-color, currentColor);
+  transform: rotate(var(--sh-mark-rotate, 0deg));
+  pointer-events: none;
+}
+.sh-mark svg { display: block; width: 100%; height: 100%; }
+.sh-mark[data-armed="true"][data-animate="true"] { opacity: 0; }
+.sh-mark[data-armed="true"][data-animate="true"][data-in="true"] {
+  opacity: 1;
+  transition: opacity 240ms steps(2) var(--sh-mark-delay, 0ms);
+}
+
+/* ============================================================
+   Badge ring
+   ============================================================ */
+.sh-badge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  color: var(--sh-badge-color, var(--sh-white));
+}
+.sh-badge__ring {
+  animation: sh-spin var(--sh-badge-dur, 18s) linear infinite;
+}
+.sh-badge[data-direction="reverse"] .sh-badge__ring { animation-direction: reverse; }
+.sh-badge__center {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  text-transform: uppercase;
+}
+@keyframes sh-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .sh-badge__ring { animation: none; }
+}

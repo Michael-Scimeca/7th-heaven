@@ -1,0 +1,487 @@
+/* ============================================================
+   7th Heaven — grunge UI system
+   Headings, tags, buttons, fields, nav, cards, sections, footer.
+   Depends on grunge.css for the --sh-* tokens and texture masks.
+   No new fonts: everything uses the 5 existing font variables.
+   ============================================================ */
+
+:root {
+  --shu-font-display: var(--font-display), system-ui, sans-serif;
+  --shu-font-body: var(--font-body), system-ui, sans-serif;
+  --shu-font-condensed: var(--font-condensed), "Barlow Condensed", sans-serif;
+  --shu-font-backdrop: var(--font-backdrop), var(--font-display), sans-serif;
+  --shu-font-script: var(--font-script), cursive;
+
+  --shu-focus: 0 0 0 3px color-mix(in srgb, var(--sh-lilac) 70%, transparent);
+  --shu-edge: color-mix(in srgb, var(--sh-paper) 14%, transparent);
+  --shu-edge-strong: color-mix(in srgb, var(--sh-paper) 28%, transparent);
+}
+
+/* ============================================================
+   HEADINGS
+   ============================================================ */
+.shu-h {
+  display: block;
+  margin: 0;
+  font-family: var(--shu-font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  color: var(--sh-paper);
+  text-wrap: balance;
+}
+.shu-h--1 { font-size: clamp(2.6rem, 7.5vw, 6rem); }
+.shu-h--2 { font-size: clamp(2rem, 5vw, 4rem); }
+.shu-h--3 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
+.shu-h--4 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.02; }
+.shu-h--5 { font-size: 1.15rem; line-height: 1.1; letter-spacing: 0; }
+.shu-h--6 {
+  font-family: var(--shu-font-condensed);
+  font-size: 0.82rem;
+  letter-spacing: 0.3em;
+  line-height: 1.2;
+  color: var(--sh-lilac);
+}
+
+/* eyebrow above a headline */
+.shu-eyebrow {
+  display: block;
+  font-family: var(--shu-font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sh-yellow);
+}
+
+/* two-tone: every other word takes the accent */
+.shu-h__accent { color: var(--sh-yellow); }
+.shu-h__violet { color: var(--sh-lilac); }
+
+/* outlined display type */
+.shu-h--outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--sh-paper);
+  paint-order: stroke fill;
+}
+@supports not (-webkit-text-stroke: 1px red) {
+  .shu-h--outline { color: var(--sh-paper); }
+}
+
+/* mixed-weight stacked headline, as in the brush transition refs */
+.shu-h--mixed { line-height: 0.88; }
+.shu-h--mixed > span { display: inline-block; margin-right: 0.22em; }
+.shu-h--mixed > span:nth-child(3n + 2) {
+  font-family: var(--shu-font-condensed);
+  font-weight: 700;
+  font-size: 0.78em;
+  transform: translateY(-0.06em);
+}
+.shu-h--mixed > span:nth-child(4n + 3) { color: var(--sh-yellow); }
+
+/* backdrop wordmark sitting behind a section */
+.shu-backdrop {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 0;
+  font-family: var(--shu-font-backdrop);
+  font-size: clamp(5rem, 18vw, 16rem);
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--sh-paper) 5%, transparent);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* script accent */
+.shu-script {
+  font-family: var(--shu-font-script);
+  text-transform: none;
+  font-weight: 400;
+  color: var(--sh-lilac);
+}
+
+/* ============================================================
+   TAGS / CHIPS / BADGES  (the "HIP HOP" / "JOIN US" pills)
+   ============================================================ */
+.shu-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.7em;
+  font-family: var(--shu-font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--sh-paper);
+  color: var(--sh-ink);
+  border: 0;
+}
+.shu-tag--gold { background: var(--sh-yellow); color: var(--sh-ink); }
+.shu-tag--violet { background: var(--sh-purple); color: var(--sh-paper); }
+.shu-tag--outline {
+  background: transparent;
+  color: var(--sh-paper);
+  box-shadow: inset 0 0 0 1px var(--shu-edge-strong);
+}
+.shu-tag--tilt { transform: rotate(-2.5deg); }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.shu-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  padding: 0.85em 1.6em;
+  font-family: var(--shu-font-condensed);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  border: 0;
+  border-radius: 0;          /* sharp 0px corners, per the system */
+  cursor: pointer;
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.shu-btn:focus-visible { outline: none; box-shadow: var(--shu-focus); }
+.shu-btn:active { transform: translateY(1px); }
+.shu-btn[disabled],
+.shu-btn[aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.shu-btn--primary { background: var(--sh-yellow); color: var(--sh-ink); }
+.shu-btn--primary:hover:not([disabled]) { background: color-mix(in srgb, var(--sh-yellow) 84%, #fff); }
+
+.shu-btn--secondary { background: var(--sh-purple); color: var(--sh-paper); }
+.shu-btn--secondary:hover:not([disabled]) { background: color-mix(in srgb, var(--sh-purple) 80%, #fff); }
+
+.shu-btn--ghost {
+  background: transparent;
+  color: var(--sh-paper);
+  box-shadow: inset 0 0 0 1px var(--shu-edge-strong);
+}
+.shu-btn--ghost:hover:not([disabled]) { background: var(--sh-card); }
+
+.shu-btn--link {
+  padding: 0.2em 0;
+  background: transparent;
+  color: var(--sh-lilac);
+}
+.shu-btn--link:hover:not([disabled]) { color: var(--sh-yellow); }
+
+.shu-btn--sm { padding: 0.6em 1.1em; font-size: 0.82rem; }
+.shu-btn--lg { padding: 1.05em 2.1em; font-size: 1.08rem; }
+
+/* painted button: the brush texture is the fill */
+.shu-btn--paint {
+  background: transparent;
+  color: var(--sh-ink);
+  padding: 1em 2em;
+}
+.shu-btn--paint::before {
+  content: "";
+  position: absolute;
+  inset: -0.35em -0.6em;
+  z-index: -1;
+  background-color: var(--shu-paint, var(--sh-yellow));
+  -webkit-mask-image: var(--shu-paint-src);
+  mask-image: var(--shu-paint-src);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: transform 160ms var(--sh-ease-paint);
+}
+.shu-btn--paint:hover:not([disabled])::before { transform: scale(1.03, 1.08); }
+
+/* ============================================================
+   FORM FIELDS
+   ============================================================ */
+.shu-field { display: flex; flex-direction: column; gap: 0.5rem; }
+.shu-label {
+  font-family: var(--shu-font-condensed);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sh-paper);
+}
+.shu-label__req { color: var(--sh-yellow); }
+
+.shu-input,
+.shu-select,
+.shu-textarea {
+  width: 100%;
+  padding: 0.8em 0.9em;
+  font-family: var(--shu-font-body);
+  font-size: 0.98rem;
+  color: var(--sh-paper);
+  background: var(--sh-card);
+  border: 1px solid var(--shu-edge);
+  border-radius: 0;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.shu-textarea { min-height: 7rem; resize: vertical; }
+.shu-input::placeholder,
+.shu-textarea::placeholder { color: color-mix(in srgb, var(--sh-paper) 42%, transparent); }
+.shu-input:hover,
+.shu-select:hover,
+.shu-textarea:hover { border-color: var(--shu-edge-strong); }
+.shu-input:focus-visible,
+.shu-select:focus-visible,
+.shu-textarea:focus-visible {
+  outline: none;
+  border-color: var(--sh-lilac);
+  box-shadow: var(--shu-focus);
+}
+.shu-input[disabled],
+.shu-select[disabled],
+.shu-textarea[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+.shu-select {
+  appearance: none;
+  padding-right: 2.4em;
+  background-image: linear-gradient(45deg, transparent 50%, var(--sh-lilac) 50%),
+                    linear-gradient(135deg, var(--sh-lilac) 50%, transparent 50%);
+  background-position: calc(100% - 1.15em) 1.15em, calc(100% - 0.75em) 1.15em;
+  background-size: 0.4em 0.4em, 0.4em 0.4em;
+  background-repeat: no-repeat;
+}
+
+.shu-field--invalid .shu-input,
+.shu-field--invalid .shu-select,
+.shu-field--invalid .shu-textarea { border-color: #ff5a5a; }
+.shu-help { font-family: var(--shu-font-body); font-size: 0.8rem !important; line-height: 1.4 !important; color: color-mix(in srgb, var(--sh-paper) 60%, transparent); }
+.shu-error { font-family: var(--shu-font-body); font-size: 0.8rem !important; line-height: 1.4 !important; color: #ff7a7a; }
+
+/* checkbox & radio */
+.shu-check { display: inline-flex; align-items: center; gap: 0.6em; cursor: pointer; font-family: var(--shu-font-body); color: var(--sh-paper); }
+.shu-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.shu-check__box {
+  width: 1.15em; height: 1.15em;
+  flex: none;
+  background: var(--sh-card);
+  box-shadow: inset 0 0 0 1px var(--shu-edge-strong);
+  display: grid;
+  place-items: center;
+}
+.shu-check__box--round { border-radius: 50%; }
+.shu-check input:checked + .shu-check__box { background: var(--sh-yellow); box-shadow: none; }
+.shu-check input:checked + .shu-check__box::after {
+  content: "";
+  width: 0.5em; height: 0.5em;
+  background: var(--sh-ink);
+}
+.shu-check__box--round::after { border-radius: 50%; }
+.shu-check input:focus-visible + .shu-check__box { box-shadow: var(--shu-focus); }
+
+/* ============================================================
+   NAV + DROPDOWN + DRAWER
+   ============================================================ */
+.shu-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  font-family: var(--shu-font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.shu-nav__item { position: relative; }
+.shu-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.5em 0;
+  color: var(--sh-paper);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+/* brush swipe underline on hover / current page */
+.shu-nav__link::after {
+  content: "";
+  position: absolute;
+  left: -0.15em;
+  right: -0.15em;
+  bottom: -0.1em;
+  height: 0.55em;
+  background-color: var(--sh-yellow);
+  -webkit-mask-image: var(--shu-nav-brush);
+  mask-image: var(--shu-nav-brush);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--sh-ease-paint);
+  pointer-events: none;
+}
+.shu-nav__link:hover::after,
+.shu-nav__link:focus-visible::after,
+.shu-nav__item[data-current="true"] .shu-nav__link::after { transform: scaleX(1); }
+.shu-nav__link:focus-visible { outline: none; }
+.shu-nav__caret { transition: transform 180ms ease; }
+.shu-nav__item[data-open="true"] .shu-nav__caret { transform: rotate(180deg); }
+
+.shu-dropdown {
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  left: -0.8rem;
+  z-index: 60;
+  min-width: 15rem;
+  padding: 0.5rem;
+  background: var(--sh-card);
+  box-shadow: inset 0 0 0 1px var(--shu-edge), 0 24px 54px rgb(0 0 0 / 0.6);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
+}
+.shu-nav__item[data-open="true"] .shu-dropdown {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+.shu-dropdown__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 0.8rem;
+  color: var(--sh-paper);
+  text-decoration: none;
+}
+.shu-dropdown__link:hover,
+.shu-dropdown__link:focus-visible { background: color-mix(in srgb, var(--sh-purple) 36%, transparent); outline: none; }
+.shu-dropdown__desc {
+  font-family: var(--shu-font-body);
+  font-size: 0.76rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--sh-paper) 62%, transparent);
+  font-size: 0.76rem !important;
+}
+
+.shu-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.shu-drawer__scrim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.72); border: 0; }
+.shu-drawer__panel {
+  position: relative;
+  margin-left: auto;
+  width: min(22rem, 86vw);
+  height: 100%;
+  background: var(--sh-ink);
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-shadow: -24px 0 60px rgb(0 0 0 / 0.6);
+}
+
+/* ============================================================
+   CARDS & SECTIONS
+   ============================================================ */
+.shu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--sh-card);
+  box-shadow: inset 0 0 0 1px var(--shu-edge);
+  overflow: hidden;
+}
+.shu-card__media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.shu-card__media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12); transition: filter 220ms ease, transform 420ms var(--sh-ease-paint); }
+.shu-card:hover .shu-card__media img { filter: grayscale(0.25) contrast(1.05); transform: scale(1.03); }
+.shu-card__body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.2rem; }
+.shu-card__meta { font-family: var(--shu-font-condensed); font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sh-lilac); }
+/* The site tunes every <p> globally (--font-size-p). Component copy is a
+   component token, not site body copy, so it opts out explicitly. */
+.shu-card .shu-card__body .shu-card__text {
+  font-family: var(--shu-font-body);
+  font-size: 0.92rem !important;
+  line-height: 1.55 !important;
+  color: color-mix(in srgb, var(--sh-paper) 76%, transparent);
+}
+.shu-card__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* torn/brushed frame around a section, as in the promo refs */
+.shu-frame { position: relative; padding: clamp(1.6rem, 4vw, 3rem); }
+.shu-frame__edge {
+  position: absolute;
+  left: 0; right: 0;
+  height: 26px;
+  background-color: var(--shu-frame-color, var(--sh-ink));
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+.shu-frame__edge--top { top: 0; }
+.shu-frame__edge--bottom { bottom: 0; transform: scaleY(-1); }
+
+.shu-section { position: relative; display: flex; flex-direction: column; gap: 1.4rem; }
+.shu-section__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.shu-footer {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 2rem;
+  color: var(--sh-paper);
+}
+.shu-footer__grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.shu-footer__col { display: flex; flex-direction: column; gap: 0.6rem; }
+.shu-footer__title { font-family: var(--shu-font-condensed); font-size: 0.76rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--sh-yellow); }
+.shu-footer__link { font-family: var(--shu-font-body); font-size: 0.9rem !important; color: color-mix(in srgb, var(--sh-paper) 74%, transparent); text-decoration: none; width: fit-content; }
+.shu-footer__link:hover { color: var(--sh-paper); }
+.shu-footer__bottom {
+  display: flex; flex-wrap: wrap; gap: 0.8rem;
+  align-items: center; justify-content: space-between;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--shu-edge);
+  font-family: var(--shu-font-condensed);
+  font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--sh-paper) 56%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shu-btn, .shu-nav__link::after, .shu-card__media img, .shu-dropdown { transition-duration: 1ms; }
+}

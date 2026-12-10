@@ -82,10 +82,10 @@ export default function UiKitClient() {
   const [toggleMd, setToggleMd] = useState(true);
   const [toggleSm, setToggleSm] = useState(false);
   const [volume, setVolume] = useState(72);
-  const [weaveSize, setWeaveSize] = useState(200);
+  const [weaveSize, setWeaveSize] = useState(102);
   useEffect(() => {
     try {
-      const v = Number(localStorage.getItem("site-canvas-weave-size"));
+      const v = Number(localStorage.getItem("site-canvas-weave-size-v2"));
       if (v >= 5 && v <= 500) setWeaveSize(v);
     } catch {
       // storage can be unavailable
@@ -95,7 +95,7 @@ export default function UiKitClient() {
     setWeaveSize(v);
     document.documentElement.style.setProperty("--site-canvas-weave-size", `${v}%`);
     try {
-      localStorage.setItem("site-canvas-weave-size", String(v));
+      localStorage.setItem("site-canvas-weave-size-v2", String(v));
     } catch {
       // storage can be unavailable
     }
@@ -140,7 +140,7 @@ export default function UiKitClient() {
               Color System &amp; Typography
             </h2>
             <p className="text-sm text-[#F6F3FC]/70">
-              Six locked colors + Godthem headings + Switzer body copy.
+              Six locked colors + Godthem headings + Magnificient display + Switzer body copy.
             </p>
           </div>
 
@@ -157,7 +157,7 @@ export default function UiKitClient() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <div className="flex flex-col gap-3">
               <span className="font-mono text-xs uppercase text-[#9B7DFF]">Display / Godthem</span>
               <p className="font-heading text-4xl uppercase text-[#F6F3FC]">LIVE THIS FRIDAY</p>
@@ -166,6 +166,20 @@ export default function UiKitClient() {
               </p>
               <p className="font-heading text-lg uppercase text-[#9B7DFF]">
                 SECTION SUBHEADING EXAMPLE
+              </p>
+            </div>
+            <div className="flex flex-col gap-3">
+              <span className="font-mono text-xs uppercase text-[#9B7DFF]">
+                Accent / Magnificient
+              </span>
+              <p className="font-magnificient text-5xl leading-none text-[#F6F3FC]">
+                7th Heaven
+              </p>
+              <p className="font-magnificient text-3xl leading-tight text-[#FFE11A]">
+                LIVE ON STAGE · ENCORE!
+              </p>
+              <p className="font-magnificient text-xl leading-snug text-[#9B7DFF]">
+                Aa Bb Cc Dd Ee Ff 0123456789
               </p>
             </div>
             <div className="flex flex-col gap-3">

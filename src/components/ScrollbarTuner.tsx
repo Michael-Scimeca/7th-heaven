@@ -255,11 +255,9 @@ export default function ScrollbarTuner() {
       if (stored) {
         const parsed = JSON.parse(stored) as Partial<ScrollbarSettings>;
         applyScrollbarSettingsToDOM({ ...DEFAULT_SCROLLBAR_SETTINGS, ...parsed });
-      } else {
-        applyScrollbarSettingsToDOM(DEFAULT_SCROLLBAR_SETTINGS);
       }
     } catch {
-      applyScrollbarSettingsToDOM(DEFAULT_SCROLLBAR_SETTINGS);
+      // Defaults are defined in globals.css :root
     }
   }, []);
 

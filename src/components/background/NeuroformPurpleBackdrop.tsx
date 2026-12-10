@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 
-export const CANVAS_WEAVE_SIZE_KEY = "site-canvas-weave-size";
+export const CANVAS_WEAVE_SIZE_KEY = "site-canvas-weave-size-v2";
 
 export function NeuroformPurpleBackdrop() {
   // pick up the canvas texture size chosen on the UI kit page

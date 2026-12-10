@@ -32,7 +32,6 @@
   color: var(--ink);
   font-family: var(--body);
   background: transparent;
-  animation: lrtIn 900ms ease 500ms both;
 }
 
 .lrt-stars,
@@ -42,10 +41,6 @@
 
 .lrt[data-transitioning="true"] {
   transition: height 700ms cubic-bezier(0.65, 0, 0.35, 1);
-}
-@keyframes lrtIn {
-  from { opacity: 0.2; }
-  to { opacity: 1; }
 }
 /* With a fact sheet open, the section fills the screen behind it */
 @media (min-width: 640px) {
@@ -70,8 +65,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  transition: opacity 320ms ease, visibility 320ms;
-  animation: lrtIn 1000ms ease 600ms both;
+  transition: opacity 220ms ease, visibility 220ms;
 }
 
 .lrt-giant-canvas[data-hidden="true"] {
@@ -81,33 +75,100 @@
 
 .lrt-copy {
   position: absolute;
-  top: 6%;
+  top: 4%;
   left: 50%;
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(44vw, 560px);
+  gap: 0.75rem;
+  width: min(96vw, 1600px);
   text-align: center;
   transform: translateX(-50%);
 }
-.lrt-tag {
-  margin: 0 0 0.6vh;
-  font-size: clamp(11px, 0.8vw, 14px);
-  font-weight: 700;
-  letter-spacing: 0.14em;
+.lrt-brush-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.65rem;
+  line-height: 1;
+}
+.lrt-brush-lead {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.35rem;
+}
+.lrt-brush-lead-stroke {
+  position: absolute;
+  inset: -4px -8px;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #0b0912;
+  transform: rotate(-1.5deg);
+  -webkit-mask-image: url("/images/tour/headline-brush-stroke-2.png");
+  mask-image: url("/images/tour/headline-brush-stroke-2.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.lrt-brush-lead-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-godthem), "Godthem", sans-serif;
+  font-size: clamp(22px, 2.8vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  word-spacing: -0.08em;
   text-transform: uppercase;
   color: #ffe11a;
+  text-shadow: 0 4px 18px rgba(11, 9, 18, 0.9);
+}
+.lrt-brush-accent {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.6rem;
+}
+.lrt-brush-accent-stroke {
+  position: absolute;
+  inset: -4px -10px;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #5b2ee6;
+  transform: rotate(-2.5deg);
+  -webkit-mask-image: url("/images/tour/headline-brush-stroke-3.png");
+  mask-image: url("/images/tour/headline-brush-stroke-3.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 10px 24px rgba(11, 9, 18, 0.78));
+}
+.lrt-brush-accent-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-godthem), "Godthem", sans-serif;
+  font-size: clamp(22px, 2.8vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  word-spacing: -0.08em;
+  text-transform: uppercase;
+  color: #f6f3fc;
 }
 .lrt-lead {
   margin: 0;
-  font-size: clamp(14px, 1.1vw, 20px);
-  line-height: 1.3;
+  max-width: 600px;
+  font-size: clamp(14px, 1.15vw, 19px);
+  line-height: 1.4;
   color: #f6f3fc;
+  text-shadow: 0 2px 14px rgba(11, 9, 18, 0.95);
 }
 .lrt-names {
   position: absolute;
-  bottom: 1.6vh;
+  bottom: 1vh;
   left: 50%;
   z-index: 4;
   display: grid;
@@ -123,28 +184,56 @@
   transition: opacity 300ms ease, visibility 300ms;
 }
 .lrt-names button {
-  padding: 6px 12px;
-  border: 1px solid rgba(155, 125, 255, 0.32);
-  border-radius: 999px;
-  background: rgba(22, 18, 31, 0.84);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  isolation: isolate;
+  padding: 14px 34px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   font: inherit;
-  font-size: clamp(9px, 0.78vw, 14px);
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-align: center;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #f6f3fc;
   cursor: pointer;
-  transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+  transform: rotate(-2.5deg);
+  transition: color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lrt-names li:nth-child(even) button {
+  transform: rotate(2.5deg);
+}
+.lrt-names button::before {
+  content: "";
+  position: absolute;
+  inset: -3px -16px;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #5b2ee6;
+  -webkit-mask-image: url("/images/tour/headline-brush-stroke-2.png");
+  mask-image: url("/images/tour/headline-brush-stroke-2.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transform: scaleX(1.08) scaleY(1.15);
+  transition: background-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lrt-names li[data-active="true"] button,
 .lrt-names button:hover,
 .lrt-names button:focus-visible {
   color: #0b0912;
-  background: #ffe11a;
-  border-color: #ffe11a;
+  background: transparent;
+  transform: rotate(0deg) scale(1);
+}
+.lrt-names li[data-active="true"] button::before,
+.lrt-names button:hover::before,
+.lrt-names button:focus-visible::before {
+  background-color: #ffe11a;
 }
 /* Fact sheet takes the right third; the chosen member fills the rest (see zoomGoal) */
 @media (min-width: 640px) {
@@ -364,15 +453,33 @@
     visibility: visible;
     opacity: 1;
   }
-  /* Same as the title's normal animation, so its fade-in does not restart after closing */
   .lrt-giant-canvas[data-hidden="true"] {
-    animation: lrtIn 1000ms ease 600ms both;
+    animation: none;
   }
   /* The photos run past the screen edges, but every name stays fully on screen */
   .lrt-names {
     width: calc(100% - 8px);
+    gap: 4px;
   }
   .lrt-names button {
-    padding: 4px 6px;
+    padding: 5px 6px;
+    font-size: clamp(9px, 2.3vw, 11px);
+    letter-spacing: 0.02em;
+    line-height: 1.08;
+    white-space: normal;
+  }
+  .lrt-names button::before {
+    inset: -2px -4px;
+    transform: scaleX(1.04) scaleY(1.08);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1180px) {
+  .lrt-names button {
+    padding: 10px 18px;
+    font-size: clamp(12px, 1.45vw, 17px);
+  }
+  .lrt-names button::before {
+    inset: -3px -10px;
   }
 }

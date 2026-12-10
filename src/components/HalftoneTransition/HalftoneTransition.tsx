@@ -44,7 +44,10 @@ import {
   saveSettings,
   type HalftoneSettings,
 } from "./settings";
-import HalftoneTuner from "./HalftoneTuner";
+import dynamic from "next/dynamic";
+
+// Only rendered when the opt-in tuner panel is open, so keep it out of the main chunk.
+const HalftoneTuner = dynamic(() => import("./HalftoneTuner"), { ssr: false });
 
 const SNAPSHOT_MAX_AGE_MS = 5000;
 // Long enough for a first-visit compile in `next dev`; built pages arrive almost instantly.

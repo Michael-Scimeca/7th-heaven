@@ -5,8 +5,6 @@ import { usePathname } from "next/navigation";
 import { BackgroundViewRenderer } from "./BackgroundViewRenderer";
 import { BG_EVENT_KEY, DEFAULT_BG_VIEW, getActiveBgView } from "./BackgroundViewsSwitcher";
 
-const emptySubscribe = () => () => {};
-
 function subscribeBgView(callback: () => void) {
   if (typeof window === "undefined") return () => {};
   window.addEventListener(BG_EVENT_KEY, callback);
@@ -21,18 +19,13 @@ const EXCLUDED_ROUTES = new Set(["/media", "/theme-test", "/prism-gradient"]);
 
 export default function GlobalBackgroundLayer() {
   const pathname = usePathname();
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
   const activeView = useSyncExternalStore(
     subscribeBgView,
     getActiveBgView,
     () => DEFAULT_BG_VIEW
   );
 
-  if (!mounted || (pathname && EXCLUDED_ROUTES.has(pathname))) return null;
+  if (pathname && EXCLUDED_ROUTES.has(pathname)) return null;
 
   return (
     <div

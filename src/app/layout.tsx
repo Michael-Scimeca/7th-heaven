@@ -1,28 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
-import { Anton, Inter } from "next/font/google";
+import { Barlow_Condensed } from "next/font/google";
 import "./globals.css";
-import PageBlur from "@/components/TextTransition/PageBlur";
+import { getDevAppRoutes } from "@/lib/dev-routes";
 
-const anton = Anton({
-  weight: "400",
+const barlowCondensed = Barlow_Condensed({
+  weight: ["600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-anton",
+  variable: "--font-barlow-condensed",
   display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const tanker = localFont({
-  src: "../../public/fonts/Tanker-Regular.woff2",
-  variable: "--font-tanker",
-  display: "swap",
-  preload: true,
 });
 
 const switzer = localFont({
@@ -37,30 +24,6 @@ const switzer = localFont({
     },
   ],
   variable: "--font-switzer",
-  display: "swap",
-});
-
-const ltLemon = localFont({
-  src: [
-    {
-      path: "../../public/fonts/LTLemon-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-ltlemon",
-  display: "swap",
-});
-
-const quisas = localFont({
-  src: [
-    {
-      path: "../../public/fonts/Quisas.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-quisas",
   display: "swap",
 });
 
@@ -97,28 +60,31 @@ const godthem = localFont({
   preload: true,
 });
 
-const kaishou = localFont({
+const magnificient = localFont({
   src: [
     {
-      path: "../../public/fonts/kaishou.otf",
+      path: "../../public/fonts/magnificient.woff",
       weight: "400",
       style: "normal",
     },
   ],
-  variable: "--font-kaishou",
+  variable: "--font-magnificient",
   display: "swap",
+  preload: false,
 });
 
-const blackWitch = localFont({
+const blackRange = localFont({
   src: [
     {
-      path: "../../public/fonts/black-witch.otf",
+      path: "../../public/fonts/black-range.otf",
       weight: "400",
       style: "normal",
     },
   ],
-  variable: "--font-black-witch",
+  variable: "--font-black-range",
   display: "swap",
+  // Only used on /brush-poster; don't preload it on every page.
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -137,24 +103,28 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import ProgressiveBlur from "@/components/ProgressiveBlur";
 import Providers from "@/components/Providers";
-import DraftModeExtras from "@/components/DraftModeExtras";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
-import PageTransition from "@/components/PageTransition";
 import dynamic from "next/dynamic";
 import { TransitionProvider } from "@/context/TransitionContext";
-import { WebGLTransitionProvider } from "@/components/WebGLNoiseTransition";
-import { CanvasBrushTransitionProvider } from "@/components/CanvasBrushTransition";
 
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
+const PageBlur = dynamic(() => import("@/components/TextTransition/PageBlur"));
+const DraftModeExtras = dynamic(() => import("@/components/DraftModeExtras"));
 const ScrollToTop = dynamic(() => import("@/components/ScrollToTop"));
 const PageNav = dynamic(() =>
   import("@/components/PageNav").then((m) => m.PageNav),
 );
 const ClientOnlyExtras = dynamic(() => import("@/components/ClientOnlyExtras"));
 import GlobalBackgroundLayer from "@/components/background/GlobalBackgroundLayer";
+const DevPagesNav =
+  process.env.NODE_ENV !== "production"
+    ? dynamic(() =>
+        import("@/components/DevPagesNav").then((m) => m.DevPagesNav),
+      )
+    : () => null;
 
 import { ThemeProvider } from "@/components/ThemeProvider";
 import defaultThemeTokens from "@/data/theme.json";
@@ -166,8 +136,7 @@ import {
   SanitySiteSettings,
 } from "@/lib/sanity";
 
-// Preloader temporarily disabled per user request
-const PRELOAD_SCRIPT_CONTENT = "";
+const PRELOAD_SCRIPT_CONTENT = `(function(){try{var p=location.pathname||"";if(sessionStorage.getItem("7h_preloader_seen")==="1"||location.search.indexOf("bypass=true")!==-1||p.indexOf("/studio")===0||p.indexOf("/admin")===0)return;if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.classList.add("is-preloading");setTimeout(function(){document.documentElement.classList.remove("is-preloading");},3500);}catch(e){}})();`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await fetchSanity<SanitySiteSettings>(queries.siteSettings);
@@ -395,10 +364,11 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const devRoutes = process.env.NODE_ENV !== "production" ? getDevAppRoutes() : [];
   return (
     <html
       lang="en"
-      className={`dark ${godthem.variable} ${kaishou.variable} ${blackWitch.variable} ${tanker.variable} ${inter.variable} ${switzer.variable} ${anton.variable} ${ltLemon.variable} ${quisas.variable}`}
+      className={`dark ${godthem.variable} ${magnificient.variable} ${blackRange.variable} ${barlowCondensed.variable} ${switzer.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -424,6 +394,12 @@ export default function RootLayout({
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: PRELOAD_SCRIPT_CONTENT,
+          }}
+        />
+        <script
+          id="preloader-gate"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=location.pathname||"";if(sessionStorage.getItem("7h_preloader_seen")==="1"||location.search.indexOf("bypass=true")!==-1||matchMedia("(prefers-reduced-motion: reduce)").matches||p.indexOf("/studio")===0||p.indexOf("/admin")===0||p.indexOf("/preloader-editor")===0){document.documentElement.classList.add("skip-preloader");}}catch(e){}})();`,
           }}
         />
         <script
@@ -470,40 +446,35 @@ export default function RootLayout({
             }}
           />
         )}
-        <WebGLTransitionProvider>
-          <CanvasBrushTransitionProvider>
-            <TransitionProvider>
-            <ThemeProvider initialTokens={defaultThemeTokens as ThemeTokens}>
-              <Providers>
-                <ScrollToTop />
-                <GlobalBackgroundLayer />
-                <SmoothScroll>
-                  <ProgressiveBlur position="top" />
-                  <Header />
-                  <div
-                    id="page-content-wrapper"
-                    className="relative flex min-h-screen flex-col"
-                  >
-                    <PageTransition>{children}</PageTransition>
-                    <Footer />
-                    <Suspense fallback={null}>
-                      <DraftModeExtras />
-                    </Suspense>
-                    <PageNav />
-                    <Suspense fallback={null}>
-                      <PageBlur />
-                    </Suspense>
-                    <Suspense fallback={null}>
-                    </Suspense>
-                    <ClientOnlyExtras />
-                    <ServiceWorkerRegister />
-                  </div>
-                </SmoothScroll>
-              </Providers>
-            </ThemeProvider>
-            </TransitionProvider>
-          </CanvasBrushTransitionProvider>
-        </WebGLTransitionProvider>
+        <TransitionProvider>
+          <ThemeProvider initialTokens={defaultThemeTokens as ThemeTokens}>
+            <Providers>
+              <ScrollToTop />
+              <GlobalBackgroundLayer />
+              <SmoothScroll>
+                <ProgressiveBlur position="top" />
+                <Header />
+                <div
+                  id="page-content-wrapper"
+                  className="relative flex min-h-screen flex-col"
+                >
+                  {children}
+                  <Footer />
+                  <Suspense fallback={null}>
+                    <DraftModeExtras />
+                  </Suspense>
+                  <PageNav />
+                  <Suspense fallback={null}>
+                    <PageBlur />
+                  </Suspense>
+                  <ClientOnlyExtras />
+                  {devRoutes.length > 0 && <DevPagesNav routes={devRoutes} />}
+                  <ServiceWorkerRegister />
+                </div>
+              </SmoothScroll>
+            </Providers>
+          </ThemeProvider>
+        </TransitionProvider>
       </body>
     </html>
   );

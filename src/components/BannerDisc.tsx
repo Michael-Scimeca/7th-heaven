@@ -21,7 +21,7 @@ export default function BannerDisc({ image }: { image: string }) {
     let cancelled = false;
     let api: { dispose: () => void } | undefined;
     const start = () => {
-      import("@/app/disc-test/bannerDisc")
+      import("@/components/disc-vault/bannerDisc")
         .then(({ mountBannerDisc }) => {
           const host = hostRef.current;
           if (cancelled || !host) return;

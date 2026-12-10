@@ -174,7 +174,7 @@ export default function GradientAtmosphereTuner() {
   const [settings, setSettings] = useState<AtmosphereSettings>(ATMOSPHERE_PRESETS.noir.settings);
   const [copied, setCopied] = useState(false);
 
-  // Restore saved atmosphere on mount
+  // Restore saved atmosphere on mount (defaults live in globals.css :root)
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -183,12 +183,9 @@ export default function GradientAtmosphereTuner() {
         if (parsed?.presetId && ATMOSPHERE_PRESETS[parsed.presetId as AtmosphereSettings["presetId"]]) {
           setSettings(parsed);
           applyAtmosphere(parsed);
-          return;
         }
       }
     } catch {}
-    // Default to noir on initial run
-    applyAtmosphere(ATMOSPHERE_PRESETS.noir.settings);
   }, []);
 
   const handleSelectPreset = (presetId: AtmosphereSettings["presetId"]) => {

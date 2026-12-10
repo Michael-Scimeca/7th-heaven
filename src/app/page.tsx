@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import ReactDOM from "react-dom";
 import nextDynamic from "next/dynamic";
 import { fetchPageContent } from "@/lib/sanity";
 import HeroVideoPlayer from "@/components/HeroVideoPlayer";
+import HeroBrushShutterIntro from "@/components/HeroBrushShutterIntro";
 import HeroCoverGlass from "@/components/HeroCoverGlass";
 
-// const HomeVideoShowcase = nextDynamic(
-//   () => import("@/components/HomeVideoShowcase"),
-// );
-// const SlideupSection = nextDynamic(() => import("@/components/SlideupSection"));
 const HomeDataLoader = nextDynamic(() => import("@/components/HomeDataLoader"));
-
-const HomeLogosSection = nextDynamic(
-  () => import("@/components/HomeLogosSection"),
-);
-
-import SectionHeader from "@/components/SectionHeader";
-import HomeVideoBackdrop from "@/components/HomeVideoBackdrop";
 
 export const revalidate = 60;
 
@@ -93,22 +82,14 @@ export default async function Home(props: {
 
   const sanityContent = await fetchPageContent("home");
 
-  // Preload LCP hero posters immediately in SSR HTML for zero request discovery delay
-  const heroPoster =
-    sanityContent?.heroPosterUrl || "/images/hero/tbwa-hakuhodo-poster.jpg";
-  ReactDOM.preload(heroPoster, {
-    as: "image",
-    fetchPriority: "high",
-  });
-
   return (
     <main id="home-page" className="page-container page-container--hero -mb-[106px] flex flex-col !pt-0 !pb-0">
 
-      {/* ====== HERO (Viewport Height - Sticky Pin) ====== */}
+      {/* ====== HERO (Viewport Height - Normal Scroll, No Sticky Cover / Parallax) ====== */}
       <section
         id="hero"
         aria-labelledby="hero-heading"
-        className="section sticky top-0 z-0 w-full h-[100vh] h-[100svh] overflow-hidden"
+        className="section relative z-0 w-full h-[100vh] h-[100svh] overflow-hidden"
         data-pick-label="Play Music"
       >
         <div className="relative h-full w-full">
@@ -118,23 +99,15 @@ export default async function Home(props: {
             data-pick-label="Play Music"
           >
             <HeroVideoPlayer sanityContent={sanityContent} />
+            <HeroBrushShutterIntro />
           </div>
         </div>
       </section>
 
-      {/* Content Stack: slides up over the sticky hero */}
+      {/* Content Stack: slides up over the hero */}
       <HeroCoverGlass>
-        {/* Announcement banner + Tour list + Band Bio — loaded client-side after paint. */}
-        <HomeDataLoader />
-
-        {/* ====== FEATURED VIDEO SHOWCASE (Temporarily disabled) ====== */}
-        {/* <HomeVideoShowcase sanityContent={sanityContent} /> */}
-
-        {/* ====== SLIDEUP STACK SECTION (Temporarily disabled) ====== */}
-        {/* <SlideupSection sanityContent={sanityContent} /> */}
-
-        {/* ====== SHARED THE STAGE WITH / AS SEEN ON (Who We've Played With & Where We've Been Featured) ====== */}
-        <HomeLogosSection sanityContent={sanityContent} />
+        {/* Tour list + Shared Stage Logos + Band Members */}
+        <HomeDataLoader sanityContent={sanityContent} />
       </HeroCoverGlass>
     </main>
   );

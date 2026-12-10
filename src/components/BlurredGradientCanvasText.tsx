@@ -6,6 +6,23 @@ interface BlurredGradientCanvasTextProps {
   text: string;
   hidden?: boolean;
   className?: string;
+  fontVar?: string;
+  fontFallback?: string;
+  colorHex?: string;
+  opacity?: number;
+  blurPx?: number;
+  widthPct?: number;
+  verticalStretch?: number;
+  offsetXPct?: number;
+  offsetYPct?: number;
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = hex.replace("#", "");
+  if (clean.length !== 6) return [91, 46, 230];
+  const n = parseInt(clean, 16);
+  if (Number.isNaN(n)) return [91, 46, 230];
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
 /**
@@ -17,6 +34,15 @@ export function BlurredGradientCanvasText({
   text,
   hidden = false,
   className = "",
+  fontVar,
+  fontFallback,
+  colorHex = "#5B2EE6",
+  opacity = 1,
+  blurPx,
+  widthPct = 94,
+  verticalStretch = 1.14,
+  offsetXPct = 0,
+  offsetYPct = 0,
 }: BlurredGradientCanvasTextProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -42,12 +68,14 @@ export function BlurredGradientCanvasText({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Resolve display font from CSS custom properties (Godthem -> Anton fallback)
+      // Resolve display font from CSS custom properties (optional override -> Godthem fallback)
       const rootStyle = getComputedStyle(document.documentElement);
+      const customFamily = fontVar ? rootStyle.getPropertyValue(fontVar).trim() : "";
       const displayFamily =
+        customFamily ||
+        fontFallback ||
         rootStyle.getPropertyValue("--font-godthem").trim() ||
-        rootStyle.getPropertyValue("--font-anton").trim() ||
-        '"Godthem", "Anton", Impact, sans-serif';
+        '"Godthem", Impact, sans-serif';
 
       const upper = text.toUpperCase();
 
@@ -56,17 +84,18 @@ export function BlurredGradientCanvasText({
       const refSize = 200;
       ctx.font = `800 ${refSize}px ${displayFamily}`;
       const measured = ctx.measureText(upper).width || refSize * upper.length * 0.55;
-      const targetWidth = w * 0.94;
-      const blurBase = Math.max(7, Math.min(16, w * 0.01));
-      const verticalStretch = 1.14;
+      const targetWidth = w * (widthPct / 100);
+      const blurBase = blurPx !== undefined ? blurPx : Math.max(7, Math.min(16, w * 0.01));
       const blurPad = blurBase * 3.5;
-      const maxHeightForGlyph = Math.max(80, (h * 0.72 - blurPad) / verticalStretch);
+      const maxHeightForGlyph = Math.max(80, (h * 0.78 - blurPad) / Math.max(0.5, verticalStretch));
       const fontSize = Math.min(maxHeightForGlyph, (targetWidth / measured) * refSize);
 
-      const cx = w * 0.5;
-      const cy = h * 0.52;
+      const cx = w * (0.5 + offsetXPct / 100);
+      const cy = h * (0.52 + offsetYPct / 100);
+      const [r, g, b] = hexToRgb(colorHex);
+      const alpha = Math.max(0, Math.min(1, opacity));
 
-      // Pass 1: Deep obsidian-indigo soft trough shadow (creates the moody dark depth between strokes)
+      // Pass 1: Deep obsidian-indigo soft trough shadow
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(1, verticalStretch);
@@ -74,11 +103,11 @@ export function BlurredGradientCanvasText({
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.filter = `blur(${(blurBase * 1.65).toFixed(1)}px)`;
-      ctx.fillStyle = "rgba(11, 9, 18, 0.88)";
+      ctx.fillStyle = `rgba(11, 9, 18, ${(0.88 * alpha).toFixed(3)})`;
       ctx.fillText(upper, 0, fontSize * 0.04);
       ctx.restore();
 
-      // Pass 2: Softly blurred vertical dark-purple gradient glyph body
+      // Pass 2: Softly blurred vertical gradient glyph body
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(1, verticalStretch);
@@ -88,16 +117,16 @@ export function BlurredGradientCanvasText({
       ctx.filter = `blur(${blurBase.toFixed(1)}px)`;
 
       const grad = ctx.createLinearGradient(0, -fontSize * 0.52, 0, fontSize * 0.52);
-      grad.addColorStop(0, "rgba(91, 46, 230, 0.54)");
-      grad.addColorStop(0.45, "rgba(49, 23, 135, 0.48)");
-      grad.addColorStop(0.82, "rgba(22, 18, 31, 0.32)");
-      grad.addColorStop(1, "rgba(11, 9, 18, 0.08)");
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(0.58 * alpha).toFixed(3)})`);
+      grad.addColorStop(0.45, `rgba(${Math.round(r * 0.6)}, ${Math.round(g * 0.55)}, ${Math.round(b * 0.65)}, ${(0.48 * alpha).toFixed(3)})`);
+      grad.addColorStop(0.82, `rgba(22, 18, 31, ${(0.32 * alpha).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(11, 9, 18, ${(0.08 * alpha).toFixed(3)})`);
 
       ctx.fillStyle = grad;
       ctx.fillText(upper, 0, 0);
       ctx.restore();
 
-      // Pass 3: Subtle inner atmospheric violet haze highlight near upper crown
+      // Pass 3: Subtle inner atmospheric highlight near upper crown
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(1, verticalStretch);
@@ -107,8 +136,8 @@ export function BlurredGradientCanvasText({
       ctx.filter = `blur(${(blurBase * 0.65).toFixed(1)}px)`;
 
       const crownGrad = ctx.createLinearGradient(0, -fontSize * 0.5, 0, fontSize * 0.2);
-      crownGrad.addColorStop(0, "rgba(181, 160, 255, 0.24)");
-      crownGrad.addColorStop(0.6, "rgba(69, 32, 184, 0.12)");
+      crownGrad.addColorStop(0, `rgba(${Math.min(255, r + 90)}, ${Math.min(255, g + 90)}, ${Math.min(255, b + 40)}, ${(0.24 * alpha).toFixed(3)})`);
+      crownGrad.addColorStop(0.6, `rgba(${r}, ${g}, ${b}, ${(0.12 * alpha).toFixed(3)})`);
       crownGrad.addColorStop(1, "rgba(11, 9, 18, 0)");
 
       ctx.fillStyle = crownGrad;
@@ -123,13 +152,27 @@ export function BlurredGradientCanvasText({
 
     if (document.fonts && document.fonts.ready) {
       void document.fonts.ready.then(draw);
+      if (fontFallback) {
+        void document.fonts.load(`800 120px ${fontFallback}`).then(draw);
+      }
     }
 
     return () => {
       disposed = true;
       ro.disconnect();
     };
-  }, [text]);
+  }, [
+    text,
+    fontVar,
+    fontFallback,
+    colorHex,
+    opacity,
+    blurPx,
+    widthPct,
+    verticalStretch,
+    offsetXPct,
+    offsetYPct,
+  ]);
 
   return (
     <div

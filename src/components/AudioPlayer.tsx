@@ -11,7 +11,7 @@ import GlowInput from "@/components/GlowInput";
 import data from "../../public/data/albums.json";
 
 // 3D CD vault — loaded only when the visitor opens it (pulls in three.js)
-const DiscVault = dynamic(() => import("@/app/disc-test/DiscVault"), { ssr: false });
+const DiscVault = dynamic(() => import("@/components/disc-vault/DiscVault"), { ssr: false });
 import BannerDisc from "@/components/BannerDisc";
 
 // Preload the heavy 3D vault chunk + first batch of album artwork on hover for instant open
@@ -21,10 +21,10 @@ function preloadDiscVault() {
   hasPreloadedVault = true;
 
   // 1. Kick off dynamic import of DiscVault, Three.js, and dependencies
-  import("@/app/disc-test/DiscVault")
+  import("@/components/disc-vault/DiscVault")
     .then((mod) => {
       // Also prefetch album covers from ITEMS for smooth texture rendering
-      import("@/app/disc-test/data").then(({ ITEMS }) => {
+      import("@/components/disc-vault/data").then(({ ITEMS }) => {
         // Preload first 8-12 visible discs into image cache
         ITEMS.slice(0, 12).forEach((item) => {
           if (!item.image) return;

@@ -248,35 +248,45 @@ export default function HeroUpNextBanner() {
   const dateLabel = `${formattedDay ? `${formattedDay}, ` : ""}${upNext.date}`;
 
   return (
-    <div className="pointer-events-auto relative z-20 min-h-[178px] w-full max-w-[550px]">
-      <div className="cas-jcard flex min-h-[178px] w-full flex-col justify-between gap-2.5 rounded-[var(--radius-box)] border border-white/15 bg-black/40 p-4 text-left shadow-[0_15px_50px_rgba(0,0,0,0.85)] backdrop-blur-[24px] select-none">
-        {/* Top Header: UP NEXT Badge + Compact Countdown Timer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-2.5">
-          <span
-            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-3xs font-bold ${isHappeningNow
-              ? "border-emerald-500/50 bg-emerald-950/80 text-emerald-300"
-              : "border-amber-500/40 bg-amber-950/80 text-amber-200"
-              }`}
-          >
-            <span>{isHappeningNow ? "HAPPENING NOW" : "UP NEXT"}</span>
+    <div className="hero-up-next-wrap pointer-events-auto relative z-20 w-full">
+      <div className="hero-up-next-slab relative flex min-h-[210px] w-full flex-col justify-between gap-2.5 text-left select-none">
+        {/* Top Row: Black-Brushed Gold UP NEXT + Compact Countdown Timer */}
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <span className="relative inline-flex items-center py-1.5">
+            <span
+              aria-hidden="true"
+              className="hero-up-next-lead-brush pointer-events-none absolute inset-y-0 -inset-x-5"
+            />
+            <span className="hero-up-next-lead-text font-display relative z-10 text-base leading-none font-black tracking-wide uppercase">
+              {isHappeningNow ? "HAPPENING NOW" : "UP NEXT"}
+            </span>
           </span>
 
           <CountdownTimer
             targetDate={upNext.startDate || upNext.date}
             targetTime={upNext.playTime || upNext.time}
             compact
+            colorOverride="var(--un-countdown-color, #FFE11A)"
           />
         </div>
 
-        {/* Venue Name */}
-        <h2 className="m-0 !text-[30px] !leading-[1.1] text-amber-50">{upNext.venue}</h2>
+        {/* Venue Name on Slanted Electric Violet Impasto Brush */}
+        <div className="relative z-10 my-0.5 inline-flex w-fit max-w-full items-center py-2">
+          <span
+            aria-hidden="true"
+            className="hero-up-next-venue-brush pointer-events-none absolute inset-y-0 -inset-x-6"
+          />
+          <h2 className="hero-up-next-venue-text font-display relative z-10 m-0 leading-none font-black uppercase">
+            {upNext.venue}
+          </h2>
+        </div>
 
         {/* Date, Location & Time */}
-        <div className="flex flex-wrap items-center gap-2 text-[15px] leading-snug text-zinc-200">
+        <div className="hero-up-next-meta relative z-10 flex flex-wrap items-center gap-2 text-sm leading-snug font-medium sm:text-base">
           <span>{dateLabel}</span>
           {upNext.city && (
             <>
-              <span className="text-white/40">·</span>
+              <span className="hero-up-next-link">·</span>
               <span>
                 {upNext.city}
                 {upNext.state ? `, ${upNext.state}` : ""}
@@ -285,8 +295,8 @@ export default function HeroUpNextBanner() {
           )}
           {(upNext.playTime || upNext.time) && (
             <>
-              <span className="text-white/40">·</span>
-              <span className="text-[var(--color-amber)]">
+              <span className="hero-up-next-link">·</span>
+              <span className="hero-up-next-cta font-bold">
                 {upNext.playTime ? `Plays: ${upNext.playTime}` : upNext.time}
               </span>
             </>
@@ -294,16 +304,20 @@ export default function HeroUpNextBanner() {
         </div>
 
         {/* Subtitle / Notes */}
-        {upNext.info ? <div className="text-[15px] leading-snug text-zinc-300">{upNext.info}</div> : null}
+        {upNext.info ? (
+          <div className="hero-up-next-meta relative z-10 text-sm leading-snug opacity-80">
+            {upNext.info}
+          </div>
+        ) : null}
 
         {/* Action Links (DIRECTIONS | WEBSITE | ADD TO CALENDAR) */}
-        <div className="mt-0.5 flex flex-wrap items-center gap-4 border-t border-white/10 pt-2.5 text-small font-bold tracking-wide sm:gap-6">
+        <div className="relative z-10 mt-0.5 flex flex-wrap items-center gap-4 pt-1 font-mono text-xs font-bold tracking-wider uppercase sm:gap-6">
           {upNext.mapUrl && (
             <a
               href={upNext.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-link cursor-pointer text-small text-white/80 transition-colors hover:text-white"
+              className="hero-up-next-link cursor-pointer transition-colors hover:text-[#F6F3FC]"
             >
               DIRECTIONS
             </a>
@@ -313,7 +327,7 @@ export default function HeroUpNextBanner() {
               href={upNext.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-link cursor-pointer text-small text-white/80 transition-colors hover:text-white"
+              className="hero-up-next-link cursor-pointer transition-colors hover:text-[#F6F3FC]"
             >
               WEBSITE
             </a>
@@ -322,19 +336,19 @@ export default function HeroUpNextBanner() {
             <button
               type="button"
               onClick={() => setIsCalOpen(!isCalOpen)}
-              className="a-btn cursor-pointer text-small text-action transition-colors hover:text-action-hover"
+              className="hero-up-next-cta cursor-pointer uppercase transition-colors hover:text-[#F6F3FC]"
             >
               ADD TO CALENDAR
             </button>
 
             {isCalOpen && (
-              <div className="absolute bottom-full left-0 z-50 mb-2 min-w-[170px] rounded-[var(--radius-box)] border border-amber-500/30 bg-[#0b0912]/95 py-2 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
+              <div className="absolute bottom-full left-0 z-50 mb-2 min-w-[170px] border border-[#9B7DFF]/35 bg-[#0B0912]/95 py-2 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
                 <a
                   href={getGoogleCalendarUrl(upNext)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsCalOpen(false)}
-                  className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-fluid-caption text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-xs text-[#F6F3FC]/85 transition-colors hover:bg-[#5B2EE6] hover:text-[#F6F3FC]"
                 >
                   Google Calendar
                 </a>
@@ -342,7 +356,7 @@ export default function HeroUpNextBanner() {
                   href={getICSFileUrl(upNext)}
                   download={`${upNext.venue.replace(/\s+/g, "_")}_show.ics`}
                   onClick={() => setIsCalOpen(false)}
-                  className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-fluid-caption text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-xs text-[#F6F3FC]/85 transition-colors hover:bg-[#5B2EE6] hover:text-[#F6F3FC]"
                 >
                   Apple / iCal
                 </a>
@@ -350,7 +364,7 @@ export default function HeroUpNextBanner() {
                   href={getICSFileUrl(upNext)}
                   download={`${upNext.venue.replace(/\s+/g, "_")}_show.ics`}
                   onClick={() => setIsCalOpen(false)}
-                  className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-fluid-caption text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-xs text-[#F6F3FC]/85 transition-colors hover:bg-[#5B2EE6] hover:text-[#F6F3FC]"
                 >
                   Outlook
                 </a>

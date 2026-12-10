@@ -1,0 +1,121 @@
+.section {
+  position: relative;
+  width: 100%;
+  height: clamp(260px, 34vw, 420px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #0b0912;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+  filter: grayscale(100%) contrast(1.25);
+  pointer-events: none;
+}
+
+.violetTint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse at center, rgba(91, 46, 230, 0.36) 0%, rgba(11, 9, 18, 0.78) 82%);
+  pointer-events: none;
+}
+
+.brushTop {
+  position: absolute;
+  top: 0;
+  left: -4%;
+  right: -4%;
+  height: 30%;
+  z-index: 10;
+  background-color: #0b0912;
+  -webkit-mask-image: url("/images/tour/hero-cover-top-brush-mask.png"), linear-gradient(#000 0 0);
+  mask-image: url("/images/tour/hero-cover-top-brush-mask.png"), linear-gradient(#000 0 0);
+  -webkit-mask-position: top center, bottom center;
+  mask-position: top center, bottom center;
+  -webkit-mask-size: 100% 72%, 100% 42%;
+  mask-size: 100% 72%, 100% 42%;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  mask-repeat: no-repeat, no-repeat;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+.brushBottom {
+  position: absolute;
+  bottom: 0;
+  left: -4%;
+  right: -4%;
+  height: 30%;
+  z-index: 10;
+  background-color: #0b0912;
+  -webkit-mask-image: url("/images/tour/hero-cover-top-brush-mask.png"), linear-gradient(#000 0 0);
+  mask-image: url("/images/tour/hero-cover-top-brush-mask.png"), linear-gradient(#000 0 0);
+  -webkit-mask-position: top center, bottom center;
+  mask-position: top center, bottom center;
+  -webkit-mask-size: 100% 72%, 100% 42%;
+  mask-size: 100% 72%, 100% 42%;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  mask-repeat: no-repeat, no-repeat;
+  pointer-events: none;
+}
+
+.echoStack {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-magnificient), "Magnificient", sans-serif;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.tickerBand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 14;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 252, 0.85);
+  pointer-events: none;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.tickerTrack {
+  display: inline-flex;
+  gap: 28px;
+  animation: tickerScroll 16s linear infinite;
+}
+
+.foldCrease {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  background-image:
+    linear-gradient(90deg, transparent 33.1%, rgba(246, 243, 252, 0.08) 33.3%, transparent 33.6%, transparent 66.4%, rgba(246, 243, 252, 0.08) 66.6%, transparent 67%),
+    linear-gradient(180deg, transparent 49.5%, rgba(246, 243, 252, 0.1) 50%, transparent 50.5%);
+}
+

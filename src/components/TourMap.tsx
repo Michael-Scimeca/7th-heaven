@@ -24,6 +24,12 @@ import {
   getShowDateTime,
 } from "@/lib/tour-helpers";
 import SeventhButton from "@/components/SeventhButton";
+import {
+  buildTourMapGoogleStyles,
+  DEFAULT_TOUR_MAP_STYLE,
+  renderTourMapPinSvg,
+} from "@/lib/tourMapStyle";
+import { buildShowTypeLottieJson } from "@/lib/tourPinLottie";
 
 function formatDateShort(timestamp: number) {
   if (!timestamp) return "";
@@ -239,6 +245,10 @@ export default function TourMap({
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<google.maps.Map | null>(null);
   const markersRef = useRef<MarkerHandle[]>([]);
+  const lottieAnimsRef = useRef<
+    Set<{ play: () => void; pause: () => void; destroy: () => void }>
+  >(new Set());
+  const isMapVisibleRef = useRef(true);
   const [selectedTypes, setSelectedTypes] = useState<Set<string>>(new Set());
   const [isLoaded, setIsLoaded] = useState(false);
   const markerCount = shows?.length ?? 0;
@@ -251,7 +261,15 @@ export default function TourMap({
   // ── Date Range Zoom & Filter state ──
   const [dateRange, setDateRange] = useState<[number, number] | null>(null);
   const [isDateUiOpen, setIsDateUiOpen] = useState(false);
-  const [isShowTypesUiOpen, setIsShowTypesUiOpen] = useState(false);
+
+  // ── Locked Map Palette & Pin Style Config ──
+  const mapStyleCfg = DEFAULT_TOUR_MAP_STYLE;
+  const mapStyleCfgRef = useRef(mapStyleCfg);
+  useEffect(() => {
+    if (map) {
+      map.setOptions({ styles: buildTourMapGoogleStyles(mapStyleCfg) });
+    }
+  }, [map, mapStyleCfg]);
 
   // ── Zoom Settings & Persistence State ──
   const [zoomConfig, setZoomConfig] =
@@ -373,17 +391,33 @@ export default function TourMap({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
+        const isVis = Boolean(entries[0]?.isIntersecting);
+        isMapVisibleRef.current = isVis;
+        if (isVis) {
           setShouldLoadMaps(true);
-          observer.disconnect();
         }
+        const shouldPlay = isVis && !document.hidden;
+        lottieAnimsRef.current.forEach((anim) => {
+          if (shouldPlay) anim.play();
+          else anim.pause();
+        });
       },
       { rootMargin: "300px 0px", threshold: 0 },
     );
 
+    const onVisibilityChange = () => {
+      const shouldPlay = isMapVisibleRef.current && !document.hidden;
+      lottieAnimsRef.current.forEach((anim) => {
+        if (shouldPlay) anim.play();
+        else anim.pause();
+      });
+    };
+
     observer.observe(container);
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       if (typeof window !== "undefined") {
         window.removeEventListener("7h-eager-load-map", onEagerLoad);
       }
@@ -480,7 +514,7 @@ export default function TourMap({
         center: { lat: 42.0, lng: -88.0 },
         zoom: initialZoom,
         backgroundColor: "transparent",
-        styles: SNAZZY_MAPS_227862_STYLE,
+        styles: buildTourMapGoogleStyles(mapStyleCfgRef.current),
         disableDefaultUI: true,
         zoomControl: false,
         scrollwheel: false,
@@ -579,6 +613,12 @@ export default function TourMap({
       private onClickCb: () => void;
       div: HTMLDivElement | null = null;
       private initialZIndex: number;
+      private lottieAnim: {
+        play: () => void;
+        pause: () => void;
+        destroy: () => void;
+      } | null = null;
+      private destroyed = false;
 
       constructor(
         position: google.maps.LatLng,
@@ -623,9 +663,9 @@ export default function TourMap({
               this.tooltipHtml,
               "text/html",
             );
-            const relContainer = div.querySelector(".relative") || div;
+            // Append to outer marker div (outside .next-show-bounce) so pin glow never wraps the tooltip card
             Array.from(tDoc.body.childNodes).forEach((node) => {
-              relContainer.appendChild(document.importNode(node, true));
+              div.appendChild(document.importNode(node, true));
             });
           }
         });
@@ -659,6 +699,34 @@ export default function TourMap({
         google.maps.OverlayView.preventMapHitsAndGesturesFrom(div);
         this.div = div;
         this.getPanes()?.overlayMouseTarget.appendChild(div);
+
+        // Mount real lottie-web player inside any [data-lottie-pin] host
+        const lottieHost = div.querySelector<HTMLElement>("[data-lottie-pin]");
+        if (lottieHost) {
+          const st = lottieHost.dataset.lottiePin || "full";
+          const glowCol = lottieHost.dataset.lottieGlow || "#FFE11A";
+          const cfgNow = mapStyleCfgRef.current;
+          void import("lottie-web").then((mod) => {
+            if (this.destroyed || !lottieHost.isConnected) return;
+            const lottie = mod.default || mod;
+            const anim = lottie.loadAnimation({
+              container: lottieHost,
+              renderer: "svg",
+              loop: true,
+              autoplay: true,
+              animationData: buildShowTypeLottieJson(st, {
+                glowColor: glowCol,
+                bounceY: cfgNow.pinBounceHeightPx,
+              }),
+            });
+            anim.setSpeed(Math.max(0.3, 1.15 / Math.max(0.35, cfgNow.pinBounceSpeedSec)));
+            this.lottieAnim = anim;
+            lottieAnimsRef.current.add(anim);
+            if (!isMapVisibleRef.current || document.hidden) {
+              anim.pause();
+            }
+          });
+        }
       }
 
       draw() {
@@ -680,6 +748,12 @@ export default function TourMap({
       }
 
       onRemove() {
+        this.destroyed = true;
+        if (this.lottieAnim) {
+          lottieAnimsRef.current.delete(this.lottieAnim);
+          this.lottieAnim.destroy();
+          this.lottieAnim = null;
+        }
         if (this.div?.parentNode) this.div.parentNode.removeChild(this.div);
         this.div = null;
       }
@@ -784,7 +858,8 @@ export default function TourMap({
         normStr(v.city) === normStr(activeVenue.city)
         : false;
 
-      const isBouncing = isHappening || isNext;
+      const isFeaturedPin = isHappening || isNext;
+      const isBouncing = isFeaturedPin || mapStyleCfg.pinBounceAll;
       const screenW = typeof window !== "undefined" ? window.innerWidth : 1200;
       const isMobilePin = screenW < 640;
       const isTabletPin = screenW >= 640 && screenW < 1024;
@@ -824,17 +899,20 @@ export default function TourMap({
         : firstShow.mapUrl ||
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.venue} ${v.city} ${v.state}`)}`;
 
+      const pinIconSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+      const calIconSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+
       const directionsHtml = hasExplicitMap
-        ? `<a href="${rawDirectionsUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; background:${cfg.color}; color:#000000 !important; font-weight:800; font-size:11px; text-transform:; letter-spacing:0.5px; text-decoration:none; padding:7px 12px; border-radius:6px; text-align:center; box-shadow:0 3px 9px #00000033; transition:opacity 0.2s;">📍 Google Location</a>`
-        : `<span style="display:inline-flex; align-items:center; justify-content:center; gap:6px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:rgba(255,255,255,0.2) !important; font-weight:800; font-size:11px; text-transform:; letter-spacing:0.5px; padding:7px 12px; border-radius:6px; text-align:center; opacity:0.25; pointer-events:none;">📍 No Map Link</span>`;
+        ? `<a href="${rawDirectionsUrl}" target="_blank" rel="noopener noreferrer" class="tour-p28-btn-primary">${pinIconSvg}<span>GOOGLE LOCATION</span></a>`
+        : `<span class="tour-p28-btn-primary-disabled">${pinIconSvg}<span>NO MAP LINK</span></span>`;
 
       const rawParkingUrl =
         firstShow.parkingUrl ||
         `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`parking near ${v.venue} ${v.city} ${v.state}`)}`;
 
       const parkingHtml = hasExplicitParking
-        ? `<a href="${rawParkingUrl}" target="_blank" rel="noopener noreferrer" style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); color:#ffffff !important; font-weight:700; font-size:10px; text-transform:; letter-spacing:0.5px; text-decoration:none; padding:6px 6px; border-radius:6px; text-align:center; white-space:nowrap;">🅿️ Parking</a>`
-        : `<span style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); color:rgba(255,255,255,0.2) !important; font-weight:700; font-size:10px; text-transform:; letter-spacing:0.5px; padding:6px 6px; border-radius:6px; text-align:center; white-space:nowrap; opacity:0.25; pointer-events:none;">🅿️ Parking</span>`;
+        ? `<a href="${rawParkingUrl}" target="_blank" rel="noopener noreferrer" class="tour-p28-btn-secondary">PARKING</a>`
+        : `<span class="tour-p28-btn-secondary-disabled">PARKING</span>`;
 
       const gcalUrl = buildGCalUrl({
         venue: v.venue,
@@ -854,60 +932,76 @@ export default function TourMap({
         firstShow.info?.toLowerCase().includes("21 &") ||
         firstShow.info?.toLowerCase().includes("21+");
 
-      const ageBadge = isAllAges
-        ? `<span style="font-size:10px; font-weight:800; background:rgba(69, 32, 184, 0.15); color:#4520b8; border:1px solid rgba(69, 32, 184, 0.3); padding:2px 6px; border-radius:4px; text-transform:; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:2px; height:18px;">👶 All Ages</span>`
-        : is21Plus
-          ? `<span style="font-size:10px; font-weight:800; background:rgba(116, 72, 242, 0.15); color:#7448f2; border:1px solid rgba(116, 72, 242, 0.3); padding:2px 6px; border-radius:4px; text-transform:; letter-spacing:0.5px; display:inline-flex; align-items:center; gap:2px; height:18px;">🔞 21+</span>`
-          : "";
-
-      const tooltipShowText =
+      const ageText = isAllAges ? " · ALL AGES" : is21Plus ? " · 21+" : "";
+      const dateMetaText =
         v.shows.length > 1
-          ? `<span style="font-size:12px; font-weight:800; color:${cfg.color};">${firstShow.date} + ${v.shows.length - 1} more show${v.shows.length > 2 ? "s" : ""}</span>`
-          : `<span style="font-size:12px; font-weight:800; color:${cfg.color};">${firstShow.date} ${firstShow.time || ""}</span>`;
+          ? `${firstShow.date} (+${v.shows.length - 1})`
+          : `${firstShow.date}${firstShow.time ? ` · ${firstShow.time}` : ""}`;
+      const topTagText = isHappening
+        ? "HAPPENING NOW"
+        : isNext
+          ? "UP NEXT"
+          : cfg.label.toUpperCase();
 
       const showLetter = cfg.initial || "F";
+      const pinFill = isBouncing
+        ? mapStyleCfg.upNextPinColor
+        : mapStyleCfg.useUnifiedPinColor
+          ? mapStyleCfg.pinColor
+          : cfg.color;
+      const pinW = Math.round(w * mapStyleCfg.pinScale);
+      const pinH = Math.round(h * mapStyleCfg.pinScale);
+      const showStartDt = getShowDateTime(
+        undefined,
+        firstShow.date,
+        firstShow.playTime || firstShow.time,
+      );
+      const showHour = showStartDt.getHours();
+      const isNightShow = showHour >= 18 || showHour < 5;
 
-      const pinHtml = `<div class="custom-venue-marker-inner ${isBouncing ? "is-bouncing-marker" : ""}">
-        <div class="${isBouncing ? "next-show-bounce" : ""} relative flex flex-col items-center">
-          <svg class="${isBouncing ? "map-pin-jump" : ""}" width="${w}" height="${h}" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: ${isBouncing ? `drop-shadow(0 4px 10px rgba(0,0,0,0.8)) drop-shadow(0 0 16px ${cfg.color})` : "drop-shadow(0 3px 6px rgba(0,0,0,0.7))"};">
-            <path d="M50 130C50 130 20 95 12 70C4 45 0 30 5 18C10 6 28 0 50 0C72 0 90 6 95 18C100 30 96 45 88 70C80 95 50 130 50 130Z" fill="${cfg.color}" style="fill: ${cfg.color} !important;" stroke="#ffffff" stroke-width="5"/>
-            <text x="50" y="48" dy="0.35em" fill="#ffffff" style="fill: #ffffff !important;" font-size="44" font-weight="900" text-anchor="middle" font-family="system-ui, sans-serif">${showLetter}</text>
-          </svg>
-          <div class="marker-label ${isBouncing ? "active-show-label" : ""}">${isBouncing ? "⚡ UP NEXT: " : ""}${v.venue}</div>
+      const pinSvg = renderTourMapPinSvg(mapStyleCfg.pinStyle, {
+        w: pinW,
+        h: pinH,
+        fill: isBouncing ? mapStyleCfg.pinGlowColor : pinFill,
+        stroke: mapStyleCfg.pinStrokeColor,
+        ink: mapStyleCfg.pinInkColor,
+        letter: showLetter,
+        showType: v.type,
+        isNightShow,
+        showLetter: mapStyleCfg.showPinLetter,
+        isBouncing,
+        pinAnimation: mapStyleCfg.pinAnimation,
+        glowPx: mapStyleCfg.pinGlowPx,
+        flagPoleColor: mapStyleCfg.flagPoleColor,
+        flagPoleWidth: mapStyleCfg.flagPoleWidth,
+        flagStrokeWidth: mapStyleCfg.flagStrokeWidth,
+        flagEmblemColor: mapStyleCfg.flagEmblemColor,
+        flagEmblem: mapStyleCfg.flagEmblem,
+        flagWaveSpeedSec: mapStyleCfg.flagWaveSpeedSec,
+        flagWaveAmp: mapStyleCfg.flagWaveAmp,
+      });
+
+      const pinHtml = `<div class="custom-venue-marker-inner ${isFeaturedPin ? "is-bouncing-marker" : ""}">
+        <div class="${isFeaturedPin ? "next-show-bounce" : ""} relative flex flex-col items-center">
+          ${pinSvg}
+          ${mapStyleCfg.showVenueLabel ? `<div class="marker-label ${isFeaturedPin ? "active-show-label" : ""}">${isFeaturedPin ? `<span class="marker-upnext-tag">UP NEXT</span>` : ""}<span class="marker-venue-brush">${v.venue}</span></div>` : ""}
         </div>
       </div>`;
 
       const tooltipCardHtml = `<div class="custom-tooltip-card">
-        <div style="background:rgba(11, 9, 18, 0.96); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); color:white; padding:12px 16px; width:max-content; min-width:230px; border:1px solid ${cfg.color}aa; font-family:system-ui,sans-serif; border-radius:8px; box-shadow:0 3px 9px #00000033; position:relative; text-align:left;">
-          <div style="font-weight:800; font-size:15px; margin-bottom:4px; color:white; line-height:1.2;">${v.venue}</div>
-          <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-bottom:8px;">📍 ${v.city}, ${v.state}</div>
-          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            ${tooltipShowText}
-            ${ageBadge}
-          </div>
-          ${firstShow.parkingInfo ? `<div style="font-size:10px; color:#7448f2; margin-bottom:6px; font-weight:700; display:flex; align-items:center; gap:4px;">🅿️ ${firstShow.parkingInfo}</div>` : ""}
-          ${isHappening
-          ? '<div style="font-size:10px; margin-top:6px; margin-bottom:6px; color:#7448f2; font-weight:800; text-transform:; letter-spacing:1.5px; display:inline-flex; align-items:center; gap:4px;"><span style="width:6px; height:6px; background-color:#7448f2; border-radius:50%; display:inline-block;"></span>🔴 Happening Now</div>'
-          : isNext
-            ? '<div style="font-size:10px; margin-top:6px; margin-bottom:6px; color:#7448f2; font-weight:800; text-transform:; letter-spacing:1.5px;">⚡ Up Next</div>'
-            : ""
-        }
-
-          <div style="margin-top:10px; border-top:1px solid rgba(255,255,255,0.12); padding-top:8px; display:flex; flex-direction:column; gap:6px;">
+        <div class="tour-p28-popup">
+          <span class="tour-p28-tag">${topTagText}</span>
+          <div class="tour-p28-venue">${v.venue}</div>
+          <div class="tour-p28-meta">${v.city}, ${v.state} · ${dateMetaText}${ageText}</div>
+          <div class="tour-p28-actions">
             ${directionsHtml}
-            <div style="display:flex; gap:6px;">
-              <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:4px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); color:#ffffff !important; font-weight:700; font-size:10px; text-transform:; letter-spacing:0.5px; text-decoration:none; padding:6px 6px; border-radius:6px; text-align:center; white-space:nowrap;">
-                📅 Add to Cal
+            <div class="tour-p28-btn-row">
+              <a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="tour-p28-btn-secondary">
+                ${calIconSvg}<span>ADD TO CAL</span>
               </a>
               ${parkingHtml}
             </div>
-            <div style="font-size:10px; color:rgba(255,255,255,0.45); margin-top:2px; text-align:center; font-weight:500;">👉 Click pin for details</div>
           </div>
-
-          <!-- Arrow border -->
-          <div style="position:absolute; top:100%; left:50%; transform:translateX(-50%); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid ${cfg.color}aa; z-index:1; pointer-events:none;"></div>
-          <!-- Arrow fill -->
-          <div style="position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(-1px); width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:6px solid rgba(11, 9, 18, 0.96); z-index:2; pointer-events:none;"></div>
         </div>
       </div>`;
 
@@ -1060,6 +1154,7 @@ export default function TourMap({
     activeEnd,
     isDateFiltered,
     zoomConfig,
+    mapStyleCfg,
   ]);
 
 
@@ -1085,7 +1180,15 @@ export default function TourMap({
     <div className="tour-map-canvas relative w-full">
       <div
         ref={mapRef}
-        className={`map-masked-tiles tour-map-feathered-mask tour-map-grain-bleed absolute inset-0 h-full w-full ${isLoaded ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`map-masked-tiles tour-map-feathered-mask tour-map-grain-bleed tour-map-tuned absolute inset-0 h-full w-full ${isLoaded ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        style={
+          {
+            "--tour-map-filter": `brightness(${mapStyleCfg.brightness}) contrast(${mapStyleCfg.contrast}) saturate(${mapStyleCfg.saturation})`,
+            "--tour-map-opacity": String(mapStyleCfg.mapOpacity),
+            "--tour-pin-bounce-y": `${mapStyleCfg.pinBounceHeightPx}px`,
+            "--tour-pin-bounce-dur": `${mapStyleCfg.pinBounceSpeedSec}s`,
+          } as React.CSSProperties
+        }
       />
 
       {/* ── Gradient Mask Edge Overlays ── */}
@@ -1195,144 +1298,87 @@ export default function TourMap({
         <div className="site-container flex items-end justify-between gap-2 sm:gap-4">
           {/* Left Map Controls: Show Types & Date Range Zoom */}
           <div className="pointer-events-auto flex max-w-[calc(100%-60px)] flex-wrap items-end gap-2 sm:max-w-[calc(100%-100px)] sm:gap-3 lg:max-w-none">
-            {/* Legend / Show Types - Always Visible Box on Desktop, Hidden on Mobile/Tablet */}
-            <div className="hidden max-w-full rounded-2xl border border-purple-500/40 bg-[#0b0912]/95 p-3 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-4.5 lg:block">
-              <div className="mb-2 flex items-center justify-between gap-2 border-b border-white/10 pb-1.5 sm:mb-3.5 sm:gap-3 sm:pb-2.5">
-                <div className="flex items-center gap-2 sm:gap-2.5">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/10 bg-white/5 sm:h-8 sm:w-8">
-                    🎭
-                  </div>
-                  <div className="flex flex-col">
-                    <span>SHOW TYPES</span>
-                    <span className="text-[9px] text-white/50 sm:text-[10px]">
-                      Filter map markers by category
+            {/* Legend / Show Types - Locked L5 (Electric Violet Tape) + Layout C (Auto-Width Tape Cloud) */}
+            <div className="tour-grunge-opt-5 tour-grunge-layout-inline hidden w-[430px] max-w-full text-left select-none lg:block">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="tour-grunge-tape-header-wrap">
+                      <span className="tour-grunge-tape-header font-display text-sm font-extrabold uppercase">
+                        SHOW TYPES
+                      </span>
                     </span>
                   </div>
-                </div>
-                <div className="flex items-center gap-1.5 sm:gap-2">
                   {selectedTypes.size > 0 && (
                     <button
                       type="button"
                       onClick={() => setSelectedTypes(new Set())}
-                      className="transition-colors cursor-pointer border border-purple-500/30 bg-purple-500/10 px-1.5 py-0.5 text-[10px] hover:bg-purple-500/20 hover:text-white"
+                      className="tour-grunge-tape-count-wrap cursor-pointer transition hover:scale-105"
                     >
-                      CLEAR
+                      <span className="tour-grunge-tape-count font-mono text-[10px] font-extrabold uppercase">
+                        CLEAR
+                      </span>
                     </button>
                   )}
-                  <span className="rounded-full border border-purple-500/30 bg-purple-500/20 px-2 py-0.5 text-[10px]">
-                    {markerCount}
-                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {Object.entries(typeConfig).map(([key, cfg]) => {
+                    const isSelected = selectedTypes.has(key);
+                    const isAnySelected = selectedTypes.size > 0;
+                    const isActive = !isAnySelected || isSelected;
+                    return (
+                      <button
+                        type="button"
+                        aria-label={`Filter ${cfg.label}`}
+                        aria-pressed={isSelected}
+                        key={key}
+                        onClick={() => {
+                          setSelectedTypes((prev) => {
+                            const next = new Set(prev);
+                            if (next.has(key)) {
+                              next.delete(key);
+                            } else {
+                              next.add(key);
+                            }
+                            return next;
+                          });
+                        }}
+                        className={`tour-grunge-label group cursor-pointer text-left ${
+                          isSelected ? "tour-grunge-label-selected" : ""
+                        } ${!isActive ? "tour-grunge-label-inactive" : ""}`}
+                      >
+                        <span className="tour-grunge-label-strip">
+                          <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center transition-transform duration-150 group-hover:scale-110">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={`/images/tour/show-type-${key}.png?v=3`}
+                              alt={cfg.label}
+                              width={24}
+                              height={24}
+                              className="h-6 w-6 object-contain"
+                            />
+                          </span>
+                          <span className="relative z-10 truncate font-display text-[11px] font-extrabold tracking-[0.14em] uppercase">
+                            {cfg.label}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
-
-              <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 sm:gap-x-3 sm:gap-y-2">
-                {Object.entries(typeConfig).map(([key, cfg]) => {
-                  const isSelected = selectedTypes.has(key);
-                  const isAnySelected = selectedTypes.size > 0;
-                  const isActive = !isAnySelected || isSelected;
-                  const isLightColor =
-                    cfg.color === "#5b2ee6" ||
-                    cfg.color === "#4520b8" ||
-                    cfg.color === "#4520b8" ||
-                    cfg.color === "#4520b8";
-                  const textColor = isLightColor ? "#000000" : "#ffffff";
-                  const showLetter =
-                    key === "unplugged"
-                      ? "U"
-                      : key === "outdoor"
-                        ? "O"
-                        : key === "casino"
-                          ? "C"
-                          : key === "tv"
-                            ? "T"
-                            : key === "fundraiser"
-                              ? "G"
-                              : key === "special"
-                                ? "S"
-                                : "F";
-                  return (
-                    <button
-                      type="button"
-                      aria-label={`Filter ${cfg.label}`}
-                      key={key}
-                      onClick={() => {
-                        setSelectedTypes((prev) => {
-                          const next = new Set(prev);
-                          if (next.has(key)) {
-                            next.delete(key);
-                          } else {
-                            next.add(key);
-                          }
-                          return next;
-                        });
-                      }}
-                      className={`flex cursor-pointer items-center gap-1.5 border px-1.5 py-1 text-left sm:gap-2 sm:px-2 sm:py-1.5 ${isActive ? "border-white/15 bg-white/5 opacity-100 hover:border-purple-400/60 hover:bg-purple-900/20" : "border-transparent bg-transparent opacity-40 hover:opacity-80"}`}
-                    >
-                      <div
-                        className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[9px] shadow-sm sm:h-4 sm:w-4 sm:text-[10px]"
-                        style={{ backgroundColor: cfg.color, color: textColor }}
-                      >
-                        {showLetter}
-                      </div>
-                      <span className="text-[10px]">{cfg.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Responsive Control Buttons: Side-by-Side on Desktop/Tablet, Stacked on Mobile when needed */}
-            <div className="flex flex-col flex-wrap items-start gap-2 sm:flex-row sm:items-end">
-              {/* Mobile/Tablet Show Types Button */}
-              <SeventhButton
-                onClick={() => setIsShowTypesUiOpen(true)}
-                title="Filter map markers by category"
-                className="flex lg:hidden"
-              >
-                <span className="relative pr-1">🎭</span>
-                <span> SHOW TYPES</span>
-                {selectedTypes.size > 0 && (
-                  <span className="ml-1 rounded-full border border-purple-400/50 text-[10px]">
-                    ({selectedTypes.size})
-                  </span>
-                )}
-              </SeventhButton>
-
-              <SeventhButton
-                onClick={() => setIsDateUiOpen(true)}
-                title="Zoom in on dates & filter show markers"
-                className="flex"
-              >
-                <span className="relative pr-1">📅</span>
-                {isDateFiltered
-                  ? `${formatDateShort(activeStart)} – ${formatDateShort(activeEnd)}`
-                  : "DATE RANGE ZOOM"}
-                {isDateFiltered && (
-                  <span className="ml-1 rounded-full border border-purple-400/50 bg-purple-600 px-2 py-0.5 text-[10px]">
-                    ({markerCount})
-                  </span>
-                )}
-              </SeventhButton>
-
-              <SeventhButton
-                onClick={() => setIsZoomUiOpen(true)}
-                title="Configure & Save Map Zoom Levels per Device"
-                className="flex"
-              >
-                <span className="relative pr-1">⚙️</span>
-                <span> ZOOM SETTINGS</span>
-              </SeventhButton>
             </div>
           </div>
 
-          {/* Right Map Controls: Custom Big Zoom Controls (+ / -) */}
-          <div className="pointer-events-auto flex shrink-0 flex-col gap-2">
+          {/* Right Map Controls: Locked Z02 Torn Grunge Tape Zoom Controls (+ / -) */}
+          <div className="tour-zoom-tape-wrap pointer-events-auto flex shrink-0 flex-col gap-2.5">
             <button
               onClick={handleZoomIn}
               type="button"
               aria-label="Zoom In"
               title="Zoom In"
-              className="transition-colors flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-l from-[#4520b8] to-[#7448f2] bg-[size:200%_100%] bg-[position:100%] select-none hover:text-white active:scale-95 sm:h-12 sm:w-12 md:h-10 md:w-10"
+              className="tour-zoom-tape-btn -rotate-2"
             >
               <svg
                 className="h-4 w-4"
@@ -1352,7 +1398,7 @@ export default function TourMap({
               type="button"
               aria-label="Zoom Out"
               title="Zoom Out"
-              className="transition-colors flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gradient-to-l from-[#4520b8] to-[#7448f2] bg-[size:200%_100%] bg-[position:100%] select-none hover:text-white active:scale-95 sm:h-12 sm:w-12 md:h-10 md:w-10"
+              className="tour-zoom-tape-btn rotate-2"
             >
               <svg
                 className="h-4 w-4"
@@ -1691,117 +1737,7 @@ export default function TourMap({
           document.body,
         )}
 
-      {/* ── Show Types Category Filter Small Module Dialog ── */}
-      {mounted &&
-        isShowTypesUiOpen &&
-        createPortal(
-          <div
-            onClick={() => setIsShowTypesUiOpen(false)}
-            className="animate-fadeIn fixed inset-0 z-[99999] flex items-center justify-end"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              data-lenis-prevent
-              className="custom-scrollbar flex max-h-[85vh] w-[360px] max-w-[90vw] flex-col gap-4 overflow-y-auto rounded-2xl border border-purple-500/40 bg-[#0b0912]/95 p-4.5 text-left shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl select-none sm:p-5"
-            >
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/10 bg-white/5">
-                    🎭
-                  </div>
-                  <div className="flex flex-col">
-                    <span>SHOW TYPES</span>
-                    <span className="text-[10px] text-white/50">
-                      Filter map markers by category
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  {selectedTypes.size > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedTypes(new Set())}
-                      className="transition-colors cursor-pointer border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 hover:bg-purple-500/20 hover:text-white"
-                    >
-                      CLEAR
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setIsShowTypesUiOpen(false)}
-                    className="transition-colors flex h-7 w-7 cursor-pointer items-center justify-center border border-white/10 bg-white/5 hover:bg-white/10 hover:text-white"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                {Object.entries(typeConfig).map(([key, cfg]) => {
-                  const isSelected = selectedTypes.has(key);
-                  const isAnySelected = selectedTypes.size > 0;
-                  const isActive = !isAnySelected || isSelected;
-                  const isLightColor =
-                    cfg.color === "#5b2ee6" ||
-                    cfg.color === "#4520b8" ||
-                    cfg.color === "#4520b8" ||
-                    cfg.color === "#4520b8";
-                  const textColor = isLightColor ? "#000000" : "#ffffff";
-                  const showLetter =
-                    key === "unplugged"
-                      ? "U"
-                      : key === "outdoor"
-                        ? "O"
-                        : key === "casino"
-                          ? "C"
-                          : key === "tv"
-                            ? "T"
-                            : key === "fundraiser"
-                              ? "G"
-                              : key === "special"
-                                ? "S"
-                                : "F";
-                  return (
-                    <button
-                      type="button"
-                      aria-label={`Filter ${cfg.label}`}
-                      key={key}
-                      onClick={() => {
-                        setSelectedTypes((prev) => {
-                          const next = new Set(prev);
-                          if (next.has(key)) {
-                            next.delete(key);
-                          } else {
-                            next.add(key);
-                          }
-                          return next;
-                        });
-                      }}
-                      className={`flex cursor-pointer items-center gap-2 border px-2 py-1.5 text-left ${isActive ? "border-white/15 bg-white/5 opacity-100 hover:border-purple-400/60 hover:bg-purple-900/20" : "border-transparent bg-transparent opacity-40 hover:opacity-80"}`}
-                    >
-                      <div
-                        className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] shadow-sm"
-                        style={{ backgroundColor: cfg.color, color: textColor }}
-                      >
-                        {showLetter}
-                      </div>
-                      <span>{cfg.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex justify-end border-t border-white/10 pt-2">
-                <SeventhButton
-                  onClick={() => setIsShowTypesUiOpen(false)}
-                >
-                  DONE
-                </SeventhButton>
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )}
+      {/* Live Map Style & Pin Tuner removed (locked to DEFAULT_TOUR_MAP_STYLE) */}
     </div>
   );
 }

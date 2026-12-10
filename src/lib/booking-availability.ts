@@ -79,7 +79,7 @@ export async function getBookingAvailability(): Promise<BookingAvailabilityResul
     const sanityShows = await sanityClient.fetch<SanityTourDate[]>(
       queries.allTourDates,
       {},
-      { cache: "no-store", next: { revalidate: 60 } },
+      { next: { revalidate: 60 } },
     );
     const ensured = ensureUpcomingTourDates(sanityShows || []);
     (ensured || []).forEach((s: any) => {

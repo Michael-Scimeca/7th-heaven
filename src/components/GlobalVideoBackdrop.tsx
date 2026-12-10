@@ -206,11 +206,9 @@ export default function GlobalVideoBackdrop() {
         const parsed = JSON.parse(stored);
         setSettings((prev) => ({ ...prev, ...parsed }));
         applyBackdropSettingsToDOM({ ...DEFAULT_BACKDROP_SETTINGS, ...parsed });
-      } else {
-        applyBackdropSettingsToDOM(DEFAULT_BACKDROP_SETTINGS);
       }
     } catch {
-      applyBackdropSettingsToDOM(DEFAULT_BACKDROP_SETTINGS);
+      // Defaults are defined in globals.css :root
     }
 
     const handleSettingsChange = (e: Event) => {

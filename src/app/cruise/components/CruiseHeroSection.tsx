@@ -1,9 +1,14 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import HeroParallaxCustomizer from "@/components/HeroParallaxCustomizer";
 import type { HeroParallaxController } from "@/lib/useHeroParallax";
 import type { RefObject } from "react";
+
+const CruiseHeroBrushTuner = dynamic(() => import("./CruiseHeroBrushTuner"), {
+  ssr: false,
+});
 
 interface CruiseHeroSectionProps {
   heroForegroundRef: RefObject<HTMLDivElement | null>;
@@ -68,30 +73,16 @@ export default function CruiseHeroSection({
   const ship2Title = ship2?.title || "Legend of the seas";
   const ship2Year = ship2?.subtitle || "2028";
 
-  const maskImageGradient =
-    "linear-gradient(to bottom, black 0%, black 65%, transparent 95%)";
-
   return (
     <section
       id="cruise-hero"
       aria-labelledby="cruise-hero-heading"
       className="section relative overflow-x-clip"
     >
-      {/* Full-bleed background video & image mask wrapper */}
+      {/* Full-bleed background video & brush-edge cutout wrapper (no gradient fade) */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${posterUrl})`,
-          bottom: "-8px",
-          maskImage: maskImageGradient,
-          WebkitMaskImage: maskImageGradient,
-          maskRepeat: "no-repeat",
-          WebkitMaskRepeat: "no-repeat",
-          maskSize: "100% 100%",
-          WebkitMaskSize: "100% 100%",
-          WebkitMaskClip: "border-box",
-          maskClip: "border-box",
-        }}
+        className="cruise-hero-media-wrap pointer-events-none absolute inset-0 -bottom-2 z-0 overflow-hidden bg-cover bg-center"
+        style={{ "--cruise-poster-bg": `url(${posterUrl})` } as React.CSSProperties}
       >
         <video
           ref={videoRef}
@@ -101,12 +92,7 @@ export default function CruiseHeroSection({
           muted
           playsInline
           preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{
-            objectPosition: "center center",
-            WebkitMaskImage: maskImageGradient,
-            maskImage: maskImageGradient,
-          }}
+          className="absolute inset-0 h-full w-full object-cover object-center"
         >
           <source src={desktopVideoUrl} type="video/mp4" />
           <track kind="captions" />
@@ -121,6 +107,11 @@ export default function CruiseHeroSection({
           />
         )}
       </div>
+
+      {/* Full-bleed painted brush stroke overlay + colored accent pass (controlled by CruiseHeroBrushTuner) */}
+      <div className="cruise-hero-brush-accent" aria-hidden="true" />
+      <div className="cruise-hero-brush-seam" aria-hidden="true" />
+      <CruiseHeroBrushTuner />
 
       <div className="site-container relative flex min-h-[710px] flex-col justify-start pt-[calc(var(--header-height)+var(--page-top))] md:h-[800px] md:min-h-[800px]">
         {/* Shared across every hero on the site — see src/lib/useHeroParallax.ts */}

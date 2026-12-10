@@ -8,14 +8,14 @@ import LogoTicker, {
 } from "@/components/LogoTicker";
 import { urlFor } from "@/lib/sanity";
 
-interface SanityLogoItem {
+export interface SanityLogoItem {
   name?: string;
   alt?: string;
   src?: string;
   image?: unknown;
 }
 
-interface SanityHomeLogosContent {
+export interface SanityHomeLogosContent {
   logosTitle?: string;
   logosBadge?: string;
   logosSubtitle?: string;
@@ -39,7 +39,9 @@ export default function HomeLogosSection({
         if (item) {
           mapped.push({
             alt: item.alt || item.name || "Artist Logo",
-            src: item.image ? urlFor(item.image as Parameters<typeof urlFor>[0]).url() : item.src,
+            src: item.image
+              ? urlFor(item.image as Parameters<typeof urlFor>[0]).url()
+              : item.src,
           });
         }
       }
@@ -59,7 +61,9 @@ export default function HomeLogosSection({
         if (item) {
           mapped.push({
             alt: item.alt || item.name || "Press Logo",
-            src: item.image ? urlFor(item.image as Parameters<typeof urlFor>[0]).url() : item.src,
+            src: item.image
+              ? urlFor(item.image as Parameters<typeof urlFor>[0]).url()
+              : item.src,
           });
         }
       }
@@ -76,20 +80,25 @@ export default function HomeLogosSection({
         sanityContent?.logosBadge ||
         "Who We've Played With & Where We've Been Featured"
       }
-      className="section cv-auto relative z-20 flex w-full flex-col items-start text-left"
-      style={{ "--cv-size": "361px", "--cv-size-lg": "334px" } as React.CSSProperties}
+      className="home-logos-stage relative z-20 flex w-full flex-col items-start text-left"
     >
-      <div className="w-full flex flex-col gap-4">
-        <LogoTicker
-          items={artistItems}
-          direction="left"
-          ariaLabel="Artists 7th Heaven has shared the stage with"
-        />
-        <LogoTicker
-          items={pressItems}
-          direction="right"
-          ariaLabel="Press publications, networks, and sports teams featuring 7th Heaven"
-        />
+      <div className="home-logos-tilt">
+        <div className="home-logos-row-1 w-full">
+          <LogoTicker
+            items={artistItems}
+            direction="left"
+            speedSec={45}
+            ariaLabel="Artists 7th Heaven has shared the stage with"
+          />
+        </div>
+        <div className="home-logos-row-2 w-full">
+          <LogoTicker
+            items={pressItems}
+            direction="right"
+            speedSec={45}
+            ariaLabel="Press publications, networks, and sports teams featuring 7th Heaven"
+          />
+        </div>
       </div>
     </section>
   );

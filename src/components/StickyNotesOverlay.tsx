@@ -124,6 +124,7 @@ export default function StickyNotesOverlay() {
   }, [pathname]);
 
   useEffect(() => {
+    if (!isAdmin) return;
     fetchNotes();
 
     try {
@@ -145,7 +146,7 @@ export default function StickyNotesOverlay() {
     } catch {
       // Ignore if offline
     }
-  }, [fetchNotes]);
+  }, [fetchNotes, isAdmin]);
 
   const handleToggleGlobalVisibility = () => {
     const next = !visible;

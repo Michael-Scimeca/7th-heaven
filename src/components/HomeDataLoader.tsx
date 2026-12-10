@@ -6,9 +6,17 @@ import { ensureUpcomingTourDates, isShowOver } from "@/lib/tour-helpers";
 import { VENUE_LINKS } from "@/lib/venue-links";
 
 import TourList from "@/components/TourList";
-import BandMembersHero from "@/components/BandMembersHero";
+import LazyHeavy from "@/components/LazyHeavy";
+import HomeLogosSection, {
+  type SanityHomeLogosContent,
+} from "@/components/HomeLogosSection";
 import { fetchTourDatesCached } from "@/lib/tour-fetcher";
 import { findShowId } from "@/lib/show-lookup";
+
+const BandMembersHero = dynamic(
+  () => import("@/components/BandMembersHero"),
+  { ssr: false },
+);
 
 interface Show {
   id?: string;
@@ -340,7 +348,11 @@ const FALLBACK_SHOWS: Show[] = [
   }
 ];
 
-export default function HomeDataLoader() {
+export default function HomeDataLoader({
+  sanityContent,
+}: {
+  sanityContent?: SanityHomeLogosContent | null;
+}) {
   const [shows, setShows] = useState<Show[]>(() =>
     ensureUpcomingTourDates(FALLBACK_SHOWS),
   );
@@ -417,8 +429,20 @@ export default function HomeDataLoader() {
 
       <TourList initialShows={shows} />
 
-      {/* ====== BAND BIO PARALLAX SLIDER (UNDER TOUR DATES) ====== */}
-      <BandMembersHero />
+      {/* ====== SHARED THE STAGE WITH / AS SEEN ON (Lazy-mounted near viewport) ====== */}
+      <LazyHeavy rootMargin="350px 0px" minHeight="220px">
+        <HomeLogosSection sanityContent={sanityContent} />
+      </LazyHeavy>
+
+      {/* ====== BAND BIO PARALLAX SLIDER (Deferred WebGL near viewport) ====== */}
+      <LazyHeavy rootMargin="350px 0px" minHeight="620px">
+        <BandMembersHero
+          backdropFontVar="--font-magnificient"
+          backdropFontFallback='"Magnificient", sans-serif'
+          bwUntilHover
+          faceDoodles
+        />
+      </LazyHeavy>
     </>
   );
 }

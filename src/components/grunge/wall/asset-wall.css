@@ -1,0 +1,129 @@
+/* ============================================================
+   Asset wall — every texture in the kit, filterable.
+   ============================================================ */
+
+.shw { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.shw__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+.shw__filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.shw__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.44em 0.8em;
+  font-family: var(--font-condensed), "Barlow Condensed", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--sh-paper);
+  background: transparent;
+  border: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sh-paper) 20%, transparent);
+  cursor: pointer;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+.shw__chip:hover { background: color-mix(in srgb, var(--sh-purple) 30%, transparent); }
+.shw__chip[data-active="true"] {
+  background: var(--sh-yellow);
+  color: var(--sh-ink);
+  box-shadow: none;
+}
+.shw__chip:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sh-lilac) 70%, transparent);
+}
+.shw__count { opacity: 0.6; font-size: 0.9em; }
+
+.shw__search {
+  flex: 1 1 13rem;
+  max-width: 20rem;
+  padding: 0.6em 0.8em;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.9rem !important;
+  color: var(--sh-paper);
+  background: var(--sh-card, #16121f);
+  border: 1px solid color-mix(in srgb, var(--sh-paper) 14%, transparent);
+  border-radius: 0;
+}
+.shw__search:focus-visible {
+  outline: none;
+  border-color: var(--sh-lilac);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sh-lilac) 60%, transparent);
+}
+
+.shw__grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+}
+
+.shw-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px 9px;
+  min-height: 124px;
+  background: var(--sh-ink, #0b0912);
+  border: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sh-paper) 9%, transparent);
+  cursor: pointer;
+  text-align: center;
+  transition: box-shadow 130ms ease, background-color 130ms ease;
+}
+.shw-tile:hover {
+  background: var(--sh-card, #16121f);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sh-lilac) 55%, transparent);
+}
+.shw-tile:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sh-lilac) 70%, transparent);
+}
+
+/* The mask URL is only promoted once the tile is near the viewport, so the
+   page doesn't fetch every texture in the kit on load. */
+.shw-tile[data-in="true"] { --tile-src: var(--tile-late-src); }
+
+.shw-tile__art {
+  display: block;
+  width: 100%;
+  height: 62px;
+  flex: none;
+}
+
+.shw-tile__name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--sh-paper) 66%, transparent);
+  word-break: break-word;
+}
+.shw-tile__hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8.5px !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sh-lilac);
+  opacity: 0.55;
+}
+.shw-tile:hover .shw-tile__hint { opacity: 1; }
+
+/* raised specificity: the site tunes every <p> globally with !important */
+.shw .shw__foot,
+.shw .shw__empty {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  color: color-mix(in srgb, var(--sh-paper) 50%, transparent);
+  margin: 0;
+}

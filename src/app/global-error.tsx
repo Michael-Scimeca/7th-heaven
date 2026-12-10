@@ -16,6 +16,10 @@ export default function GlobalError({
     async (errToReport: Error & { digest?: string }) => {
       if (reported.current) return;
       reported.current = true;
+      if (process.env.NODE_ENV !== "production") {
+        console.error("[dev] GlobalError caught (email skipped):", errToReport);
+        return;
+      }
       try {
         await fetch("/api/report-error", {
           method: "POST",
