@@ -88,7 +88,6 @@ function makeP08Options(duration: number, direction: BrushWipeDirection): BrushW
     tipColor: "#000000",
     paintColor: "#000000",
     paintFillMode: "solid",
-    grain: 0,
   };
 }
 

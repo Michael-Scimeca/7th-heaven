@@ -1,5 +1,11 @@
 # Project Agent Directives
 
+## 🚀 Netlify Pre-Push Build Check Rule (MANDATORY)
+
+Before running `git push`:
+1. **Always run**: `npm run check-deploy` (runs `tsc --noEmit`, `next build`, and Netlify server function size verification — also enforced automatically by `.git/hooks/pre-push`).
+2. **Never bypass** the hook with `--no-verify`. Fix any TypeScript, Next.js build, or function-size errors before pushing.
+
 ## 🩺 React Doctor Auto-Check Rule (MANDATORY)
 
 After modifying any React component, hook, or API route in `src/`:

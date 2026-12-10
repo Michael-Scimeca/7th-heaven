@@ -653,7 +653,7 @@ export default function BandMembersHero({
       let masks: { data: Uint8ClampedArray; w: number; h: number }[] = [];
       let targetFade = 0;
       const fades = MEMBERS.map(() => 1);
-      const sats = MEMBERS.map(() => (bwUntilHover ? 0 : 1));
+      const sats: number[] = MEMBERS.map(() => (bwUntilHover ? 0 : 1));
       let picked: number | null = null;
       let needsCompose = true;
       const memberW = PHOTO_ASPECT / rowAspect;

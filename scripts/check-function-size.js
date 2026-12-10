@@ -4,6 +4,19 @@ const { execSync } = require("child_process");
 
 console.log("🔍 Running Netlify Pre-Deploy Function & Size Check...\n");
 
+// 0. Clear stale Next.js generated types and regenerate them cleanly
+const nextTypesDir = path.join(process.cwd(), ".next", "types");
+if (fs.existsSync(nextTypesDir)) {
+  fs.rmSync(nextTypesDir, { recursive: true, force: true });
+}
+try {
+  console.log("0️⃣ Generating fresh Next.js route types...");
+  execSync("npx next typegen", { stdio: "inherit" });
+} catch {
+  console.error("❌ next typegen failed!");
+  process.exit(1);
+}
+
 // 1. Run TypeScript check
 try {
   console.log("1️⃣ Checking TypeScript compilation...");
@@ -14,10 +27,10 @@ try {
   process.exit(1);
 }
 
-// 2. Build Next.js
+// 2. Build Next.js (exact Netlify build command)
 try {
-  console.log("2️⃣ Building Next.js production bundle...");
-  execSync("npx next build", { stdio: "inherit" });
+  console.log("2️⃣ Building Next.js production bundle (npm run build)...");
+  execSync("npm run build", { stdio: "inherit" });
   console.log("✔ Next.js build completed.\n");
 } catch {
   console.error("❌ Next.js build failed!");
